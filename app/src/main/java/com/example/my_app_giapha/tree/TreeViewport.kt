@@ -191,8 +191,12 @@ class TreeViewport @JvmOverloads constructor(
             View.getDefaultSize(suggestedMinimumWidth, widthMeasureSpec),
             View.getDefaultSize(suggestedMinimumHeight, heightMeasureSpec)
         )
-        val tuyetDoi = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
-        cay.measure(tuyetDoi, tuyetDoi)
+        // rộng ít nhất bằng khung nhìn để dải "Đời" luôn phủ kín (thu nhỏ, xoay ngang)
+        val rongCay = max(ceil(cay.rongDp * mat * cay.heSo).toInt(), measuredWidth)
+        cay.measure(
+            MeasureSpec.makeMeasureSpec(rongCay, MeasureSpec.EXACTLY),
+            MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+        )
     }
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
@@ -201,7 +205,6 @@ class TreeViewport @JvmOverloads constructor(
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
         super.onSizeChanged(w, h, ow, oh)
-        cay.khungNhinRongPx = w       // dải "Đời" phủ hết bề rộng khung nhìn
         cuonToi(scrollX, scrollY)
     }
 }

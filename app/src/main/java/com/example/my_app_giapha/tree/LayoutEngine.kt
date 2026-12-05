@@ -45,7 +45,8 @@ class DoanNoi(
     val x1: Float, val y1: Float, val x2: Float, val y2: Float,
     val kieu: KieuNet,
     val canHuyet: Boolean,
-    val nut: NutQuanHe? = null
+    val nut: NutQuanHe? = null,
+    val phu: Boolean = false          // đoạn của đường nối phụ (vẽ nhạt hơn)
 )
 
 class Diem(val x: Float, val y: Float)
@@ -450,6 +451,22 @@ private class Tinh(
         { it.ms[it.chiSoChinh] }
     )
 
+    /**
+     * Anh chị em xếp theo ngày sinh, trừ các khối có người vợ/chồng cũng nối về chính khối cha mẹ này
+     * (đường nối phụ): khối có người nối phụ ở bên TRÁI chuyển về đầu hàng, bên PHẢI chuyển về cuối hàng
+     * (giữ nguyên thứ tự tương đối). Nhờ vậy người nối phụ nằm phía ngoài, người nối chính nằm phía trong,
+     * đường phụ khỏi băng qua các đường thả xuống con.
+     */
+    private fun sapAnhEm(ds: List<Khoi>): List<Khoi> {
+        val s = ds.sortedWith(khoaSinh)
+        fun huong(k: Khoi): Int {
+            val g = k.chinh ?: return 0
+            val p = k.phu.firstOrNull { it.second.khoi === g.khoi } ?: return 0
+            return if (p.first > k.chiSoChinh) 1 else if (p.first < k.chiSoChinh) -1 else 0
+        }
+        return s.filter { huong(it) < 0 } + s.filter { huong(it) == 0 } + s.filter { huong(it) > 0 }
+    }
+
     private fun xepKhoi(k: Khoi): Manh {
         val n = k.ms.size
         val d = doi[k.ms[0]]!!
@@ -460,7 +477,7 @@ private class Tinh(
             if (c.con.isEmpty()) continue
             val nhom = Manh()
             val neos = mutableListOf<Float>()
-            for (kc in c.con.sortedWith(khoaSinh)) {
+            for (kc in sapAnhEm(c.con)) {
                 val m = xepKhoi(kc)
                 m.dich(if (nhom.trong()) 0f else canDich(nhom, m, ch.khoangCachThe))
                 neos.add(m.neo)
@@ -542,24 +559,21 @@ private class Tinh(
             k.ms.size == 2 -> (x[k.ms[0]]!! + x[k.ms[1]]!!) / 2
             else -> x[k.ms[c.chiSo]]!!
         }
-        class Phu(val khoi: Khoi, val i: Int, val hang: Int, val xTrai: Float, val xPhai: Float)
-        val cacPhu = khois.flatMap { k ->
-            k.phu.map { (i, g) ->
-                val a = xNguon(g.khoi, g.cho)
-                val b = x[k.ms[i]]!!
-                Phu(k, i, doi[g.khoi.ms[0]]!!, minOf(a, b), maxOf(a, b))
-            }
+        class Phu(val khoi: Khoi, val i: Int, val hang: Int, val xNguon: Float, val xCon: Float) {
+            val xTrai get() = minOf(xNguon, xCon)
+            val xPhai get() = maxOf(xNguon, xCon)
         }
+        val cacPhu = khois.flatMap { k ->
+            k.phu.map { (i, g) -> Phu(k, i, doi[g.khoi.ms[0]]!!, xNguon(g.khoi, g.cho), x[k.ms[i]]!!) }
+        }
+        // Mức càng lớn thì thanh ngang càng cao (xa hàng con). Chọn mức để ít điểm cắt nhất.
         val mucPhu = HashMap<Pair<Khoi, Int>, Int>()
         val soMucPhu = HashMap<Int, Int>()
-        for ((hang, ds) in cacPhu.groupBy { it.hang }) {
-            val phaiCuoi = ArrayList<Float>()
-            for (p in ds.sortedWith(compareBy({ it.xTrai }, { it.xPhai }))) {
-                var m = phaiCuoi.indexOfFirst { it + ch.dem < p.xTrai }
-                if (m < 0) { phaiCuoi.add(p.xPhai); m = phaiCuoi.size - 1 } else phaiCuoi[m] = p.xPhai
-                mucPhu[p.khoi to p.i] = m
-            }
-            soMucPhu[hang] = phaiCuoi.size
+        for ((hang, ds0) in cacPhu.groupBy { it.hang }) {
+            val ds = ds0.sortedWith(compareBy({ it.xTrai }, { it.xPhai }))
+            val muc = xepMucPhu(ds.map { floatArrayOf(it.xNguon, it.xCon) }, ch.dem)
+            ds.forEachIndexed { j, p -> mucPhu[p.khoi to p.i] = muc[j] }
+            soMucPhu[hang] = (muc.maxOrNull() ?: -1) + 1
         }
 
         fun khoangSau(g: Int): Float {
@@ -587,10 +601,10 @@ private class Tinh(
         // ---- đường nối
         fun lien(
             x1: Float, y1: Float, x2: Float, y2: Float,
-            dut: Boolean = false, do_: Boolean = false, nut: NutQuanHe? = null
+            dut: Boolean = false, do_: Boolean = false, nut: NutQuanHe? = null, phu: Boolean = false
         ) {
             if (x1 == x2 && y1 == y2) return
-            (if (dut) oNetDut else oNetLien).add(DoanNoi(x1, y1, x2, y2, if (dut) KieuNet.DUT else KieuNet.LIEN, do_, nut))
+            (if (dut) oNetDut else oNetLien).add(DoanNoi(x1, y1, x2, y2, if (dut) KieuNet.DUT else KieuNet.LIEN, do_, nut, phu))
         }
         fun dinh(id: Int) = dinhHang[doi[id]!!]!!
 
@@ -665,9 +679,9 @@ private class Tinh(
                 val (sx, sy) = xuatPhat(g.khoi, g.cho)
                 val cx = x[k.ms[i]]!!
                 val dut = dutCua(g)
-                lien(sx, sy, sx, bar, dut = dut)
-                lien(sx, bar, cx, bar, dut = dut)
-                lien(cx, bar, cx, dinh(k.ms[i]), dut = dut,
+                lien(sx, sy, sx, bar, dut = dut, phu = true)
+                lien(sx, bar, cx, bar, dut = dut, phu = true)
+                lien(cx, bar, cx, dinh(k.ms[i]), dut = dut, phu = true,
                     nut = NutQuanHe.ChaMeCon(k.ms[i], g.links.map { it.idPhuHuynh }))
             }
 
@@ -684,6 +698,72 @@ private class Tinh(
             }
         }
         return yCuoi
+    }
+
+    // ---------------------------------------------------------------- xếp mức đường nối phụ
+
+    /**
+     * Mỗi đường phụ = (xNguon, xCon). Trả về mức của từng đường (0 = thấp nhất, gần hàng con).
+     * Hai đường cùng mức chỉ được phép nếu không chồng nhau theo chiều ngang (cách nhau >= dem).
+     * Chọn thứ tự mức sao cho số điểm cắt giữa các đường phụ ít nhất, rồi nén bớt mức.
+     */
+    internal fun xepMucPhu(ds: List<FloatArray>, dem: Float): IntArray {
+        val n = ds.size
+        if (n == 0) return IntArray(0)
+        val tr = FloatArray(n) { minOf(ds[it][0], ds[it][1]) }
+        val ph = FloatArray(n) { maxOf(ds[it][0], ds[it][1]) }
+        // cắt(p, q) khi p nằm trên/dưới q: đoạn đứng của q cắt thanh ngang của p
+        fun cat(p: Int, q: Int, mp: Int, mq: Int): Int {
+            if (mp == mq) return 0
+            var c = 0
+            val pCao = mp > mq            // p cao hơn q (y nhỏ hơn)
+            // đoạn đứng phía cha mẹ của q phủ y của p nếu p cao hơn q; đoạn đứng phía con nếu p thấp hơn q
+            val xv = if (pCao) ds[q][0] else ds[q][1]
+            if (xv > tr[p] && xv < ph[p]) c++
+            return c
+        }
+        fun tong(m: IntArray): Int {
+            var t = 0
+            for (p in 0 until n) for (q in 0 until n) if (p != q) t += cat(p, q, m[p], m[q])
+            return t
+        }
+        fun trung(p: Int, q: Int) = tr[p] < ph[q] + dem && tr[q] < ph[p] + dem
+
+        // 1) thứ tự mức riêng biệt
+        var tot = IntArray(n) { it }          // mặc định: theo thứ tự trái -> phải
+        var diem = tong(tot)
+        if (n <= 7) {
+            val cur = IntArray(n)
+            val dung = BooleanArray(n)
+            fun thu(i: Int) {
+                if (i == n) { val d = tong(cur); if (d < diem) { diem = d; tot = cur.copyOf() }; return }
+                for (m in 0 until n) if (!dung[m]) { dung[m] = true; cur[i] = m; thu(i + 1); dung[m] = false }
+            }
+            thu(0)
+        } else {
+            var doi = true
+            while (doi) {
+                doi = false
+                for (a in 0 until n) for (b in a + 1 until n) {
+                    val t = tot.copyOf(); val tmp = t[a]; t[a] = t[b]; t[b] = tmp
+                    val d = tong(t)
+                    if (d < diem) { diem = d; tot = t; doi = true }
+                }
+            }
+        }
+        // 2) nén: đưa từng đường xuống mức thấp hơn đã có nếu không chồng và không thêm điểm cắt
+        val thuTu = (0 until n).sortedBy { tot[it] }
+        val muc = tot.copyOf()
+        for (p in thuTu) {
+            for (m in 0 until muc[p]) {
+                if ((0 until n).any { q -> q != p && muc[q] == m && trung(p, q) }) continue
+                val t = muc.copyOf(); t[p] = m
+                if (tong(t) <= tong(muc)) { muc[p] = m; break }
+            }
+        }
+        // 3) đánh số lại liên tục
+        val cac = muc.toSortedSet().toList()
+        return IntArray(n) { cac.indexOf(muc[it]) }
     }
 
     // ---------------------------------------------------------------- khu "Chưa rõ vị trí"

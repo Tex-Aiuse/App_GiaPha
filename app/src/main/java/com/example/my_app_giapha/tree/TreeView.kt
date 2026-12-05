@@ -38,6 +38,7 @@ class TreeView @JvmOverloads constructor(
 
     private companion object {
         const val NET_DUONG = 1.5f
+        const val BAN_CAU = 4f          // bán kính nhảy cầu của đường ngang khi cắt đường đứng
         const val CHU_TEN = 10f
         const val CHU_DOI = 11f
         const val CHU_TIEU_DE = 12f
@@ -66,16 +67,8 @@ class TreeView @JvmOverloads constructor(
     val rongDp: Float get() = ketQua?.rong ?: 0f
     val caoDp: Float get() = ketQua?.cao ?: 0f
 
-    /** Bề rộng khung nhìn (px). Dải "Đời" được vẽ rộng ít nhất bằng khung nhìn, để thu nhỏ/xoay ngang không còn khoảng trống. */
-    var khungNhinRongPx: Int = 0
-        set(v) {
-            if (v == field) return
-            field = v
-            requestLayout()
-            invalidate()
-        }
-
-    private fun rongVeDp(kq: KetQuaBoCuc): Float = maxOf(kq.rong, khungNhinRongPx / (mat * heSo))
+    /** Dải "Đời" phủ hết bề rộng của view (view được khung xem kéo rộng bằng khung nhìn khi cây hẹp hơn). */
+    private fun rongVeDp(kq: KetQuaBoCuc): Float = maxOf(kq.rong, width / (mat * heSo))
 
     // ---- chọn thẻ (chạm một lần) và thẻ của chính người xem ----
 
@@ -258,7 +251,7 @@ class TreeView @JvmOverloads constructor(
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val kq = ketQua
-        val w = if (kq == null) 0 else ceil(rongVeDp(kq) * mat * heSo).toInt()
+        val w = if (kq == null) 0 else ceil(kq.rong * mat * heSo).toInt()
         val h = if (kq == null) 0 else ceil(kq.cao * mat * heSo).toInt()
         setMeasuredDimension(
             resolveSize(w, widthMeasureSpec),
@@ -309,19 +302,59 @@ class TreeView @JvmOverloads constructor(
         }
     }
 
+    private val cuPhu = Paint(cuNet).apply { alpha = 120 }
+    private val cuPhuDut = Paint(cuDut).apply { alpha = 120 }
+    private val cuPhuDo = Paint(cuDo).apply { alpha = 120 }
+    private val cuPhuDoDut = Paint(cuDoDut).apply { alpha = 120 }
+    private var netDaTinh: KetQuaBoCuc? = null
+    private var cauCache: Map<DoanNoi, List<Float>> = emptyMap()
+
+    /** Chỗ đường ngang cắt ngang đường đứng (không phải điểm nối): vẽ nhảy cầu cho khỏi tưởng là nối nhau. */
+    private fun cauCua(kq: KetQuaBoCuc): Map<DoanNoi, List<Float>> {
+        if (netDaTinh === kq) return cauCache
+        val ngang = kq.net.filter { it.y1 == it.y2 && it.x1 != it.x2 }
+        val dung = kq.net.filter { it.x1 == it.x2 && it.y1 != it.y2 }
+        val m = HashMap<DoanNoi, List<Float>>()
+        for (h in ngang) {
+            val trai = minOf(h.x1, h.x2); val phai = maxOf(h.x1, h.x2)
+            val xs = dung.filter { v ->
+                v.x1 > trai + BAN_CAU && v.x1 < phai - BAN_CAU &&
+                        h.y1 > minOf(v.y1, v.y2) && h.y1 < maxOf(v.y1, v.y2)
+            }.map { it.x1 }.distinct().sorted()
+            if (xs.isNotEmpty()) m[h] = xs
+        }
+        netDaTinh = kq; cauCache = m
+        return m
+    }
+
     private fun veNet(c: Canvas, kq: KetQuaBoCuc) {
-        // Vẽ liền trước, đứt sau cho gọn. Mỗi đoạn là đường ngang hoặc đứng.
-        for (n in kq.net) {
-            val p = when {
-                n.kieu == KieuNet.DUT && n.canHuyet -> cuDoDut
-                n.kieu == KieuNet.DUT -> cuDut
-                n.canHuyet -> cuDo
-                else -> cuNet
+        val cau = cauCua(kq)
+        // Đường phụ vẽ trước (nhạt), đường chính phủ lên trên.
+        for (luotPhu in booleanArrayOf(true, false)) {
+            for (n in kq.net) {
+                if (n.phu != luotPhu) continue
+                val p = when {
+                    n.kieu == KieuNet.DUT && n.canHuyet -> if (n.phu) cuPhuDoDut else cuDoDut
+                    n.kieu == KieuNet.DUT -> if (n.phu) cuPhuDut else cuDut
+                    n.canHuyet -> if (n.phu) cuPhuDo else cuDo
+                    else -> if (n.phu) cuPhu else cuNet
+                }
+                duong.reset()
+                duong.moveTo(n.x1, n.y1)
+                val xs = cau[n]
+                if (xs == null) {
+                    duong.lineTo(n.x2, n.y2)
+                } else {
+                    val huong = if (n.x2 >= n.x1) 1f else -1f
+                    val ds = if (huong > 0) xs else xs.reversed()
+                    for (x in ds) {
+                        duong.lineTo(x - huong * BAN_CAU, n.y1)
+                        duong.quadTo(x, n.y1 - 2 * BAN_CAU, x + huong * BAN_CAU, n.y1)
+                    }
+                    duong.lineTo(n.x2, n.y2)
+                }
+                c.drawPath(duong, p)
             }
-            duong.reset()
-            duong.moveTo(n.x1, n.y1)
-            duong.lineTo(n.x2, n.y2)
-            c.drawPath(duong, p)
         }
     }
 
