@@ -13,7 +13,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.Kq
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityInviteCodeBinding
 import com.example.my_app_giapha.model.VaiTro
 import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
@@ -36,7 +36,7 @@ class InviteCodeActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityInviteCodeBinding
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
     private var idKhongGian = 0
 
     private var ma: String? = null

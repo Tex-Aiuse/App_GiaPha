@@ -5,7 +5,7 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.example.my_app_giapha.data.Kq
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityJoinCodeBinding
 import com.example.my_app_giapha.ui.Routes
 import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
@@ -15,7 +15,7 @@ import com.example.my_app_giapha.ui.common.setup
 class JoinCodeActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityJoinCodeBinding
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

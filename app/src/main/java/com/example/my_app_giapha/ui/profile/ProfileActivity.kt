@@ -9,7 +9,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import com.example.my_app_giapha.data.Kq
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityProfileBinding
 import com.example.my_app_giapha.model.TaiKhoan
 import com.example.my_app_giapha.ui.Routes
@@ -24,7 +24,7 @@ import java.time.format.DateTimeFormatter
 class ProfileActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityProfileBinding
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

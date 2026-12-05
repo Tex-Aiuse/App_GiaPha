@@ -17,7 +17,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.my_app_giapha.data.AnhDaiDienO
 import com.example.my_app_giapha.data.Kq
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityAnhDaiDienBinding
 import com.example.my_app_giapha.databinding.DialogAvatarHistoryBinding
 import com.example.my_app_giapha.databinding.ItemAvatarHistoryBinding
@@ -49,7 +49,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityAnhDaiDienBinding
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
     private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var idO = 0

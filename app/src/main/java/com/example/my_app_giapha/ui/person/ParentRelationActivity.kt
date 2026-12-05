@@ -12,13 +12,12 @@ import android.view.WindowManager
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.ChieuQuanHe
 import com.example.my_app_giapha.data.DongQuanHeChaMe
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.QuanHeChaMeCuaO
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityRelationParentsBinding
 import com.example.my_app_giapha.databinding.DialogRelationAddBinding
 import com.example.my_app_giapha.databinding.DialogRelationEditBinding
@@ -46,7 +45,7 @@ class ParentRelationActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityRelationParentsBinding
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
     private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var idO = 0

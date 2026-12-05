@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 
 /** Các Ô và nội dung riêng của từng Ô. Sinh từ GiaPha_DuLieuMau.sql, không sửa tay. */
-object SamplePeople {
+object OThanhVienMau {
     private fun d(s: String) = LocalDate.parse(s)
     private fun dt(s: String) = LocalDateTime.parse(s)
 

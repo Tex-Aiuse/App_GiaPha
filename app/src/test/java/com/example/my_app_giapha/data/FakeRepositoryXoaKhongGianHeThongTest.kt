@@ -8,8 +8,8 @@ import org.junit.Test
 /** GD-25: AdminApp xóa không gian vi phạm (không gian 1 = họ Nguyễn). */
 class FakeRepositoryXoaKhongGianHeThongTest {
 
-    private fun adminApp() = FakeRepository().also { assertTrue(it.dangNhap("0901000001", SampleData.OTP).laOk) }
-    private fun nguoiThuong() = FakeRepository().also { assertTrue(it.dangNhap("0912345678", SampleData.OTP).laOk) }
+    private fun adminApp() = FakeRepository().also { assertTrue(it.dangNhap("0901000001", DuLieuMau.OTP).laOk) }
+    private fun nguoiThuong() = FakeRepository().also { assertTrue(it.dangNhap("0912345678", DuLieuMau.OTP).laOk) }
 
     private fun loiCua(r: Kq<Unit>) = (r as Kq.Loi).loi
 

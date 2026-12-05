@@ -17,7 +17,7 @@ import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.DongHonNhan
 import com.example.my_app_giapha.data.HonNhanCuaO
 import com.example.my_app_giapha.data.Kq
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityMarriageBinding
 import com.example.my_app_giapha.databinding.DialogMarriageEditBinding
 import com.example.my_app_giapha.databinding.DialogRelationAddBinding
@@ -30,7 +30,6 @@ import com.example.my_app_giapha.ui.common.setup
 import com.example.my_app_giapha.ui.common.showConfirmDialog
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import com.example.my_app_giapha.ui.common.hienCuaO
 
@@ -47,7 +46,7 @@ class MarriageActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityMarriageBinding
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
     private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var idO = 0

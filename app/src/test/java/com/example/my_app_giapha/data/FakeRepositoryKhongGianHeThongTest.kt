@@ -8,7 +8,7 @@ import org.junit.Test
 /** GD-23: tìm theo tên không gian và lọc nâng cao (tên chủ, SĐT chủ, ngày tạo) trên dữ liệu mẫu 4 không gian. */
 class FakeRepositoryKhongGianHeThongTest {
 
-    private fun adminApp() = FakeRepository().also { assertTrue(it.dangNhap("0901000001", SampleData.OTP).laOk) }
+    private fun adminApp() = FakeRepository().also { assertTrue(it.dangNhap("0901000001", DuLieuMau.OTP).laOk) }
 
     private fun ids(repo: FakeRepository, loc: BoLocKhongGian, trang: Int = 1) =
         (repo.danhSachKhongGianHeThong(loc, trang) as Kq.Ok).giaTri.ds.map { it.khongGian.idKhongGian }
@@ -84,7 +84,7 @@ class FakeRepositoryKhongGianHeThongTest {
     @Test
     fun chiAdminAppDuocXem() {
         val repo = FakeRepository()
-        assertTrue(repo.dangNhap("0912345678", SampleData.OTP).laOk)            // Thành viên thường
+        assertTrue(repo.dangNhap("0912345678", DuLieuMau.OTP).laOk)            // Thành viên thường
         val r = repo.danhSachKhongGianHeThong(BoLocKhongGian(), 1)
         assertTrue(r is Kq.Loi && r.loi == LoiApp.KHONG_CO_QUYEN)
     }

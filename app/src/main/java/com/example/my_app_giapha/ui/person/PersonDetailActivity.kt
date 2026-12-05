@@ -18,7 +18,7 @@ import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.ChiTietO
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.NguoiLienQuan
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.data.TacDongXoa
 import com.example.my_app_giapha.databinding.ActivityPersonDetailBinding
 import com.example.my_app_giapha.databinding.DialogDeathBinding
@@ -35,7 +35,6 @@ import com.example.my_app_giapha.ui.common.setup
 import com.example.my_app_giapha.ui.common.showConfirmDialog
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import com.example.my_app_giapha.ui.common.AnhLoader
 import com.example.my_app_giapha.model.KhungAvatar
@@ -55,7 +54,7 @@ class PersonDetailActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityPersonDetailBinding
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
     private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var idO = 0

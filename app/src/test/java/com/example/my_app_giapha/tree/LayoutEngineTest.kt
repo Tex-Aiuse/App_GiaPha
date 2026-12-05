@@ -1,6 +1,6 @@
 package com.example.my_app_giapha.tree
 
-import com.example.my_app_giapha.data.SampleData
+import com.example.my_app_giapha.data.DuLieuMau
 import com.example.my_app_giapha.model.OThanhVien
 import com.example.my_app_giapha.model.QHeHonNhan
 import com.example.my_app_giapha.model.QuanHeChaMe
@@ -14,14 +14,14 @@ class LayoutEngineTest {
     private class Cay(val o: List<OThanhVien>, val ket: KetQuaBoCuc)
 
     private fun cay(idKhongGian: Int): Cay {
-        val o = SampleData.oThanhVien.filter { it.idKhongGian == idKhongGian }
+        val o = DuLieuMau.oThanhVien.filter { it.idKhongGian == idKhongGian }
         val ids = o.map { it.idOThanhVien }.toSet()
-        val qh: List<QuanHeChaMe> = SampleData.quanHeChaMe.filter { it.idCon in ids && it.idPhuHuynh in ids }
-        val hn: List<QHeHonNhan> = SampleData.honNhan.filter { it.idChong in ids && it.idVo in ids }
+        val qh: List<QuanHeChaMe> = DuLieuMau.quanHeChaMe.filter { it.idCon in ids && it.idPhuHuynh in ids }
+        val hn: List<QHeHonNhan> = DuLieuMau.honNhan.filter { it.idChong in ids && it.idVo in ids }
         return Cay(o, LayoutEngine.tinh(o, qh, hn))
     }
 
-    private val tatCa get() = SampleData.khongGian.map { it.idKhongGian }
+    private val tatCa get() = DuLieuMau.khongGian.map { it.idKhongGian }
 
     @Test
     fun moiOMotThe() {
@@ -29,7 +29,7 @@ class LayoutEngineTest {
             val c = cay(kg)
             val tatCaId = c.o.map { it.idOThanhVien }.toSet()
             val coThe = c.ket.the.map { it.id }.toSet()
-            val coDongAn = SampleData.quanHeChaMe.any { !it.hienThiLienKet && it.idCon in tatCaId }
+            val coDongAn = DuLieuMau.quanHeChaMe.any { !it.hienThiLienKet && it.idCon in tatCaId }
             if (coDongAn) assertTrue("không gian $kg", coThe.size < tatCaId.size && tatCaId.containsAll(coThe))
             else assertEquals("không gian $kg", tatCaId, coThe)
         }
@@ -107,10 +107,10 @@ class LayoutEngineTest {
 
     /** Họ Nguyễn, ẩn hôn nhân Nam (8) – Hạnh (9), id hôn nhân 5. */
     private fun cayAnHonNhanNamHanh(): KetQuaBoCuc {
-        val o = SampleData.oThanhVien.filter { it.idKhongGian == 1 }
+        val o = DuLieuMau.oThanhVien.filter { it.idKhongGian == 1 }
         val ids = o.map { it.idOThanhVien }.toSet()
-        val qh = SampleData.quanHeChaMe.filter { it.idCon in ids && it.idPhuHuynh in ids }
-        val hn = SampleData.honNhan.filter { it.idChong in ids && it.idVo in ids }
+        val qh = DuLieuMau.quanHeChaMe.filter { it.idCon in ids && it.idPhuHuynh in ids }
+        val hn = DuLieuMau.honNhan.filter { it.idChong in ids && it.idVo in ids }
             .map { if (it.id == 5) it.copy(hienThiLienKet = false) else it }
         return LayoutEngine.tinh(o, qh, hn)
     }

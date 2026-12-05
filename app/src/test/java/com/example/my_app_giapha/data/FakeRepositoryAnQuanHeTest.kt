@@ -9,7 +9,7 @@ import org.junit.Test
 class FakeRepositoryAnQuanHeTest {
 
     private fun dangNhap(repo: FakeRepository, sdt: String) {
-        assertTrue(repo.dangNhap(sdt, SampleData.OTP).laOk)
+        assertTrue(repo.dangNhap(sdt, DuLieuMau.OTP).laOk)
     }
 
     private fun soThe(repo: FakeRepository): Int =

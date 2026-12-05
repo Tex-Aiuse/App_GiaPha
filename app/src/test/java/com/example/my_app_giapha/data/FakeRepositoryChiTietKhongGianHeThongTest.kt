@@ -9,8 +9,8 @@ import org.junit.Test
 /** GD-24: chi tiết không gian và dữ liệu cây chỉ xem của AdminApp (không gian 1 = họ Nguyễn, do Lan tạo). */
 class FakeRepositoryChiTietKhongGianHeThongTest {
 
-    private fun adminApp() = FakeRepository().also { assertTrue(it.dangNhap("0901000001", SampleData.OTP).laOk) }
-    private fun nguoiThuong() = FakeRepository().also { assertTrue(it.dangNhap("0912345678", SampleData.OTP).laOk) }
+    private fun adminApp() = FakeRepository().also { assertTrue(it.dangNhap("0901000001", DuLieuMau.OTP).laOk) }
+    private fun nguoiThuong() = FakeRepository().also { assertTrue(it.dangNhap("0912345678", DuLieuMau.OTP).laOk) }
 
     private fun chiTiet(r: FakeRepository, id: Int) = (r.chiTietKhongGianHeThong(id) as Kq.Ok).giaTri
 
@@ -19,7 +19,7 @@ class FakeRepositoryChiTietKhongGianHeThongTest {
         val d = chiTiet(adminApp(), 1)
         assertEquals("Nguyễn Thị Lan", d.nguoiTao?.tenHienThi)
         assertEquals("0905222444", d.nguoiTao?.sdt)
-        assertEquals(SampleData.oThanhVien.count { it.idKhongGian == 1 }, d.soO)
+        assertEquals(DuLieuMau.oThanhVien.count { it.idKhongGian == 1 }, d.soO)
         assertTrue(d.soO > 0)
     }
 
@@ -67,7 +67,7 @@ class FakeRepositoryChiTietKhongGianHeThongTest {
     fun duLieuCayDayDuVaVaiTroGiaLaKhachTam() {
         val r = adminApp()
         val cay = (r.duLieuCayChoAdminApp(1) as Kq.Ok).giaTri
-        assertEquals(SampleData.oThanhVien.count { it.idKhongGian == 1 }, cay.oThanhVien.size)
+        assertEquals(DuLieuMau.oThanhVien.count { it.idKhongGian == 1 }, cay.oThanhVien.size)
         assertEquals(VaiTro.KHACH_TAM, cay.toi.vaiTro)
         assertNull(cay.toi.idOThanhVien)
         assertTrue(cay.quanHeChaMe.isNotEmpty())
@@ -86,9 +86,9 @@ class FakeRepositoryChiTietKhongGianHeThongTest {
     fun cayKhongGianRiengTuVanXemDuoc() {
         val r = adminApp()
         // Đăng nhập Admin họ Nguyễn để bật riêng tư, rồi quay lại AdminApp (cùng một FakeRepository)
-        assertTrue(r.dangNhap("0905222444", SampleData.OTP).laOk)
+        assertTrue(r.dangNhap("0905222444", DuLieuMau.OTP).laOk)
         assertTrue(r.datRiengTu(1, true).laOk)
-        assertTrue(r.dangNhap("0901000001", SampleData.OTP).laOk)
+        assertTrue(r.dangNhap("0901000001", DuLieuMau.OTP).laOk)
         assertTrue(r.duLieuCayChoAdminApp(1).laOk)
         assertTrue(r.chiTietKhongGianHeThong(1).laOk)
     }

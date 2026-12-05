@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 
 /** Quan hệ cha/mẹ - con và hôn nhân. Sinh từ GiaPha_DuLieuMau.sql, không sửa tay. */
-object SampleRelations {
+object QuanHeMau {
     private fun d(s: String) = LocalDate.parse(s)
     private fun dt(s: String) = LocalDateTime.parse(s)
 

@@ -15,7 +15,7 @@ import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.BoLocKhongGian
 import com.example.my_app_giapha.data.DongKhongGianHeThong
 import com.example.my_app_giapha.data.Kq
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.data.TrangKhongGianHeThong
 import com.example.my_app_giapha.databinding.ActivityKhongGianHeThongBinding
 import com.example.my_app_giapha.databinding.DialogLocKhongGianBinding
@@ -36,7 +36,7 @@ class KhongGianHeThongFragment : Fragment() {
 
     private var _b: ActivityKhongGianHeThongBinding? = null
     private val b get() = _b!!
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
     private val fmtNgay = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var trang = 1
     private var loc = BoLocKhongGian()

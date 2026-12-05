@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.LoiApp
-import com.example.my_app_giapha.data.Services
+import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityRegisterBinding
 import com.example.my_app_giapha.ui.Routes
 import com.example.my_app_giapha.ui.common.applySystemBarsPadding
@@ -20,7 +20,7 @@ class RegisterActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityRegisterBinding
     private lateinit var otp: OtpBlock
-    private val repo get() = Services.repository
+    private val repo get() = DichVu.repository
     private var phone = ""
 
     private val name get() = b.etName.text.toString().trim()

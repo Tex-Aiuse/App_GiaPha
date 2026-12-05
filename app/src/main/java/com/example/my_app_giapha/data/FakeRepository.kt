@@ -9,20 +9,20 @@ import java.time.LocalDateTime
  */
 class FakeRepository : Repository {
 
-    private val taiKhoan = SampleData.taiKhoan.toMutableList()
-    private val khongGian = SampleData.khongGian.toMutableList()
-    private val thanVien = SampleData.thanVien.toMutableList()
-    private val maCode = SampleData.maCode.toMutableList()
-    private val oThanhVien = SampleData.oThanhVien.toMutableList()
-    private val quanHeChaMe = SampleData.quanHeChaMe.toMutableList()
-    private val honNhan = SampleData.honNhan.toMutableList()
-    private val avatar = SampleData.avatar.toMutableList()
+    private val taiKhoan = DuLieuMau.taiKhoan.toMutableList()
+    private val khongGian = DuLieuMau.khongGian.toMutableList()
+    private val thanVien = DuLieuMau.thanVien.toMutableList()
+    private val maCode = DuLieuMau.maCode.toMutableList()
+    private val oThanhVien = DuLieuMau.oThanhVien.toMutableList()
+    private val quanHeChaMe = DuLieuMau.quanHeChaMe.toMutableList()
+    private val honNhan = DuLieuMau.honNhan.toMutableList()
+    private val avatar = DuLieuMau.avatar.toMutableList()
     private var idHienTai: Int? = null
     /** Bật true để thử trạng thái "Lỗi kết nối" (mọi hàm đọc cây và danh sách trả lỗi). */
     var giaLapLoi: Boolean = false
-    private val cuocDoi = SampleData.cuocDoi.toMutableList()
-    private val binhLuan = SampleData.binhLuan.toMutableList()
-    private val thanhTuu = SampleData.thanhTuu.toMutableList()
+    private val cuocDoi = DuLieuMau.cuocDoi.toMutableList()
+    private val binhLuan = DuLieuMau.binhLuan.toMutableList()
+    private val thanhTuu = DuLieuMau.thanhTuu.toMutableList()
 
     private fun loi(l: LoiApp, tb: String) = Kq.Loi(l, tb)
     private fun matKetNoi() = loi(LoiApp.MAT_KET_NOI, "Không thể tải dữ liệu. Vui lòng kiểm tra kết nối.")
@@ -49,7 +49,7 @@ class FakeRepository : Repository {
     override fun dangKy(ten: String, sdt: String, otp: String): Kq<TaiKhoan> {
         if (ten.isBlank()) return loi(LoiApp.DU_LIEU_KHONG_HOP_LE, "Vui lòng nhập tên của bạn")
         guiMaDangKy(sdt).khiLoi { return it }
-        if (otp != SampleData.OTP) return loi(LoiApp.OTP_SAI, "Mã xác thực không đúng")
+        if (otp != DuLieuMau.OTP) return loi(LoiApp.OTP_SAI, "Mã xác thực không đúng")
         val moi = TaiKhoan(
             idTaiKhoan = (taiKhoan.maxOfOrNull { it.idTaiKhoan } ?: 0) + 1,
             tenHienThi = ten.trim(), sdt = sdt,
@@ -62,7 +62,7 @@ class FakeRepository : Repository {
 
     override fun dangNhap(sdt: String, otp: String): Kq<TaiKhoan> {
         guiMaDangNhap(sdt).khiLoi { return it }
-        if (otp != SampleData.OTP) return loi(LoiApp.OTP_SAI, "Mã xác thực không đúng")
+        if (otp != DuLieuMau.OTP) return loi(LoiApp.OTP_SAI, "Mã xác thực không đúng")
         val i = taiKhoan.indexOfFirst { it.sdt == sdt }
         val capNhat = taiKhoan[i].copy(lanDangNhapCuoi = LocalDateTime.now())
         taiKhoan[i] = capNhat

@@ -10,7 +10,7 @@ class QuanHeAnTest {
     private fun ds(repo: FakeRepository) = danhSachDuongAn((repo.duLieuCay(1) as Kq.Ok).giaTri)
 
     private fun admin(): FakeRepository =
-        FakeRepository().also { assertTrue(it.dangNhap("0905222444", SampleData.OTP).laOk) }
+        FakeRepository().also { assertTrue(it.dangNhap("0905222444", DuLieuMau.OTP).laOk) }
 
     @Test
     fun duLieuMauCoMotDuongAn() {

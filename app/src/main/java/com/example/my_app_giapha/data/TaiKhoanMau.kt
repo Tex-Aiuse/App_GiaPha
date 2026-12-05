@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 
 /** Tài khoản, mã xác thực, không gian, vai trò trong không gian, mã mời. Sinh từ GiaPha_DuLieuMau.sql, không sửa tay. */
-object SampleAccounts {
+object TaiKhoanMau {
     private fun d(s: String) = LocalDate.parse(s)
     private fun dt(s: String) = LocalDateTime.parse(s)
     /** Mã mời và mã OTP mẫu tính từ lúc mở app, để luôn còn hạn. */
