@@ -36,8 +36,6 @@ class CayGiaPhaView @JvmOverloads constructor(
         const val CHU_TEN = 10f
         const val CHU_DOI = 11f
         const val CHU_TIEU_DE = 12f
-        private val xanhNhat = ResourcesCompat.getColor(resources, R.color.xanh_dai_doi, null)   // avatar + nền nhóm chẵn
-        private val kem = ResourcesCompat.getColor(resources, R.color.kem_nhom_le, null)         // nền nhóm lẻ
         const val NHAN_AN_RONG = 48f                  // nhãn "Ẩn": kích thước theo dp màn hình, không đổi theo zoom
         const val NHAN_AN_CAO = 28f
     }
@@ -138,6 +136,8 @@ class CayGiaPhaView @JvmOverloads constructor(
     // ---- màu và cọ ----
     private val nau = ResourcesCompat.getColor(resources, R.color.nau_chinh, null)
     private val nauDam = ResourcesCompat.getColor(resources, R.color.chu_chinh, null)
+    private val xanhNhat = ResourcesCompat.getColor(resources, R.color.xanh_dai_doi, null)   // avatar + nền nhóm chẵn
+    private val kem = ResourcesCompat.getColor(resources, R.color.kem_nhom_le, null)         // nền nhóm lẻ
     private val chuPhu = ResourcesCompat.getColor(resources, R.color.chu_phu, null)
     private val vien = ResourcesCompat.getColor(resources, R.color.vien_mac_dinh, null)
     private val vang = ResourcesCompat.getColor(resources, R.color.vang, null)
