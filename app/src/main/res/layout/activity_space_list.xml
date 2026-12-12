@@ -47,7 +47,7 @@
                     android:paddingEnd="16dp"
                     android:paddingBottom="112dp" />
 
-                <com.example.my_app_giapha.ui.common.StateView
+                <com.example.my_app_giapha.ui.common.TrangThaiView
                     android:id="@+id/stateView"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />

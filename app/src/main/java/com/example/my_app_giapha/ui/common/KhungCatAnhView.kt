@@ -22,7 +22,7 @@ import kotlin.math.roundToInt
  *  - chụm hai ngón để thu phóng khung.
  * cat() trả về phần ảnh gốc nằm trong khung.
  */
-class CropView @JvmOverloads constructor(
+class KhungCatAnhView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : View(context, attrs) {

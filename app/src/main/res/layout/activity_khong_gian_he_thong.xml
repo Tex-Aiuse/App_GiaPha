@@ -148,14 +148,14 @@
                 android:paddingBottom="8dp" />
         </ScrollView>
 
-        <com.example.my_app_giapha.ui.common.StateView
+        <com.example.my_app_giapha.ui.common.TrangThaiView
             android:id="@+id/stateView"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
     </FrameLayout>
 
     <!-- Ghim đáy -->
-    <com.example.my_app_giapha.ui.common.PaginationView
+    <com.example.my_app_giapha.ui.common.PhanTrangView
         android:id="@+id/pagination"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />

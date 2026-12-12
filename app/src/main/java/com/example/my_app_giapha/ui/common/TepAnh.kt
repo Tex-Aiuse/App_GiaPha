@@ -17,7 +17,7 @@ import kotlin.math.max
  * Chỉ nhận JPG và PNG. Ảnh lưu ra luôn là JPEG, cạnh dài tối đa 1024px nên rất nhẹ (dưới 5MB).
  * Đường dẫn file lưu bắt đầu bằng "/" nên AnhLoader nạp được.
  */
-object AnhFile {
+object TepAnh {
     private const val TOI_DA_GOC = 25L * 1024 * 1024   // chỉ để chặn ảnh khổng lồ làm tràn bộ nhớ
     const val CANH_TOI_DA = 1024
     private const val CHAT_LUONG = 88

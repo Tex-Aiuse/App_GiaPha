@@ -10,7 +10,7 @@ import com.example.my_app_giapha.model.KhungAvatar
  * Ảnh nạp qua AnhLoader (có cache) nên cuộn danh sách không bị chậm.
  */
 fun AvatarView.hienCuaO(a: Avatar?, hoTen: String, conSong: Boolean = true) {
-    val bm = AnhLoader.tai(context, a?.duongDanAnh, 256)
+    val bm = BoNapAnh.tai(context, a?.duongDanAnh, 256)
     hien(
         bm, initialOf(hoTen),
         KhungAvatar.fromDb(a?.loaiKhung), HieuUngAvatar.fromDb(a?.hieuUng),

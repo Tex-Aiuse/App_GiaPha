@@ -13,14 +13,7 @@ import androidx.core.content.ContextCompat
 import com.example.my_app_giapha.R
 import com.google.android.material.button.MaterialButton
 
-/**
- * Trạng thái dùng chung cho màn danh sách. Đặt đè lên danh sách (cùng kích thước):
- *   stateView.showLoading()                      khung xương nhấp nháy
- *   stateView.showEmpty("Chưa có thành viên.")   hình minh họa + một dòng chữ
- *   stateView.showError { tải lại }              icon lỗi + "Thử lại"
- *   stateView.hide()                             có dữ liệu thì ẩn đi
- */
-class StateView @JvmOverloads constructor(
+class TrangThaiView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : FrameLayout(context, attrs) {

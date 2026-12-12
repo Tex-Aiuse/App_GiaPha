@@ -10,7 +10,7 @@ import androidx.core.content.ContextCompat
 import com.example.my_app_giapha.R
 
 /** Vòng tròn đếm ngược: nền xám nhạt, cung nâu thể hiện phần còn lại (progress 1 = đầy, 0 = hết). Đặt vuông, ví dụ 160dp. */
-class CountdownRingView @JvmOverloads constructor(
+class VongDemNguocView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : View(context, attrs) {

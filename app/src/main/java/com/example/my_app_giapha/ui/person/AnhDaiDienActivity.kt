@@ -25,8 +25,8 @@ import com.example.my_app_giapha.databinding.ItemAvatarOptionBinding
 import com.example.my_app_giapha.model.Avatar
 import com.example.my_app_giapha.model.HieuUngAvatar
 import com.example.my_app_giapha.model.KhungAvatar
-import com.example.my_app_giapha.ui.common.AnhFile
-import com.example.my_app_giapha.ui.common.AnhLoader
+import com.example.my_app_giapha.ui.common.TepAnh
+import com.example.my_app_giapha.ui.common.BoNapAnh
 import com.example.my_app_giapha.ui.common.AvatarView
 import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
 import com.example.my_app_giapha.ui.common.initialOf
@@ -65,7 +65,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
 
     private val chonAnh = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri == null) return@registerForActivityResult
-        AnhFile.kiemTra(this, uri)?.let {
+        TepAnh.kiemTra(this, uri)?.let {
             Snackbar.make(b.root, it, Snackbar.LENGTH_LONG).show()
             return@registerForActivityResult
         }
@@ -80,7 +80,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
     private val cat = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         if (r.resultCode != Activity.RESULT_OK) return@registerForActivityResult
         val duong = r.data?.getStringExtra(CropAnhActivity.EXTRA_KET_QUA) ?: return@registerForActivityResult
-        val bm = AnhLoader.tai(this, duong, AnhFile.CANH_TOI_DA)
+        val bm = BoNapAnh.tai(this, duong, TepAnh.CANH_TOI_DA)
         if (bm == null) {
             Snackbar.make(b.root, "Không đọc được ảnh vừa cắt", Snackbar.LENGTH_LONG).show()
             return@registerForActivityResult
@@ -142,7 +142,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
         du = d
         b.stateView.hide()
         b.appBar.tvTitle.text = "Ảnh đại diện — ${d.o.hoTen}"
-        anhDangDung = AnhLoader.tai(this, d.dangDung?.duongDanAnh)
+        anhDangDung = BoNapAnh.tai(this, d.dangDung?.duongDanAnh)
         khungChon = KhungAvatar.fromDb(d.dangDung?.loaiKhung)
         hieuChon = HieuUngAvatar.fromDb(d.dangDung?.hieuUng)
         veXemTruoc()
@@ -191,7 +191,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
         val chu = initialOf(d.o.hoTen)
         for (a in d.lichSu) {
             val t = ItemAvatarHistoryBinding.inflate(layoutInflater, b.gridHistory, false)
-            t.avatar.hien(AnhLoader.tai(this, a.duongDanAnh), chu, KhungAvatar.VUONG_BO_GOC, HieuUngAvatar.GOC, khongVien = true, banKinhDp = 12f)
+            t.avatar.hien(BoNapAnh.tai(this, a.duongDanAnh), chu, KhungAvatar.VUONG_BO_GOC, HieuUngAvatar.GOC, khongVien = true, banKinhDp = 12f)
             t.tvDate.text = a.ngayTao.format(fmt)
             t.root.setOnClickListener { hopXemLai(a, t.avatar) }
             val lp = GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f)).apply {
@@ -220,7 +220,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
     /** Ảnh mới: chép vào bộ nhớ app rồi ghi thành ảnh đang dùng; ảnh cũ tự chuyển sang lịch sử. */
     private fun luuAnhMoi(tam: String) {
         b.btnSave.isEnabled = false
-        val dich = runCatching { AnhFile.chepVaoAvatar(this, File(tam), idO) }.getOrNull()
+        val dich = runCatching { TepAnh.chepVaoAvatar(this, File(tam), idO) }.getOrNull()
         if (dich == null) {
             b.btnSave.isEnabled = true
             Snackbar.make(b.root, "Không lưu được ảnh. Vui lòng thử lại.", Snackbar.LENGTH_LONG).show()
@@ -246,7 +246,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
     private fun hopXemLai(a: Avatar, o: AvatarView) {
         val d = DialogAvatarHistoryBinding.inflate(LayoutInflater.from(this))
         d.avatar.hien(
-            AnhLoader.tai(this, a.duongDanAnh), initialOf(du?.o?.hoTen.orEmpty()),
+            BoNapAnh.tai(this, a.duongDanAnh), initialOf(du?.o?.hoTen.orEmpty()),
             KhungAvatar.VUONG_BO_GOC, HieuUngAvatar.GOC, khongVien = true, banKinhDp = 12f
         )
         d.tvDate.text = "Tải lên ngày ${a.ngayTao.format(fmt)}"

@@ -72,7 +72,7 @@
                 app:iconTint="@color/white" />
         </LinearLayout>
 
-        <com.example.my_app_giapha.ui.common.StateView
+        <com.example.my_app_giapha.ui.common.TrangThaiView
             android:id="@+id/stateView"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />

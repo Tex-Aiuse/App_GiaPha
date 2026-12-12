@@ -5,11 +5,6 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.example.my_app_giapha.R
 
-/**
- * Đặt chữ và màu cho nhãn vai trò.
- * role dùng đúng giá trị trong CSDL: "Admin", "QuanLy", "ThanhVien", "ThanhVienHo", "KhachTam".
- * TextView cần có style Widget.GiaPha.Badge.
- */
 fun TextView.setRoleBadge(role: String) {
     val (label, bg, fg, stroke) = when (role) {
         "Admin" -> BadgeSpec("Admin", R.color.brown_primary, R.color.white, null)

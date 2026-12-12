@@ -36,7 +36,7 @@ import com.example.my_app_giapha.ui.common.showConfirmDialog
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import com.example.my_app_giapha.ui.common.AnhLoader
+import com.example.my_app_giapha.ui.common.BoNapAnh
 import com.example.my_app_giapha.model.KhungAvatar
 import com.example.my_app_giapha.model.HieuUngAvatar
 import com.example.my_app_giapha.ui.common.hienCuaO
@@ -117,7 +117,7 @@ class PersonDetailActivity : AppCompatActivity() {
         // ảnh đại diện: ảnh thật nếu có, không thì chữ cái đầu
         val g = ct.anhDangDung
         b.avatarView.hien(
-            AnhLoader.tai(this, g?.duongDanAnh), initialOf(o.hoTen),
+            BoNapAnh.tai(this, g?.duongDanAnh), initialOf(o.hoTen),
             KhungAvatar.fromDb(g?.loaiKhung), HieuUngAvatar.fromDb(g?.hieuUng)
         )
         b.ivCrown.visibility = if (o.laTruongToc) View.VISIBLE else View.GONE

@@ -15,15 +15,6 @@ fun View.anBanPhim() {
     imm.hideSoftInputFromWindow(windowToken, 0)
 }
 
-/**
- * Chạm ra ngoài ô nhập thì ẩn bàn phím, và cú chạm đó KHÔNG đi tiếp xuống view bên dưới
- * (ví dụ không mở nhầm một mục trong danh sách). Chỉ tác dụng khi bàn phím đang hiện.
- *
- * Cách dùng trong Activity:
- *   private val chamNgoai = ChamNgoaiAnBanPhim(this)
- *   override fun dispatchTouchEvent(ev: MotionEvent) =
- *       if (chamNgoai.xuLy(ev)) true else super.dispatchTouchEvent(ev)
- */
 class ChamNgoaiAnBanPhim(private val activity: Activity) {
     private var dangNuot = false   // cú chạm đã bị nuốt: nuốt luôn phần còn lại của nó (kéo, nhấc tay)
 

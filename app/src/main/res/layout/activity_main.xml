@@ -55,7 +55,7 @@
             android:layout_marginTop="8dp" />
     </LinearLayout>
 
-    <com.example.my_app_giapha.ui.common.StateView
+    <com.example.my_app_giapha.ui.common.TrangThaiView
         android:id="@+id/stateView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -66,7 +66,7 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <com.example.my_app_giapha.ui.common.PaginationView
+    <com.example.my_app_giapha.ui.common.PhanTrangView
         android:id="@+id/pagination"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />

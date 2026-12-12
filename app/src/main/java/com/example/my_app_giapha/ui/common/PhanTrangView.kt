@@ -13,12 +13,8 @@ import com.google.android.material.button.MaterialButton
 
 /**
  * Thanh phân trang "Trang trước | Trang n / N | Trang sau" (AdminApp, 20 dòng mỗi trang).
- * Dùng:
- *   pagination.onPageChange = { page -> tải trang đó }
- *   pagination.setPage(page = 1, totalPages = PaginationView.totalPages(soDong))
- * Trang đánh số từ 1.
  */
-class PaginationView @JvmOverloads constructor(
+class PhanTrangView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : FrameLayout(context, attrs) {

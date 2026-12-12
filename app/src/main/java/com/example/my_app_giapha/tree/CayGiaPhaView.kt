@@ -22,7 +22,7 @@ import android.graphics.Bitmap
 import com.example.my_app_giapha.model.Avatar
 import com.example.my_app_giapha.model.HieuUngAvatar
 import com.example.my_app_giapha.model.KhungAvatar
-import com.example.my_app_giapha.ui.common.AnhLoader
+import com.example.my_app_giapha.ui.common.BoNapAnh
 import com.example.my_app_giapha.ui.common.AvatarPainter
 
 class CayGiaPhaView @JvmOverloads constructor(
@@ -215,7 +215,7 @@ class CayGiaPhaView @JvmOverloads constructor(
         // Ảnh nhỏ (256px) vì thẻ chỉ rộng 36 đơn vị; AnhLoader có cache nên lần sau không giải mã lại
         anhTheoId = anh.mapValues { (_, a) ->
             AnhThe(
-                AnhLoader.tai(context, a.duongDanAnh, 256),
+                BoNapAnh.tai(context, a.duongDanAnh, 256),
                 KhungAvatar.fromDb(a.loaiKhung), HieuUngAvatar.fromDb(a.hieuUng)
             )
         }

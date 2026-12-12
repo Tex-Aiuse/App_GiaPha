@@ -16,11 +16,6 @@ import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
 import com.example.my_app_giapha.R
 
-/**
- * Gọi: binding.appBar.setup(this, "Hồ sơ cá nhân")
- * Tiêu đề dài: setup(this, "Quan hệ cha/mẹ", subtitle = "Nguyễn Văn Nam")
- * Màn gốc không có nút quay lại: showBack = false
- */
 fun ViewAppBarBinding.setup(
     activity: ComponentActivity,
     title: String,

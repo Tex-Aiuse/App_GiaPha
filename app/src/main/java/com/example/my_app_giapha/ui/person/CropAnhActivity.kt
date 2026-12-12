@@ -9,7 +9,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.my_app_giapha.databinding.ActivityCropAnhBinding
-import com.example.my_app_giapha.ui.common.AnhFile
+import com.example.my_app_giapha.ui.common.TepAnh
 import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
 import com.example.my_app_giapha.ui.common.setup
 import com.google.android.material.snackbar.Snackbar
@@ -52,10 +52,10 @@ class CropAnhActivity : AppCompatActivity() {
 
     /** Kiểm tra rồi đọc ảnh ở luồng nền, xong đưa vào khung cắt. */
     private fun nap(uri: Uri) {
-        AnhFile.kiemTra(this, uri)?.let { thongBao(it); return }
+        TepAnh.kiemTra(this, uri)?.let { thongBao(it); return }
         batDauXuLy(true)
         Thread {
-            val bm = AnhFile.docAnh(this, uri)
+            val bm = TepAnh.docAnh(this, uri)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 batDauXuLy(false)
@@ -71,8 +71,8 @@ class CropAnhActivity : AppCompatActivity() {
         val vuong = b.cropView.cat() ?: return
         batDauXuLy(true)
         Thread {
-            val tep = File(AnhFile.thuMucTam(this), "crop_${System.currentTimeMillis()}.jpg")
-            val ok = runCatching { AnhFile.luuJpeg(vuong, tep) }.isSuccess
+            val tep = File(TepAnh.thuMucTam(this), "crop_${System.currentTimeMillis()}.jpg")
+            val ok = runCatching { TepAnh.luuJpeg(vuong, tep) }.isSuccess
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (!ok) {

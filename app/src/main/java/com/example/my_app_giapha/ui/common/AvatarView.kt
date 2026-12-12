@@ -18,7 +18,7 @@ import kotlin.math.max
  *  - dạng "avatars/nam_20250910.jpg" của dữ liệu mẫu: tìm ảnh trong res/drawable theo tên không đuôi
  *    ("nam_20250910"). Không có thì trả null và màn hình hiện chữ cái đầu thay ảnh.
  */
-object AnhLoader {
+object BoNapAnh {
     private val cache = object : LruCache<String, Bitmap>(24 * 1024 * 1024) {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
     }

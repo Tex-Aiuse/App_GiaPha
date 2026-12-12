@@ -12,7 +12,7 @@ import androidx.core.content.res.ResourcesCompat
 import com.example.my_app_giapha.R
 
 /** Nhóm lựa chọn 1-trong-n dạng viên thuốc (Nam/Nữ/Khác, Ruột/Nuôi/Kế). Đặt layout_height = 52dp. */
-class SegmentedControl @JvmOverloads constructor(
+class ThanhChuyenMucView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : LinearLayout(context, attrs) {

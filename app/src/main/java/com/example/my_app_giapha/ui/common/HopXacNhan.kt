@@ -12,14 +12,6 @@ import androidx.core.content.ContextCompat
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.databinding.DialogConfirmBinding
 
-/**
- * Hộp thoại xác nhận dùng chung.
- * destructive = true: nút xác nhận đỏ (xóa, chặn, cấm, gỡ...); false: nút nâu.
- * Ví dụ:
- *   showConfirmDialog("Xóa Gia phả họ Nguyễn?", "Toàn bộ dữ liệu sẽ bị xóa vĩnh viễn.", "Xóa") { ... }
- * iconRes: biểu tượng riêng thay cho dấu cảnh báo mặc định (ví dụ ổ khóa).
- * onCancel: gọi khi người dùng bấm Hủy hoặc đóng hộp thoại mà chưa xác nhận.
- */
 fun Context.showConfirmDialog(
     title: String,
     message: String,
