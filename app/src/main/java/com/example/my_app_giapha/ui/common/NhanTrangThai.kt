@@ -5,28 +5,28 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.example.my_app_giapha.R
 
-fun TextView.setRoleBadge(role: String) {
+fun TextView.datNhanVaiTro(role: String) {
     val (label, bg, fg, stroke) = when (role) {
-        "Admin" -> BadgeSpec("Admin", R.color.brown_primary, R.color.white, null)
-        "QuanLy" -> BadgeSpec("Quản lý", R.color.peach, R.color.brown_pressed, null)
-        "ThanhVien" -> BadgeSpec("Thành viên", R.color.green_light, R.color.green_dark, null)
-        "ThanhVienHo" -> BadgeSpec("Thành viên hờ", R.color.surface, R.color.brown_primary, R.color.brown_primary)
-        else -> BadgeSpec("Khách tạm", R.color.peach_light, R.color.text_secondary, null)
+        "Admin" -> ThongSoNhan("Admin", R.color.brown_primary, R.color.white, null)
+        "QuanLy" -> ThongSoNhan("Quản lý", R.color.peach, R.color.brown_pressed, null)
+        "ThanhVien" -> ThongSoNhan("Thành viên", R.color.green_light, R.color.green_dark, null)
+        "ThanhVienHo" -> ThongSoNhan("Thành viên hờ", R.color.surface, R.color.brown_primary, R.color.brown_primary)
+        else -> ThongSoNhan("Khách tạm", R.color.peach_light, R.color.text_secondary, null)
     }
     text = label
-    applyBadge(bg, fg, stroke)
+    ganNhan(bg, fg, stroke)
 }
 
 /** Nhãn "Đã bị chặn" (thành viên bị chặn trong không gian) hoặc "Đã khóa" (AdminApp). */
-fun TextView.setBlockedBadge(label: String = "Đã bị chặn") {
+fun TextView.datNhanBiChan(label: String = "Đã bị chặn") {
     text = label
     isAllCaps = false
-    applyBadge(R.color.peach_light, R.color.danger, null)
+    ganNhan(R.color.peach_light, R.color.danger, null)
 }
 
-private data class BadgeSpec(val label: String, val bg: Int, val fg: Int, val stroke: Int?)
+private data class ThongSoNhan(val label: String, val bg: Int, val fg: Int, val stroke: Int?)
 
-private fun TextView.applyBadge(bgRes: Int, fgRes: Int, strokeRes: Int?) {
+private fun TextView.ganNhan(bgRes: Int, fgRes: Int, strokeRes: Int?) {
     val d = resources.displayMetrics.density
     background = GradientDrawable().apply {
         shape = GradientDrawable.RECTANGLE

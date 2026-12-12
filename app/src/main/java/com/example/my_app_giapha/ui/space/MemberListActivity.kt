@@ -20,14 +20,14 @@ import com.example.my_app_giapha.databinding.ItemMemberBinding
 import com.example.my_app_giapha.model.ThanVienTrongKGian
 import com.example.my_app_giapha.model.VaiTro
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.applyBottomMarginInset
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.canLeDay
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.khongDau
-import com.example.my_app_giapha.ui.common.setAction
-import com.example.my_app_giapha.ui.common.setBlockedBadge
-import com.example.my_app_giapha.ui.common.setRoleBadge
-import com.example.my_app_giapha.ui.common.setup
+import com.example.my_app_giapha.ui.common.datNutHanhDong
+import com.example.my_app_giapha.ui.common.datNhanBiChan
+import com.example.my_app_giapha.ui.common.datNhanVaiTro
+import com.example.my_app_giapha.ui.common.datTieuDe
 
 /**
  * GD-14 — Danh sách thành viên của không gian. Mọi vai trò xem được, nội dung giống nhau.
@@ -56,9 +56,9 @@ class MemberListActivity : AppCompatActivity() {
         setContentView(b.root)
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
 
-        b.appBar.setup(this, "Thành viên")
-        b.scroll.applyBottomInsetPadding()
-        b.fab.applyBottomMarginInset()
+        b.appBar.datTieuDe(this, "Thành viên")
+        b.scroll.lotLeDay()
+        b.fab.canLeDay()
         b.fab.setOnClickListener { Routes.moMoiThanhVien(this, idKhongGian) }
 
         taoChip()
@@ -94,7 +94,7 @@ class MemberListActivity : AppCompatActivity() {
         b.appBar.tvSubtitle.text = d.khongGian.tenKhongGian
         b.appBar.tvSubtitle.visibility = View.VISIBLE
         if (d.toi.vaiTro == VaiTro.ADMIN) {
-            b.appBar.setAction(this, R.drawable.ic_manage_accounts, "Quản lý vai trò và chặn thành viên") {
+            b.appBar.datNutHanhDong(this, R.drawable.ic_manage_accounts, "Quản lý vai trò và chặn thành viên") {
                 Routes.moQuanLyVaiTro(this, idKhongGian)
             }
         } else {
@@ -160,7 +160,7 @@ class MemberListActivity : AppCompatActivity() {
 
         r.avatar.hienCuaO(m.anhO, m.tenHienThi)
         r.tvName.text = m.tenHienThi
-        r.tvRole.setRoleBadge(m.vaiTro.db)
+        r.tvRole.datNhanVaiTro(m.vaiTro.db)
         if (m.hoTenO != null) {
             r.tvSub.text = "Ứng với: ${m.hoTenO}"
             r.tvSub.visibility = View.VISIBLE
@@ -170,7 +170,7 @@ class MemberListActivity : AppCompatActivity() {
             // Bị chặn: dòng mờ, chỉ có nhãn đỏ, không có thao tác nào
             m.biChan -> {
                 r.root.alpha = 0.5f
-                r.tvBlocked.setBlockedBadge()
+                r.tvBlocked.datNhanBiChan()
                 r.tvBlocked.visibility = View.VISIBLE
             }
             // Thành viên hờ chưa có Ô: Admin, Quản lý thấy nút Gán Ô

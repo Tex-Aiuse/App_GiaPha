@@ -25,9 +25,9 @@ import com.example.my_app_giapha.databinding.ItemRelationRowBinding
 import com.example.my_app_giapha.databinding.ViewPersonPickerBinding
 import com.example.my_app_giapha.model.LoaiQuanHe
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.setup
-import com.example.my_app_giapha.ui.common.showConfirmDialog
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.datTieuDe
+import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -59,8 +59,8 @@ class ParentRelationActivity : AppCompatActivity() {
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         idO = intent.getIntExtra(EXTRA_ID_O, 0)
 
-        b.appBar.setup(this, "Quan hệ cha/mẹ")
-        b.scroll.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Quan hệ cha/mẹ")
+        b.scroll.lotLeDay()
         b.btnAddParent.setOnClickListener { hopThem(ChieuQuanHe.LA_CON) }
         b.btnAddChild.setOnClickListener { hopThem(ChieuQuanHe.LA_PHU_HUYNH) }
     }
@@ -218,7 +218,7 @@ class ParentRelationActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ hộp gỡ
 
     private fun hopGo(r: DongQuanHeChaMe, idCon: Int, idPhuHuynh: Int) {
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Gỡ quan hệ với ${r.hoTen}?",
             message = "Thao tác này không xóa Ô ${r.hoTen} khỏi cây, chỉ gỡ liên kết quan hệ.",
             confirmText = "Gỡ",

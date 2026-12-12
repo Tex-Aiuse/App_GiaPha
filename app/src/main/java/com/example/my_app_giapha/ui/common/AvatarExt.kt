@@ -12,7 +12,7 @@ import com.example.my_app_giapha.model.KhungAvatar
 fun AvatarView.hienCuaO(a: Avatar?, hoTen: String, conSong: Boolean = true) {
     val bm = BoNapAnh.tai(context, a?.duongDanAnh, 256)
     hien(
-        bm, initialOf(hoTen),
+        bm, chuCaiDau(hoTen),
         KhungAvatar.fromDb(a?.loaiKhung), HieuUngAvatar.fromDb(a?.hieuUng),
         khongVien = false, lamMo = !conSong
     )

@@ -28,11 +28,11 @@ import com.example.my_app_giapha.databinding.ItemRelationGroupBinding
 import com.example.my_app_giapha.model.OThanhVien
 import com.example.my_app_giapha.model.VaiTro
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.initialOf
-import com.example.my_app_giapha.ui.common.setAction
-import com.example.my_app_giapha.ui.common.setup
-import com.example.my_app_giapha.ui.common.showConfirmDialog
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.chuCaiDau
+import com.example.my_app_giapha.ui.common.datNutHanhDong
+import com.example.my_app_giapha.ui.common.datTieuDe
+import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -67,8 +67,8 @@ class PersonDetailActivity : AppCompatActivity() {
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         idO = intent.getIntExtra(EXTRA_ID_O, 0)
 
-        b.appBar.setup(this, "")
-        b.scroll.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "")
+        b.scroll.lotLeDay()
 
         b.rowBio.ivNavIcon.setImageResource(R.drawable.ic_book)
         b.rowBio.tvNavTitle.text = "Tiểu sử & bình luận"
@@ -109,7 +109,7 @@ class PersonDetailActivity : AppCompatActivity() {
 
         b.appBar.tvTitle.text = o.hoTen
         if (quanTri) {
-            b.appBar.setAction(this, R.drawable.ic_more_vert, "Menu") { moMenu(b.appBar.actionContainer, o) }
+            b.appBar.datNutHanhDong(this, R.drawable.ic_more_vert, "Menu") { moMenu(b.appBar.actionContainer, o) }
         } else {
             b.appBar.actionContainer.removeAllViews()
         }
@@ -117,7 +117,7 @@ class PersonDetailActivity : AppCompatActivity() {
         // ảnh đại diện: ảnh thật nếu có, không thì chữ cái đầu
         val g = ct.anhDangDung
         b.avatarView.hien(
-            BoNapAnh.tai(this, g?.duongDanAnh), initialOf(o.hoTen),
+            BoNapAnh.tai(this, g?.duongDanAnh), chuCaiDau(o.hoTen),
             KhungAvatar.fromDb(g?.loaiKhung), HieuUngAvatar.fromDb(g?.hieuUng)
         )
         b.ivCrown.visibility = if (o.laTruongToc) View.VISIBLE else View.GONE
@@ -226,7 +226,7 @@ class PersonDetailActivity : AppCompatActivity() {
     }
 
     private fun hoiHuyTuVong(o: OThanhVien) {
-        showConfirmDialog(
+        hienHopXacNhan(
             "Hủy xác nhận tử vong?",
             "${o.hoTen} sẽ được đánh dấu là còn sống và ngày mất sẽ bị xóa.",
             "Đồng ý", destructive = false
@@ -235,7 +235,7 @@ class PersonDetailActivity : AppCompatActivity() {
 
     private fun hoiTruongToc(o: OThanhVien) {
         val gan = !o.laTruongToc
-        showConfirmDialog(
+        hienHopXacNhan(
             if (gan) "Gán danh hiệu Trưởng tộc?" else "Thu hồi danh hiệu Trưởng tộc?",
             if (gan) "${o.hoTen} sẽ được đánh dấu Trưởng tộc trên cây."
             else "${o.hoTen} sẽ không còn là Trưởng tộc.",
@@ -256,7 +256,7 @@ class PersonDetailActivity : AppCompatActivity() {
     private fun hoiXoa(o: OThanhVien) {
         when (val r = repo.xemTruocXoaO(o.idOThanhVien)) {
             is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
-            is Kq.Ok -> showConfirmDialog("Xóa ${o.hoTen}?", noiDungXoa(r.giaTri), "Xóa") { xoa(o) }
+            is Kq.Ok -> hienHopXacNhan("Xóa ${o.hoTen}?", noiDungXoa(r.giaTri), "Xóa") { xoa(o) }
         }
     }
 

@@ -12,13 +12,7 @@ import com.example.my_app_giapha.ui.Routes
 
 enum class TabAdmin { TAI_KHOAN, KHONG_GIAN }
 
-/**
- * Thanh điều hướng của AdminApp (AdminHomeActivity). Gọi:
- *   binding.adminBar.setup(this, TabAdmin.TAI_KHOAN) { tab -> pager.setCurrentItem(tab.ordinal, true) }
- * Bấm tab chỉ báo ra ngoài qua khiChonTab (không mở màn hình mới); "Đăng xuất" về GD-02.
- * Khi trang đổi (vuốt ngang), gọi datTab(...) để tô lại tab đang mở.
- */
-fun ViewAdminBarBinding.setup(activity: Activity, dangMo: TabAdmin, khiChonTab: (TabAdmin) -> Unit) {
+fun ViewAdminBarBinding.datThanhAdmin(activity: Activity, dangMo: TabAdmin, khiChonTab: (TabAdmin) -> Unit) {
     val tv = TypedValue()
     root.context.theme.resolveAttribute(android.R.attr.actionBarSize, tv, true)
     val barHeight = TypedValue.complexToDimensionPixelSize(tv.data, root.resources.displayMetrics)

@@ -5,13 +5,13 @@ import android.text.TextWatcher
 import android.widget.EditText
 
 /** Số điện thoại hợp lệ: đúng 10 chữ số, bắt đầu bằng 0. */
-fun isValidPhone(digits: String) = digits.length == 10 && digits.startsWith("0")
+fun sdtHopLe(digits: String) = digits.length == 10 && digits.startsWith("0")
 
 /** Chỉ lấy chữ số từ nội dung ô (bỏ dấu cách). */
-val EditText.phoneDigits: String get() = text.toString().filter { it.isDigit() }
+val EditText.chuSoSdt: String get() = text.toString().filter { it.isDigit() }
 
 /** Tự định dạng "0912 345 678" khi gõ. onChange nhận chuỗi 10 số không có dấu cách. */
-fun EditText.attachPhoneFormat(onChange: ((String) -> Unit)? = null) {
+fun EditText.ganDinhDangSdt(onChange: ((String) -> Unit)? = null) {
     addTextChangedListener(object : TextWatcher {
         private var busy = false
         override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
@@ -37,7 +37,7 @@ fun EditText.attachPhoneFormat(onChange: ((String) -> Unit)? = null) {
 }
 
 /** "0912345678" -> "0912 345 678" */
-fun formatPhone(digits: String) = buildString {
+fun dinhDangSdt(digits: String) = buildString {
     digits.forEachIndexed { i, ch ->
         if (i == 4 || i == 7) append(' ')
         append(ch)

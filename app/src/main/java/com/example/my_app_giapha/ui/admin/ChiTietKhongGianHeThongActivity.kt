@@ -12,11 +12,11 @@ import com.example.my_app_giapha.databinding.ItemInfoRowBadgeBinding
 import com.example.my_app_giapha.databinding.ItemInfoRowBinding
 import com.example.my_app_giapha.databinding.ItemThanhVienChiXemBinding
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.formatPhone
-import com.example.my_app_giapha.ui.common.setBlockedBadge
-import com.example.my_app_giapha.ui.common.setRoleBadge
-import com.example.my_app_giapha.ui.common.setup
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.dinhDangSdt
+import com.example.my_app_giapha.ui.common.datNhanBiChan
+import com.example.my_app_giapha.ui.common.datNhanVaiTro
+import com.example.my_app_giapha.ui.common.datTieuDe
 import java.time.format.DateTimeFormatter
 
 /**
@@ -48,8 +48,8 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         moRong = savedInstanceState?.getBoolean(KEY_MO_RONG) ?: false
 
-        b.appBar.setup(this, "Chi tiết không gian")
-        b.actionBar.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Chi tiết không gian")
+        b.actionBar.lotLeDay()
         b.cardTree.setOnClickListener { Routes.moCayChiXem(this, idKhongGian) }
         b.btnToggle.setOnClickListener {
             moRong = !moRong
@@ -114,7 +114,7 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
     /** "Tên · SĐT" màu nâu kèm mũi tên, bấm vào mở GD-22 của người tạo. Không còn tài khoản thì chỉ là chữ thường. */
     private fun themDongNguoiTao(d: ChiTietKhongGianHeThong) {
         val tk = d.nguoiTao
-        val row = themDong("Người tạo", if (tk == null) "Không rõ" else "${tk.tenHienThi} · ${formatPhone(tk.sdt)}")
+        val row = themDong("Người tạo", if (tk == null) "Không rõ" else "${tk.tenHienThi} · ${dinhDangSdt(tk.sdt)}")
         if (tk == null) return
         row.tvValue.setTextColor(getColor(R.color.brown_primary))
         row.tvValue.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_chevron_right, 0)
@@ -127,10 +127,10 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
         val row = ItemInfoRowBadgeBinding.inflate(layoutInflater, b.infoRows, false)
         row.tvLabel.text = "Trạng thái"
         if (riengTu) {
-            row.tvBadge.setRoleBadge("QuanLy")        // kiểu nhãn đào, đổi chữ thành "Riêng tư"
+            row.tvBadge.datNhanVaiTro("QuanLy")        // kiểu nhãn đào, đổi chữ thành "Riêng tư"
             row.tvBadge.text = "Riêng tư"
         } else {
-            row.tvBadge.setRoleBadge("ThanhVien")     // kiểu nhãn xanh, đổi chữ thành "Công khai"
+            row.tvBadge.datNhanVaiTro("ThanhVien")     // kiểu nhãn xanh, đổi chữ thành "Công khai"
             row.tvBadge.text = "Công khai"
         }
         b.infoRows.addView(row.root)
@@ -148,9 +148,9 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
             val r = ItemThanhVienChiXemBinding.inflate(layoutInflater, b.listMembers, false)
             r.divider.visibility = if (i == 0) View.GONE else View.VISIBLE
             r.tvName.text = m.tenHienThi
-            r.tvRole.setRoleBadge(m.vaiTro.db)
+            r.tvRole.datNhanVaiTro(m.vaiTro.db)
             if (m.biChan) {
-                r.tvBlocked.setBlockedBadge("Đã bị chặn")
+                r.tvBlocked.datNhanBiChan("Đã bị chặn")
                 r.tvBlocked.visibility = View.VISIBLE
                 r.root.alpha = 0.55f
             }

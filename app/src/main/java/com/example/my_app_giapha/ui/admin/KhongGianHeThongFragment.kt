@@ -21,8 +21,8 @@ import com.example.my_app_giapha.databinding.ActivityKhongGianHeThongBinding
 import com.example.my_app_giapha.databinding.DialogLocKhongGianBinding
 import com.example.my_app_giapha.databinding.ItemKhongGianHeThongBinding
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.attachPhoneFormat
-import com.example.my_app_giapha.ui.common.formatPhone
+import com.example.my_app_giapha.ui.common.ganDinhDangSdt
+import com.example.my_app_giapha.ui.common.dinhDangSdt
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -151,9 +151,9 @@ class KhongGianHeThongFragment : Fragment() {
         var tu: LocalDate? = loc.tuNgay
         var den: LocalDate? = loc.denNgay
 
-        d.etSdt.attachPhoneFormat()
+        d.etSdt.ganDinhDangSdt()
         d.etTenChu.setText(loc.tenChu)
-        if (loc.sdtChu.isNotEmpty()) d.etSdt.setText(formatPhone(loc.sdtChu))
+        if (loc.sdtChu.isNotEmpty()) d.etSdt.setText(dinhDangSdt(loc.sdtChu))
 
         fun hienNgay() {
             d.tvTu.text = tu?.format(fmtNgay) ?: ""

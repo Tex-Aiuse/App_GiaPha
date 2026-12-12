@@ -9,11 +9,11 @@ import com.example.my_app_giapha.data.LoiApp
 import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityRegisterBinding
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applySystemBarsPadding
-import com.example.my_app_giapha.ui.common.attachPhoneFormat
-import com.example.my_app_giapha.ui.common.formatPhone
-import com.example.my_app_giapha.ui.common.isValidPhone
-import com.example.my_app_giapha.ui.common.setLightStatusBar
+import com.example.my_app_giapha.ui.common.lotLeHeThong
+import com.example.my_app_giapha.ui.common.ganDinhDangSdt
+import com.example.my_app_giapha.ui.common.dinhDangSdt
+import com.example.my_app_giapha.ui.common.sdtHopLe
+import com.example.my_app_giapha.ui.common.datThanhTrangThaiSang
 
 /** GD-01 — Đăng ký bằng tên hiển thị + SĐT + OTP. Xong thì tự đăng nhập. */
 class RegisterActivity : AppCompatActivity() {
@@ -29,13 +29,13 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         b = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(b.root)
-        b.root.applySystemBarsPadding()
-        setLightStatusBar(true)
+        b.root.lotLeHeThong()
+        datThanhTrangThaiSang(true)
 
         otp = OtpBlock(b.otpBlock)
         otp.onChanged = { b.btnConfirm.isEnabled = otp.isFull }
         otp.onResend = {
-            if (repo.guiMaDangKy(phone).laOk) otp.show(formatPhone(phone))
+            if (repo.guiMaDangKy(phone).laOk) otp.show(dinhDangSdt(phone))
         }
 
         b.etName.doAfterTextChanged {
@@ -46,7 +46,7 @@ class RegisterActivity : AppCompatActivity() {
             if (!focused && name.isEmpty()) showNameError(true)
         }
 
-        b.phoneInput.etPhone.attachPhoneFormat { digits ->
+        b.phoneInput.etPhone.ganDinhDangSdt { digits ->
             phone = digits
             showPhoneError(null)
             if (otp.isVisible) resetOtp()          // đổi số thì phải gửi mã lại
@@ -60,7 +60,7 @@ class RegisterActivity : AppCompatActivity() {
                     b.btnSend.visibility = View.GONE
                     b.btnConfirm.visibility = View.VISIBLE
                     b.btnConfirm.isEnabled = false
-                    otp.show(formatPhone(phone))
+                    otp.show(dinhDangSdt(phone))
                 }
             }
         }
@@ -80,7 +80,7 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun updateSendEnabled() {
-        b.btnSend.isEnabled = name.isNotEmpty() && isValidPhone(phone)
+        b.btnSend.isEnabled = name.isNotEmpty() && sdtHopLe(phone)
     }
 
     private fun resetOtp() {

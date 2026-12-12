@@ -13,10 +13,10 @@ import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityProfileBinding
 import com.example.my_app_giapha.model.TaiKhoan
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.initialOf
-import com.example.my_app_giapha.ui.common.setup
-import com.example.my_app_giapha.ui.common.showConfirmDialog
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.chuCaiDau
+import com.example.my_app_giapha.ui.common.datTieuDe
+import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 import java.time.format.DateTimeFormatter
 
@@ -30,8 +30,8 @@ class ProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         b = ActivityProfileBinding.inflate(layoutInflater)
         setContentView(b.root)
-        b.appBar.setup(this, "Hồ sơ cá nhân")
-        b.scroll.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Hồ sơ cá nhân")
+        b.scroll.lotLeDay()
 
         val tk = repo.taiKhoanHienTai() ?: return Routes.dangXuat(this)
         bind(tk)
@@ -40,14 +40,14 @@ class ProfileActivity : AppCompatActivity() {
         b.etEmail.doAfterTextChanged { setError(b.etEmail, b.tvEmailError, null) }
         b.btnSave.setOnClickListener { save() }
         b.btnLogout.setOnClickListener {
-            showConfirmDialog(
+            hienHopXacNhan(
                 "Đăng xuất?", "Bạn sẽ cần đăng nhập lại bằng mã OTP.", "Đăng xuất", destructive = false
             ) { Routes.dangXuat(this) }
         }
     }
 
     private fun bind(tk: TaiKhoan) {
-        b.tvAvatar.text = initialOf(tk.tenHienThi)
+        b.tvAvatar.text = chuCaiDau(tk.tenHienThi)
         b.etName.setText(tk.tenHienThi)
         b.etEmail.setText(tk.email.orEmpty())
         // "0912345678" -> "+84 912 345 678"

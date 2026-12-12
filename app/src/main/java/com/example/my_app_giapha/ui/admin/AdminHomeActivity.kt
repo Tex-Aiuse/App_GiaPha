@@ -8,7 +8,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.example.my_app_giapha.databinding.ActivityAdminHomeBinding
 import com.example.my_app_giapha.ui.common.TabAdmin
 import com.example.my_app_giapha.ui.common.datTab
-import com.example.my_app_giapha.ui.common.setup
+import com.example.my_app_giapha.ui.common.datThanhAdmin
 
 /**
  * Màn gốc của AdminApp: thanh tab cố định ở trên, bên dưới là hai trang vuốt ngang được
@@ -36,7 +36,7 @@ class AdminHomeActivity : AppCompatActivity() {
         }
         b.pager.offscreenPageLimit = 1        // giữ cả hai trang, nhớ ô tìm và trang đang xem khi chuyển tab
 
-        b.adminBar.setup(this, TabAdmin.entries[tab]) { t -> b.pager.setCurrentItem(t.ordinal, true) }
+        b.adminBar.datThanhAdmin(this, TabAdmin.entries[tab]) { t -> b.pager.setCurrentItem(t.ordinal, true) }
         b.pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 b.adminBar.datTab(TabAdmin.entries[position])

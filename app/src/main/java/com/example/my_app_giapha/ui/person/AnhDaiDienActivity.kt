@@ -28,9 +28,9 @@ import com.example.my_app_giapha.model.KhungAvatar
 import com.example.my_app_giapha.ui.common.TepAnh
 import com.example.my_app_giapha.ui.common.BoNapAnh
 import com.example.my_app_giapha.ui.common.AvatarView
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.initialOf
-import com.example.my_app_giapha.ui.common.setup
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.chuCaiDau
+import com.example.my_app_giapha.ui.common.datTieuDe
 import com.google.android.material.snackbar.Snackbar
 import java.io.File
 import java.time.format.DateTimeFormatter
@@ -99,8 +99,8 @@ class AnhDaiDienActivity : AppCompatActivity() {
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         idO = intent.getIntExtra(EXTRA_ID_O, 0)
 
-        b.appBar.setup(this, "Ảnh đại diện")
-        b.content.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Ảnh đại diện")
+        b.content.lotLeDay()
         b.btnUpload.setOnClickListener {
             chonAnh.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
@@ -152,7 +152,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
     /** Vẽ lại ảnh lớn, hai hàng thumbnail và nút Lưu theo lựa chọn hiện tại (chưa lưu). */
     private fun veXemTruoc() {
         val d = du ?: return
-        val chu = initialOf(d.o.hoTen)
+        val chu = chuCaiDau(d.o.hoTen)
         val anh = anhMoi ?: anhDangDung
         b.avatarMain.hien(anh, chu, khungChon, hieuChon)
 
@@ -188,7 +188,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
         b.gridHistory.removeAllViews()
         b.tvHistoryEmpty.visibility = if (d.lichSu.isEmpty()) View.VISIBLE else View.GONE
         val le = (6 * resources.displayMetrics.density).toInt()
-        val chu = initialOf(d.o.hoTen)
+        val chu = chuCaiDau(d.o.hoTen)
         for (a in d.lichSu) {
             val t = ItemAvatarHistoryBinding.inflate(layoutInflater, b.gridHistory, false)
             t.avatar.hien(BoNapAnh.tai(this, a.duongDanAnh), chu, KhungAvatar.VUONG_BO_GOC, HieuUngAvatar.GOC, khongVien = true, banKinhDp = 12f)
@@ -246,7 +246,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
     private fun hopXemLai(a: Avatar, o: AvatarView) {
         val d = DialogAvatarHistoryBinding.inflate(LayoutInflater.from(this))
         d.avatar.hien(
-            BoNapAnh.tai(this, a.duongDanAnh), initialOf(du?.o?.hoTen.orEmpty()),
+            BoNapAnh.tai(this, a.duongDanAnh), chuCaiDau(du?.o?.hoTen.orEmpty()),
             KhungAvatar.VUONG_BO_GOC, HieuUngAvatar.GOC, khongVien = true, banKinhDp = 12f
         )
         d.tvDate.text = "Tải lên ngày ${a.ngayTao.format(fmt)}"

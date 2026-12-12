@@ -14,10 +14,10 @@ import com.example.my_app_giapha.databinding.ItemTaiKhoanHeThongBinding
 import com.example.my_app_giapha.model.TaiKhoan
 import com.example.my_app_giapha.model.TrangThaiTaiKhoan
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.attachPhoneFormat
-import com.example.my_app_giapha.ui.common.formatPhone
-import com.example.my_app_giapha.ui.common.setBlockedBadge
-import com.example.my_app_giapha.ui.common.setRoleBadge
+import com.example.my_app_giapha.ui.common.ganDinhDangSdt
+import com.example.my_app_giapha.ui.common.dinhDangSdt
+import com.example.my_app_giapha.ui.common.datNhanBiChan
+import com.example.my_app_giapha.ui.common.datNhanVaiTro
 import java.time.format.DateTimeFormatter
 
 /**
@@ -49,7 +49,7 @@ class TaiKhoanHeThongFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         daCoDuLieu = false
-        b.etSearch.attachPhoneFormat { digits ->
+        b.etSearch.ganDinhDangSdt { digits ->
             if (digits != tuKhoa) {
                 tuKhoa = digits
                 trang = 1
@@ -102,11 +102,11 @@ class TaiKhoanHeThongFragment : Fragment() {
     private fun dong(tk: TaiKhoan): View {
         val r = ItemTaiKhoanHeThongBinding.inflate(layoutInflater, b.list, false)
         r.tvName.text = tk.tenHienThi
-        r.tvSub.text = "${formatPhone(tk.sdt)} · ${tk.ngayTao.format(fmtNgay)}"
+        r.tvSub.text = "${dinhDangSdt(tk.sdt)} · ${tk.ngayTao.format(fmtNgay)}"
         if (tk.trangThai == TrangThaiTaiKhoan.DA_KHOA) {
-            r.tvStatus.setBlockedBadge("Đã khóa")
+            r.tvStatus.datNhanBiChan("Đã khóa")
         } else {
-            r.tvStatus.setRoleBadge("ThanhVien")      // lấy kiểu nhãn xanh, đổi chữ thành "Hoạt động"
+            r.tvStatus.datNhanVaiTro("ThanhVien")      // lấy kiểu nhãn xanh, đổi chữ thành "Hoạt động"
             r.tvStatus.text = "Hoạt động"
         }
         r.root.setOnClickListener { Routes.moChiTietTaiKhoan(requireActivity(), tk.idTaiKhoan) }

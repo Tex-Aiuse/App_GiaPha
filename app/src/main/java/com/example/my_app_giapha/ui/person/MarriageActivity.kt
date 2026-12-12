@@ -25,9 +25,9 @@ import com.example.my_app_giapha.databinding.ItemMarriageCardBinding
 import com.example.my_app_giapha.databinding.ViewPersonPickerBinding
 import com.example.my_app_giapha.model.TrangThaiHonNhan
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.setup
-import com.example.my_app_giapha.ui.common.showConfirmDialog
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.datTieuDe
+import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -60,8 +60,8 @@ class MarriageActivity : AppCompatActivity() {
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         idO = intent.getIntExtra(EXTRA_ID_O, 0)
 
-        b.appBar.setup(this, "Quan hệ hôn nhân")
-        b.scroll.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Quan hệ hôn nhân")
+        b.scroll.lotLeDay()
         b.btnAdd.setOnClickListener { hopThem() }
     }
 
@@ -244,7 +244,7 @@ class MarriageActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ hộp xóa
 
     private fun hopXoa(h: DongHonNhan) {
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Xóa quan hệ hôn nhân với ${h.hoTen}?",
             message = "",
             confirmText = "Xóa",

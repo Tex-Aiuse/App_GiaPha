@@ -15,9 +15,9 @@ import com.example.my_app_giapha.data.soGiayToHopLe
 import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityPersonFormBinding
 import com.example.my_app_giapha.model.GioiTinh
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.setTextAction
-import com.example.my_app_giapha.ui.common.setup
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.datChuHanhDong
+import com.example.my_app_giapha.ui.common.datTieuDe
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -65,9 +65,9 @@ class PersonFormActivity : AppCompatActivity() {
 
         b = ActivityPersonFormBinding.inflate(layoutInflater)
         setContentView(b.root)
-        b.appBar.setup(this, if (cheDoSua) "Sửa thông tin" else "Thêm thành viên")
-        btnSave = b.appBar.setTextAction(this, "Lưu") { luu() }
-        b.scroll.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, if (cheDoSua) "Sửa thông tin" else "Thêm thành viên")
+        btnSave = b.appBar.datChuHanhDong(this, "Lưu") { luu() }
+        b.scroll.lotLeDay()
 
         // Giới tính: không bắt buộc, bấm lại để bỏ chọn
         b.segGender.allowDeselect = true

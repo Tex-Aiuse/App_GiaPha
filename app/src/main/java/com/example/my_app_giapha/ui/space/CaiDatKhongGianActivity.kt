@@ -14,9 +14,9 @@ import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityCaiDatKhongGianBinding
 import com.example.my_app_giapha.model.VaiTro
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.setup
-import com.example.my_app_giapha.ui.common.showConfirmDialog
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.datTieuDe
+import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 
 /**
@@ -48,8 +48,8 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
 
         b = ActivityCaiDatKhongGianBinding.inflate(layoutInflater)
         setContentView(b.root)
-        b.appBar.setup(this, "Cài đặt không gian")
-        b.scroll.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Cài đặt không gian")
+        b.scroll.lotLeDay()
 
         // Công tắc: xanh vừa khi bật, xám khi tắt (cùng kiểu công tắc "Còn sống" ở GD-07)
         b.swPrivate.trackTintList = ColorStateList(
@@ -132,7 +132,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
 
     /** Bật: hỏi xác nhận (ảnh hưởng ngay tới khách đang xem). Hủy hoặc đóng hộp thoại thì gạt công tắc về tắt. */
     private fun hoiBatRiengTu() {
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Bật chế độ riêng tư?",
             message = "Không ai tạo hoặc dùng được mã mời cho khách — kể cả mã đã tạo trước đó. " +
                     "Khách đang xem tạm sẽ bị ngắt truy cập ngay lập tức.",
@@ -170,7 +170,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ xóa không gian
 
     private fun hoiXoa() {
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Xóa $tenGoc?",
             message = "Toàn bộ dữ liệu — thành viên, cây gia phả, tiểu sử, bình luận — sẽ bị xóa vĩnh viễn. " +
                     "Hành động này không thể hoàn tác.",

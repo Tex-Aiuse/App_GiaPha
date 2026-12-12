@@ -10,8 +10,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.my_app_giapha.databinding.ActivityCropAnhBinding
 import com.example.my_app_giapha.ui.common.TepAnh
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.setup
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.datTieuDe
 import com.google.android.material.snackbar.Snackbar
 import java.io.File
 
@@ -38,8 +38,8 @@ class CropAnhActivity : AppCompatActivity() {
         b = ActivityCropAnhBinding.inflate(layoutInflater)
         setContentView(b.root)
 
-        b.appBar.setup(this, "Cắt ảnh đại diện")
-        b.bottomBar.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Cắt ảnh đại diện")
+        b.bottomBar.lotLeDay()
         b.btnPick.setOnClickListener {
             if (!dangXuLy) chonAnh.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }

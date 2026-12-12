@@ -8,12 +8,12 @@ import androidx.core.view.WindowInsetsCompat
 import android.view.ViewGroup
 
 /** Icon thanh trạng thái tối (dùng cho màn nền sáng, không có thanh nâu). */
-fun Activity.setLightStatusBar(light: Boolean) {
+fun Activity.datThanhTrangThaiSang(light: Boolean) {
     WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = light
 }
 
 /** Đệm thêm chỗ cho thanh hệ thống và bàn phím. */
-fun View.applySystemBarsPadding() {
+fun View.lotLeHeThong() {
     val l = paddingLeft; val t = paddingTop; val r = paddingRight; val b = paddingBottom
     ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
         val bars = insets.getInsets(
@@ -25,7 +25,7 @@ fun View.applySystemBarsPadding() {
 }
 
 /** Chỉ chừa chỗ ở đáy (thanh điều hướng, bàn phím); dùng khi phần trên đã có thanh tiêu đề tự xử lý. */
-fun View.applyBottomInsetPadding() {
+fun View.lotLeDay() {
     val base = paddingBottom
     ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
         val bars = insets.getInsets(
@@ -37,7 +37,7 @@ fun View.applyBottomInsetPadding() {
 }
 
 /** Đẩy nút nổi lên khỏi thanh điều hướng: cộng chiều cao thanh hệ thống vào lề dưới đang có. */
-fun View.applyBottomMarginInset() {
+fun View.canLeDay() {
     val base = (layoutParams as ViewGroup.MarginLayoutParams).bottomMargin
     ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
         val bottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom

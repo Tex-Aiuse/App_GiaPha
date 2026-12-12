@@ -11,10 +11,10 @@ import com.example.my_app_giapha.databinding.ActivityBioBinding
 import com.example.my_app_giapha.databinding.ItemCommentBinding
 import com.example.my_app_giapha.model.VaiTro
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.initialOf
-import com.example.my_app_giapha.ui.common.setup
-import com.example.my_app_giapha.ui.common.showConfirmDialog
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.chuCaiDau
+import com.example.my_app_giapha.ui.common.datTieuDe
+import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.example.my_app_giapha.ui.common.tuongDoi
 import com.google.android.material.snackbar.Snackbar
 import java.time.format.DateTimeFormatter
@@ -45,8 +45,8 @@ class BioActivity : AppCompatActivity() {
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         idO = intent.getIntExtra(EXTRA_ID_O, 0)
 
-        b.appBar.setup(this, "Tiểu sử")
-        b.inputBar.applyBottomInsetPadding()   // chừa chỗ cho thanh điều hướng và bàn phím
+        b.appBar.datTieuDe(this, "Tiểu sử")
+        b.inputBar.lotLeDay()   // chừa chỗ cho thanh điều hướng và bàn phím
 
         b.btnEdit.setOnClickListener { Routes.moSoanTieuSu(this, idKhongGian, idO) }
         b.btnWrite.setOnClickListener { Routes.moSoanTieuSu(this, idKhongGian, idO) }
@@ -100,7 +100,7 @@ class BioActivity : AppCompatActivity() {
         b.listComments.removeAllViews()
         for (c in d.binhLuan) {
             val row = ItemCommentBinding.inflate(layoutInflater, b.listComments, false)
-            row.tvAvatar.text = initialOf(c.tenNguoi)
+            row.tvAvatar.text = chuCaiDau(c.tenNguoi)
             row.tvName.text = c.tenNguoi
             row.tvContent.text = c.noiDung
             row.tvTime.text = c.thoiGian.tuongDoi()
@@ -140,7 +140,7 @@ class BioActivity : AppCompatActivity() {
     }
 
     private fun hoiXoa(idBinhLuan: Int) {
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Xóa bình luận này?",
             message = "",
             confirmText = "Xóa",

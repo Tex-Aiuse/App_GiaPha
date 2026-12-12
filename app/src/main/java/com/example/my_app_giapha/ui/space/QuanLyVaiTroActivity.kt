@@ -22,13 +22,13 @@ import com.example.my_app_giapha.databinding.ActivityQuanLyVaiTroBinding
 import com.example.my_app_giapha.databinding.DialogBlockMemberBinding
 import com.example.my_app_giapha.databinding.ItemRoleMemberBinding
 import com.example.my_app_giapha.model.VaiTro
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
+import com.example.my_app_giapha.ui.common.lotLeDay
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.khongDau
-import com.example.my_app_giapha.ui.common.setBlockedBadge
-import com.example.my_app_giapha.ui.common.setRoleBadge
-import com.example.my_app_giapha.ui.common.setup
-import com.example.my_app_giapha.ui.common.showConfirmDialog
+import com.example.my_app_giapha.ui.common.datNhanBiChan
+import com.example.my_app_giapha.ui.common.datNhanVaiTro
+import com.example.my_app_giapha.ui.common.datTieuDe
+import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 
 /**
@@ -57,8 +57,8 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
         setContentView(b.root)
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
 
-        b.appBar.setup(this, "Quản lý vai trò & chặn")
-        b.scroll.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Quản lý vai trò & chặn")
+        b.scroll.lotLeDay()
         b.etSearch.doAfterTextChanged {
             b.ivClear.visibility = if (it.isNullOrEmpty()) View.GONE else View.VISIBLE
             ve()
@@ -115,10 +115,10 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
 
         r.avatar.hienCuaO(m.anhO, m.tenHienThi)
         r.tvName.text = m.tenHienThi
-        r.tvRole.setRoleBadge(m.vaiTro.db)
+        r.tvRole.datNhanVaiTro(m.vaiTro.db)
         if (m.biChan) {
             r.root.alpha = 0.6f
-            r.tvBlocked.setBlockedBadge()
+            r.tvBlocked.datNhanBiChan()
             r.tvBlocked.visibility = View.VISIBLE
         }
         if (m.idTaiKhoan == idDangChon) r.root.setBackgroundResource(R.drawable.bg_card_selected)
@@ -170,7 +170,7 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
 
     private fun hoiCapQuyen(m: DongThanhVien) {
         danhDau(m)
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Cấp quyền Quản lý cho ${m.tenHienThi}?",
             message = "Người này sẽ có quyền chỉnh sửa cây, mời thành viên, nhưng không có quyền xóa Không gian hay quản lý thành viên khác.",
             destructive = false, showIcon = false,
@@ -182,7 +182,7 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
 
     private fun hoiHaQuyen(m: DongThanhVien) {
         danhDau(m)
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Hạ ${m.tenHienThi} xuống Thành viên?",
             message = "",
             destructive = false, showIcon = false,
@@ -194,7 +194,7 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
 
     private fun hoiGoChan(m: DongThanhVien) {
         danhDau(m)
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Gỡ chặn ${m.tenHienThi}?",
             message = "",
             destructive = false, showIcon = false,

@@ -19,13 +19,13 @@ import com.example.my_app_giapha.model.LoaiDangNhap
 import com.example.my_app_giapha.model.LoaiTaiKhoan
 import com.example.my_app_giapha.model.TrangThaiTaiKhoan
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.formatPhone
-import com.example.my_app_giapha.ui.common.initialOf
-import com.example.my_app_giapha.ui.common.setBlockedBadge
-import com.example.my_app_giapha.ui.common.setRoleBadge
-import com.example.my_app_giapha.ui.common.setup
-import com.example.my_app_giapha.ui.common.showConfirmDialog
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.dinhDangSdt
+import com.example.my_app_giapha.ui.common.chuCaiDau
+import com.example.my_app_giapha.ui.common.datNhanBiChan
+import com.example.my_app_giapha.ui.common.datNhanVaiTro
+import com.example.my_app_giapha.ui.common.datTieuDe
+import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 import java.time.format.DateTimeFormatter
 
@@ -53,8 +53,8 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
         setContentView(b.root)
         idTaiKhoan = intent.getIntExtra(EXTRA_ID_TAI_KHOAN, 0)
 
-        b.appBar.setup(this, "Chi tiết tài khoản")
-        b.actionBar.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Chi tiết tài khoản")
+        b.actionBar.lotLeDay()
     }
 
     override fun onResume() {
@@ -81,16 +81,16 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
         val khoa = tk.trangThai == TrangThaiTaiKhoan.DA_KHOA
 
         // Thẻ thông tin cơ bản
-        b.avatar.hien(null, initialOf(tk.tenHienThi), KhungAvatar.TRON, HieuUngAvatar.GOC, khongVien = true)
+        b.avatar.hien(null, chuCaiDau(tk.tenHienThi), KhungAvatar.TRON, HieuUngAvatar.GOC, khongVien = true)
         b.tvName.text = tk.tenHienThi
         if (khoa) {
-            b.tvStatus.setBlockedBadge("Đã khóa")
+            b.tvStatus.datNhanBiChan("Đã khóa")
         } else {
-            b.tvStatus.setRoleBadge("ThanhVien")      // kiểu nhãn xanh, đổi chữ thành "Hoạt động"
+            b.tvStatus.datNhanVaiTro("ThanhVien")      // kiểu nhãn xanh, đổi chữ thành "Hoạt động"
             b.tvStatus.text = "Hoạt động"
         }
         b.infoRows.removeAllViews()
-        themDong("Số điện thoại", formatPhone(tk.sdt))
+        themDong("Số điện thoại", dinhDangSdt(tk.sdt))
         themDong("Email", tk.email, trong = "Chưa cập nhật")
         themDong(
             "Loại đăng nhập", when (tk.loaiDangNhap) {
@@ -111,7 +111,7 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
             r.divider.visibility = if (i == 0) View.GONE else View.VISIBLE
             r.tvName.text = k.khongGian.tenKhongGian
             r.ivLock.visibility = if (k.khongGian.cheDoRiengTu) View.VISIBLE else View.GONE
-            r.tvRole.setRoleBadge(k.vaiTro.db)
+            r.tvRole.datNhanVaiTro(k.vaiTro.db)
             r.root.setOnClickListener { Routes.moChiTietKhongGianHeThong(this, k.khongGian.idKhongGian) }
             b.listSpaces.addView(r.root)
         }
@@ -151,7 +151,7 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ cấm / gỡ cấm
 
     private fun hoiCam(ten: String) {
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Cấm tài khoản $ten?",
             message = "Tài khoản này sẽ không thể đăng nhập vào ứng dụng, ở mọi Không gian đang tham gia.",
             destructive = true
@@ -159,7 +159,7 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
     }
 
     private fun hoiGoCam(ten: String) {
-        showConfirmDialog(
+        hienHopXacNhan(
             title = "Gỡ cấm tài khoản $ten?",
             message = "",
             destructive = false, showIcon = false

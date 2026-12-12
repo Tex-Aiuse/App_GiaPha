@@ -16,7 +16,7 @@ import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
 import com.example.my_app_giapha.R
 
-fun ViewAppBarBinding.setup(
+fun ViewAppBarBinding.datTieuDe(
     activity: ComponentActivity,
     title: String,
     subtitle: String? = null,
@@ -43,7 +43,7 @@ fun ViewAppBarBinding.setup(
 }
 
 /** Thêm một nút biểu tượng vào bên phải thanh tiêu đề (ví dụ ba chấm). */
-fun ViewAppBarBinding.setAction(context: Context, iconRes: Int, description: String, onClick: () -> Unit) {
+fun ViewAppBarBinding.datNutHanhDong(context: Context, iconRes: Int, description: String, onClick: () -> Unit) {
     actionContainer.removeAllViews()
     val size = (48 * context.resources.displayMetrics.density).toInt()
     val button = ImageButton(context).apply {
@@ -59,7 +59,7 @@ fun ViewAppBarBinding.setAction(context: Context, iconRes: Int, description: Str
 }
 
 /** Nút chữ bên phải thanh tiêu đề (ví dụ "Lưu"). Trả về TextView để bật/tắt bằng isEnabled. */
-fun ViewAppBarBinding.setTextAction(context: Context, text: String, onClick: () -> Unit): TextView {
+fun ViewAppBarBinding.datChuHanhDong(context: Context, text: String, onClick: () -> Unit): TextView {
     actionContainer.removeAllViews()
     val d = context.resources.displayMetrics.density
     val out = TypedValue()

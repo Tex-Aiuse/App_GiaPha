@@ -14,8 +14,8 @@ import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityXoaKhongGianHeThongBinding
 import com.example.my_app_giapha.ui.Routes
-import com.example.my_app_giapha.ui.common.applyBottomInsetPadding
-import com.example.my_app_giapha.ui.common.setup
+import com.example.my_app_giapha.ui.common.lotLeDay
+import com.example.my_app_giapha.ui.common.datTieuDe
 
 /**
  * GD-25 — Xác nhận xóa không gian vi phạm (AdminApp). Bước cuối trước khi xóa vĩnh viễn.
@@ -56,8 +56,8 @@ class XoaKhongGianHeThongActivity : AppCompatActivity() {
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         onBackPressedDispatcher.addCallback(this, chanBack)
 
-        b.appBar.setup(this, "Xác nhận xóa")
-        b.actionBar.applyBottomInsetPadding()
+        b.appBar.datTieuDe(this, "Xác nhận xóa")
+        b.actionBar.lotLeDay()
 
         b.tvName.text = intent.getStringExtra(EXTRA_TEN).orEmpty()
         b.tvSoThanhVien.text = "${intent.getIntExtra(EXTRA_SO_THANH_VIEN, 0)} thành viên sẽ mất quyền truy cập"
