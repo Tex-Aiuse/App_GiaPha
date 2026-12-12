@@ -36,8 +36,8 @@ class CayGiaPhaView @JvmOverloads constructor(
         const val CHU_TEN = 10f
         const val CHU_DOI = 11f
         const val CHU_TIEU_DE = 12f
-        val XANH_NHAT = Color.parseColor("#DCEBD2")   // avatar + nền nhóm chẵn
-        val KEM = Color.parseColor("#FBF1E4")         // nền nhóm lẻ
+        private val xanhNhat = ResourcesCompat.getColor(resources, R.color.xanh_dai_doi, null)   // avatar + nền nhóm chẵn
+        private val kem = ResourcesCompat.getColor(resources, R.color.kem_nhom_le, null)         // nền nhóm lẻ
         const val NHAN_AN_RONG = 48f                  // nhãn "Ẩn": kích thước theo dp màn hình, không đổi theo zoom
         const val NHAN_AN_CAO = 28f
     }
@@ -159,7 +159,7 @@ class CayGiaPhaView @JvmOverloads constructor(
     private val cuThe = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = Color.WHITE }
     private val cuVienThe = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1f; color = vien }
     private val cuVienVang = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f; color = vang }
-    private val cuAvatar = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = XANH_NHAT }
+    private val cuAvatar = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = xanhNhat }
     private val xanhChon = ResourcesCompat.getColor(resources, R.color.xanh_vua, null)
     private val cuChon = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeWidth = 4f; color = xanhChon; strokeCap = Paint.Cap.ROUND
@@ -195,7 +195,7 @@ class CayGiaPhaView @JvmOverloads constructor(
     private class AnhThe(val bitmap: Bitmap?, val khung: KhungAvatar, val hieu: HieuUngAvatar)
     private var anhTheoId: Map<Int, AnhThe> = emptyMap()
     private val vungAnh = RectF()
-    private val veAvatar = AvatarPainter(nau, XANH_NHAT, chuCai.typeface)
+    private val veAvatar = AvatarPainter(nau, xanhNhat, chuCai.typeface)
     private fun font(id: Int, du: Typeface): Typeface =
         try { ResourcesCompat.getFont(context, id) ?: du } catch (_: Exception) { du }
 
@@ -288,7 +288,7 @@ class CayGiaPhaView @JvmOverloads constructor(
 
     private fun veNen(c: Canvas, kq: KetQuaBoCuc) {
         for (n in kq.nen) {
-            cuNen.color = if (n.chiSo % 2 == 0) XANH_NHAT else KEM
+            cuNen.color = if (n.chiSo % 2 == 0) xanhNhat else kem
             cuNen.alpha = 170
             khung.set(n.x, n.y, n.x + n.rong, n.y + n.cao)
             c.drawRoundRect(khung, 10f, 10f, cuNen)

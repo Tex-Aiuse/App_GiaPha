@@ -3,7 +3,7 @@
     <style name="Theme.My_App_GiaPha" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/nau_chinh</item>
         <item name="colorOnPrimary">@color/trang</item>
-        <item name="colorPrimaryContainer">@color/peach</item>
+        <item name="colorPrimaryContainer">@color/dao_nhat</item>
         <item name="colorOnPrimaryContainer">@color/chu_chinh</item>
         <item name="colorSecondary">@color/xanh_vua</item>
         <item name="colorOnSecondary">@color/trang</item>

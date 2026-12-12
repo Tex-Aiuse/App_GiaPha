@@ -126,7 +126,7 @@ class ParentRelationActivity : AppCompatActivity() {
         tv.setTextColor(getColor(R.color.nau_khi_nhan))
         tv.background = GradientDrawable().apply {
             cornerRadius = 100 * resources.displayMetrics.density
-            setColor(getColor(R.color.peach))
+            setColor(getColor(R.color.dao_nhat))
         }
     }
 

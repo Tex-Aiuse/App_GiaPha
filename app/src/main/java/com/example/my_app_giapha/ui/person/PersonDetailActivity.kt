@@ -195,7 +195,7 @@ class PersonDetailActivity : AppCompatActivity() {
     private fun datNhan(tv: TextView, nhan: String?, honNhan: Boolean) {
         if (nhan == null) { tv.visibility = View.GONE; return }
         val xanh = honNhan && nhan == "Đang kết hôn"
-        val nen = if (xanh) R.color.xanh_nhat else R.color.peach
+        val nen = if (xanh) R.color.xanh_nhat else R.color.dao_nhat
         val chu = when {
             xanh -> R.color.xanh_dam
             honNhan -> R.color.chu_phu

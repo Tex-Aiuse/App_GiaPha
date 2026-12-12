@@ -124,7 +124,7 @@ class MarriageActivity : AppCompatActivity() {
     private fun datTrangThai(tv: TextView, t: TrangThaiHonNhan) {
         val (nen, chu) = when (t) {
             TrangThaiHonNhan.DANG_KET_HON -> R.color.xanh_nhat to R.color.xanh_dam
-            TrangThaiHonNhan.DA_LY_HON -> R.color.peach to R.color.nau_khi_nhan
+            TrangThaiHonNhan.DA_LY_HON -> R.color.dao_nhat to R.color.nau_khi_nhan
             TrangThaiHonNhan.GOA -> R.color.vien_mac_dinh to R.color.chu_phu
         }
         tv.text = t.nhan

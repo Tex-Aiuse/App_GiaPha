@@ -8,7 +8,7 @@ import com.example.my_app_giapha.R
 fun TextView.datNhanVaiTro(role: String) {
     val (label, bg, fg, stroke) = when (role) {
         "Admin" -> ThongSoNhan("Admin", R.color.nau_chinh, R.color.trang, null)
-        "QuanLy" -> ThongSoNhan("Quản lý", R.color.peach, R.color.nau_khi_nhan, null)
+        "QuanLy" -> ThongSoNhan("Quản lý", R.color.dao_nhat, R.color.nau_khi_nhan, null)
         "ThanhVien" -> ThongSoNhan("Thành viên", R.color.xanh_nhat, R.color.xanh_dam, null)
         "ThanhVienHo" -> ThongSoNhan("Thành viên hờ", R.color.be_mat, R.color.nau_chinh, R.color.nau_chinh)
         else -> ThongSoNhan("Khách tạm", R.color.dao_nhat, R.color.chu_phu, null)

@@ -8,7 +8,6 @@
     <color name="nen_man_hinh">#FFF8F6</color>
     <color name="be_mat">#FFFFFF</color>
     <color name="dao_nhat">#FFEAE0</color>
-    <color name="peach">#FFE2D5</color>
     <color name="vien_mac_dinh">#E3D3C9</color>
     <color name="vo_hieu">#C4AFA3</color>
     <color name="xanh_nhat">#C0ECB2</color>
@@ -21,4 +20,7 @@
     <color name="xanh_dai_doi">#DCEBD2</color>
     <color name="do_vo_hieu">#E0A8A0</color>
     <color name="phu_kem">#B3FFF8F6</color>
+    <color name="nen_chi_doc">#EFEAE6</color>
+    <color name="nen_vung_nguy_hiem">#FDF1EF</color>
+    <color name="kem_nhom_le">#FBF1E4</color>
 </resources>
