@@ -24,7 +24,7 @@
         android:fontFamily="@font/be_vietnam_pro_bold"
         android:gravity="center_vertical"
         android:maxLines="1"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="16sp" />
 
     <TextView
@@ -35,6 +35,6 @@
         android:ellipsize="end"
         android:fontFamily="@font/be_vietnam_pro"
         android:maxLines="1"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/chu_phu"
         android:textSize="13sp" />
 </LinearLayout>

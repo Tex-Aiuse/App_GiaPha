@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/be_vietnam_pro_bold"
         android:text="Bộ lọc không gian"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="18sp" />
 
     <TextView
@@ -20,7 +20,7 @@
         android:layout_marginTop="4dp"
         android:fontFamily="@font/be_vietnam_pro"
         android:text="Cộng thêm với ô tìm theo tên không gian ở màn hình danh sách."
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/chu_phu"
         android:textSize="13sp" />
 
     <ScrollView
@@ -34,7 +34,7 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/Widget.GiaPha.FieldLabel"
+                style="@style/Widget.GiaPha.NhanTruong"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -42,7 +42,7 @@
 
             <EditText
                 android:id="@+id/etTenChu"
-                style="@style/Widget.GiaPha.Input"
+                style="@style/Widget.GiaPha.ONhapLieu"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="6dp"
@@ -50,7 +50,7 @@
                 android:importantForAutofill="no" />
 
             <TextView
-                style="@style/Widget.GiaPha.FieldLabel"
+                style="@style/Widget.GiaPha.NhanTruong"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -58,7 +58,7 @@
 
             <EditText
                 android:id="@+id/etSdt"
-                style="@style/Widget.GiaPha.Input"
+                style="@style/Widget.GiaPha.ONhapLieu"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="6dp"
@@ -68,7 +68,7 @@
                 android:maxLength="12" />
 
             <TextView
-                style="@style/Widget.GiaPha.FieldLabel"
+                style="@style/Widget.GiaPha.NhanTruong"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -101,8 +101,8 @@
                         android:fontFamily="@font/be_vietnam_pro"
                         android:hint="Từ ngày"
                         android:maxLines="1"
-                        android:textColor="@color/text_primary"
-                        android:textColorHint="@color/text_hint"
+                        android:textColor="@color/chu_chinh"
+                        android:textColorHint="@color/chu_goi_y"
                         android:textSize="14sp" />
 
                     <ImageView
@@ -140,8 +140,8 @@
                         android:fontFamily="@font/be_vietnam_pro"
                         android:hint="Đến ngày"
                         android:maxLines="1"
-                        android:textColor="@color/text_primary"
-                        android:textColorHint="@color/text_hint"
+                        android:textColor="@color/chu_chinh"
+                        android:textColorHint="@color/chu_goi_y"
                         android:textSize="14sp" />
 
                     <ImageView
@@ -161,7 +161,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/be_vietnam_pro"
-                android:textColor="@color/danger"
+                android:textColor="@color/do_nguy_hiem"
                 android:textSize="12sp"
                 android:visibility="gone" />
         </LinearLayout>
@@ -175,7 +175,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnXoaLoc"
-            style="@style/Widget.GiaPha.Button.Outlined"
+            style="@style/Widget.GiaPha.NutVien"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -183,7 +183,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnApDung"
-            style="@style/Widget.GiaPha.Button.Primary"
+            style="@style/Widget.GiaPha.NutChinh"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"

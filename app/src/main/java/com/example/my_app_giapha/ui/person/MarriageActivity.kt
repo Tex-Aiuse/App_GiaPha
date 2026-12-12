@@ -96,7 +96,7 @@ class MarriageActivity : AppCompatActivity() {
         d.ds.forEachIndexed { i, h ->
             val c = ItemMarriageCardBinding.inflate(layoutInflater, b.listMarriages, false)
             c.tvName.text = h.hoTen
-            c.tvName.setTextColor(getColor(if (h.conSong) R.color.text_primary else R.color.text_hint))
+            c.tvName.setTextColor(getColor(if (h.conSong) R.color.chu_chinh else R.color.chu_goi_y))
             c.avatar.hienCuaO(h.anh, h.hoTen, h.conSong)
             datTrangThai(c.tvStatus, h.trangThai)
 
@@ -110,7 +110,7 @@ class MarriageActivity : AppCompatActivity() {
             c.tvOrder.text = "Lần ${h.thuTu ?: (i + 1)}"
             c.tvOrder.background = GradientDrawable().apply {
                 cornerRadius = 100 * resources.displayMetrics.density
-                setStroke(resources.displayMetrics.density.toInt(), getColor(R.color.brown_primary))
+                setStroke(resources.displayMetrics.density.toInt(), getColor(R.color.nau_chinh))
             }
 
             c.infoBox.setOnClickListener { Routes.moChiTietO(this, idKhongGian, h.idNguoi) }
@@ -123,9 +123,9 @@ class MarriageActivity : AppCompatActivity() {
     /** Đang kết hôn: xanh nhạt; Đã ly hôn: nâu xám nhạt; Góa: xám. Không dùng đỏ. */
     private fun datTrangThai(tv: TextView, t: TrangThaiHonNhan) {
         val (nen, chu) = when (t) {
-            TrangThaiHonNhan.DANG_KET_HON -> R.color.green_light to R.color.green_dark
-            TrangThaiHonNhan.DA_LY_HON -> R.color.peach to R.color.brown_pressed
-            TrangThaiHonNhan.GOA -> R.color.border_default to R.color.text_secondary
+            TrangThaiHonNhan.DANG_KET_HON -> R.color.xanh_nhat to R.color.xanh_dam
+            TrangThaiHonNhan.DA_LY_HON -> R.color.peach to R.color.nau_khi_nhan
+            TrangThaiHonNhan.GOA -> R.color.vien_mac_dinh to R.color.chu_phu
         }
         tv.text = t.nhan
         tv.setTextColor(getColor(chu))
@@ -182,8 +182,8 @@ class MarriageActivity : AppCompatActivity() {
         val dp = resources.displayMetrics.density
         d.rowPerson.background = GradientDrawable().apply {   // hộp xám: không đổi được
             cornerRadius = 12 * dp
-            setColor(getColor(R.color.peach_light))
-            setStroke(dp.toInt(), getColor(R.color.border_default))
+            setColor(getColor(R.color.dao_nhat))
+            setStroke(dp.toInt(), getColor(R.color.vien_mac_dinh))
         }
         d.tvPersonName.text = h.hoTen
         d.avatarPerson.hienCuaO(h.anh, h.hoTen, h.conSong)
@@ -195,7 +195,7 @@ class MarriageActivity : AppCompatActivity() {
 
         fun hienNgay(tv: TextView, n: LocalDate?, goiY: String) {
             tv.text = n?.format(fmt) ?: goiY
-            tv.setTextColor(getColor(if (n != null) R.color.text_primary else R.color.text_hint))
+            tv.setTextColor(getColor(if (n != null) R.color.chu_chinh else R.color.chu_goi_y))
         }
         fun capNhatTrangThai() {
             d.tvStatus.text = trangThai.nhan

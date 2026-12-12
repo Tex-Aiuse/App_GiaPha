@@ -12,13 +12,13 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="32dp"
-        android:background="@color/peach_light"
+        android:background="@color/dao_nhat"
         android:fontFamily="@font/be_vietnam_pro_semibold"
         android:gravity="center"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
         android:text="+84"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/chu_phu"
         android:textSize="14sp" />
 
     <EditText
@@ -34,7 +34,7 @@
         android:inputType="phone"
         android:maxLength="12"
         android:maxLines="1"
-        android:textColor="@color/text_primary"
-        android:textColorHint="@color/text_hint"
+        android:textColor="@color/chu_chinh"
+        android:textColorHint="@color/chu_goi_y"
         android:textSize="16sp" />
 </LinearLayout>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brown_primary">#6B4226</color>
-    <color name="brown_pressed">#502C12</color>
-    <color name="text_primary">#2D1608</color>
-    <color name="text_secondary">#51443D</color>
-    <color name="text_hint">#8D7B71</color>
-    <color name="bg_screen">#FFF8F6</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="peach_light">#FFEAE0</color>
+    <color name="nau_chinh">#6B4226</color>
+    <color name="nau_khi_nhan">#502C12</color>
+    <color name="chu_chinh">#2D1608</color>
+    <color name="chu_phu">#51443D</color>
+    <color name="chu_goi_y">#8D7B71</color>
+    <color name="nen_man_hinh">#FFF8F6</color>
+    <color name="be_mat">#FFFFFF</color>
+    <color name="dao_nhat">#FFEAE0</color>
     <color name="peach">#FFE2D5</color>
-    <color name="border_default">#E3D3C9</color>
-    <color name="disabled">#C4AFA3</color>
-    <color name="green_light">#C0ECB2</color>
-    <color name="green_mid">#7FA874</color>
-    <color name="green_dark">#2F5D2A</color>
-    <color name="danger">#B3402F</color>
-    <color name="gold">#C9A24B</color>
-    <color name="self_pink">#E8368F</color>
-    <color name="white">#FFFFFF</color>
-    <color name="green_band">#DCEBD2</color>
-    <color name="danger_disabled">#E0A8A0</color>
-    <color name="scrim_cream">#B3FFF8F6</color>
+    <color name="vien_mac_dinh">#E3D3C9</color>
+    <color name="vo_hieu">#C4AFA3</color>
+    <color name="xanh_nhat">#C0ECB2</color>
+    <color name="xanh_vua">#7FA874</color>
+    <color name="xanh_dam">#2F5D2A</color>
+    <color name="do_nguy_hiem">#B3402F</color>
+    <color name="vang">#C9A24B</color>
+    <color name="hong_ban_than">#E8368F</color>
+    <color name="trang">#FFFFFF</color>
+    <color name="xanh_dai_doi">#DCEBD2</color>
+    <color name="do_vo_hieu">#E0A8A0</color>
+    <color name="phu_kem">#B3FFF8F6</color>
 </resources>

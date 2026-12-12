@@ -38,7 +38,7 @@ class PhanTrangView @JvmOverloads constructor(
         btnPrev = findViewById(R.id.btnPrev)
         btnNext = findViewById(R.id.btnNext)
         tvPage = findViewById(R.id.tvPage)
-        setBackgroundColor(ContextCompat.getColor(context, R.color.surface))
+        setBackgroundColor(ContextCompat.getColor(context, R.color.be_mat))
 
         // Chừa chỗ cho thanh điều hướng của hệ thống ở đáy
         ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->

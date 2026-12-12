@@ -141,7 +141,7 @@ class InviteCodeActivity : AppCompatActivity() {
         b.blockExpired.visibility = View.GONE
         b.tvCode.text = ma
         b.tvCode.paintFlags = b.tvCode.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
-        b.tvCode.setTextColor(getColor(R.color.text_primary))
+        b.tvCode.setTextColor(getColor(R.color.chu_chinh))
     }
 
     private fun hienHetHan() {
@@ -150,7 +150,7 @@ class InviteCodeActivity : AppCompatActivity() {
         b.blockActive.visibility = View.GONE
         b.blockExpired.visibility = View.VISIBLE
         b.tvCode.paintFlags = b.tvCode.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-        b.tvCode.setTextColor(getColor(R.color.text_hint))
+        b.tvCode.setTextColor(getColor(R.color.chu_goi_y))
     }
 
     // ------------------------------------------------------------------ sao chép, chia sẻ

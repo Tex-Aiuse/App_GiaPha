@@ -35,8 +35,8 @@
             android:inputType="textPersonName|textCapWords"
             android:maxLength="100"
             android:maxLines="1"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_hint"
+            android:textColor="@color/chu_chinh"
+            android:textColorHint="@color/chu_goi_y"
             android:textSize="16sp" />
     </LinearLayout>
 
@@ -64,7 +64,7 @@
             android:paddingStart="12dp"
             android:paddingEnd="4dp"
             android:text="Đổi người"
-            android:textColor="@color/brown_primary"
+            android:textColor="@color/nau_chinh"
             android:textSize="14sp" />
     </LinearLayout>
 
@@ -75,7 +75,7 @@
         android:layout_marginTop="4dp"
         android:fontFamily="@font/be_vietnam_pro"
         android:text="Vui lòng chọn ít nhất 1 người trong tìm kiếm"
-        android:textColor="@color/danger"
+        android:textColor="@color/do_nguy_hiem"
         android:textSize="12sp"
         android:visibility="gone" />
 
@@ -102,7 +102,7 @@
             android:layout_height="64dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_search"
-            android:tint="@color/brown_primary" />
+            android:tint="@color/nau_chinh" />
 
         <TextView
             android:layout_width="match_parent"
@@ -111,7 +111,7 @@
             android:fontFamily="@font/be_vietnam_pro"
             android:gravity="center"
             android:text="Không tìm thấy — người này có thể chưa được thêm vào cây, hãy tạo riêng trước"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="14sp" />
     </LinearLayout>
 
@@ -124,7 +124,7 @@
         android:visibility="gone">
 
         <TextView
-            style="@style/Widget.GiaPha.FieldLabel"
+            style="@style/Widget.GiaPha.NhanTruong"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -137,7 +137,7 @@
             android:layout_marginTop="6dp" />
 
         <TextView
-            style="@style/Widget.GiaPha.FieldLabel"
+            style="@style/Widget.GiaPha.NhanTruong"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -163,7 +163,7 @@
                 android:layout_weight="1"
                 android:fontFamily="@font/be_vietnam_pro"
                 android:text="Chọn ngày (tùy chọn)"
-                android:textColor="@color/text_hint"
+                android:textColor="@color/chu_goi_y"
                 android:textSize="16sp" />
 
             <ImageView
@@ -183,7 +183,7 @@
         android:visibility="gone">
 
         <TextView
-            style="@style/Widget.GiaPha.FieldLabel"
+            style="@style/Widget.GiaPha.NhanTruong"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -209,7 +209,7 @@
                 android:layout_weight="1"
                 android:fontFamily="@font/be_vietnam_pro"
                 android:text="Chọn ngày (tùy chọn)"
-                android:textColor="@color/text_hint"
+                android:textColor="@color/chu_goi_y"
                 android:textSize="16sp" />
 
             <ImageView
@@ -220,7 +220,7 @@
         </LinearLayout>
 
         <TextView
-            style="@style/Widget.GiaPha.FieldLabel"
+            style="@style/Widget.GiaPha.NhanTruong"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -228,7 +228,7 @@
 
         <EditText
             android:id="@+id/etOrder"
-            style="@style/Widget.GiaPha.Input"
+            style="@style/Widget.GiaPha.ONhapLieu"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="6dp"

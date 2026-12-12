@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -53,7 +53,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/be_vietnam_pro_bold"
                         android:text="Danh sách thành viên"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/chu_chinh"
                         android:textSize="14sp" />
 
                     <LinearLayout
@@ -72,13 +72,13 @@
                         android:paddingTop="16dp"
                         android:paddingBottom="16dp"
                         android:text="Chưa có thành viên nào"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/chu_phu"
                         android:textSize="14sp"
                         android:visibility="gone" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnToggle"
-                        style="@style/Widget.GiaPha.Button.Text"
+                        style="@style/Widget.GiaPha.NutChu"
                         android:layout_width="wrap_content"
                         android:layout_height="40dp"
                         android:layout_gravity="center_horizontal"
@@ -87,7 +87,7 @@
                         android:minHeight="0dp"
                         android:visibility="gone"
                         app:iconGravity="textEnd"
-                        app:iconTint="@color/brown_primary" />
+                        app:iconTint="@color/nau_chinh" />
                 </LinearLayout>
 
                 <!-- Thẻ 3: sang cây gia phả (chỉ xem) -->
@@ -131,7 +131,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/be_vietnam_pro_bold"
                             android:text="Xem cây gia phả"
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/chu_chinh"
                             android:textSize="14sp" />
 
                         <TextView
@@ -139,7 +139,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/be_vietnam_pro"
                             android:text="Chế độ chỉ xem"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/chu_phu"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -163,24 +163,24 @@
         android:id="@+id/actionBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface"
+        android:background="@color/be_mat"
         android:orientation="vertical"
         android:visibility="gone">
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/border_default" />
+            android:background="@color/vien_mac_dinh" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDelete"
-            style="@style/Widget.GiaPha.Button.Danger"
+            style="@style/Widget.GiaPha.NutNguyHiem"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_margin="16dp"
             android:text="Xóa không gian này"
             app:icon="@drawable/ic_trash_white"
             app:iconGravity="textStart"
-            app:iconTint="@color/white" />
+            app:iconTint="@color/trang" />
     </LinearLayout>
 </LinearLayout>

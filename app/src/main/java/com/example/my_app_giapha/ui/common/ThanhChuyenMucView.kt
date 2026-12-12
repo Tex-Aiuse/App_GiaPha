@@ -32,7 +32,7 @@ class ThanhChuyenMucView @JvmOverloads constructor(
         setPadding(p, p, p, p)
         background = GradientDrawable().apply {
             cornerRadius = 16 * d
-            setColor(ContextCompat.getColor(context, R.color.peach_light))
+            setColor(ContextCompat.getColor(context, R.color.dao_nhat))
         }
     }
 
@@ -62,10 +62,10 @@ class ThanhChuyenMucView @JvmOverloads constructor(
         selectedIndex = index
         tabs.forEachIndexed { i, tv ->
             val bat = i == index
-            tv.setTextColor(ContextCompat.getColor(context, if (bat) R.color.white else R.color.text_secondary))
+            tv.setTextColor(ContextCompat.getColor(context, if (bat) R.color.trang else R.color.chu_phu))
             tv.background = if (bat) GradientDrawable().apply {
                 cornerRadius = 12 * d
-                setColor(ContextCompat.getColor(context, R.color.brown_primary))
+                setColor(ContextCompat.getColor(context, R.color.nau_chinh))
             } else null
         }
         if (thongBao) onChanged?.invoke(index)

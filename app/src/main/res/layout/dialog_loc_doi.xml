@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/be_vietnam_pro_bold"
         android:text="Lọc số đời"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="18sp" />
 
     <TextView
@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:fontFamily="@font/be_vietnam_pro"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/chu_phu"
         android:textSize="14sp" />
 
     <LinearLayout
@@ -32,7 +32,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMinus"
-            style="@style/Widget.GiaPha.Button.Outlined"
+            style="@style/Widget.GiaPha.NutVien"
             android:layout_width="56dp"
             android:layout_height="52dp"
             android:insetTop="0dp"
@@ -44,7 +44,7 @@
 
         <EditText
             android:id="@+id/etN"
-            style="@style/Widget.GiaPha.Input"
+            style="@style/Widget.GiaPha.ONhapLieu"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_marginStart="12dp"
@@ -57,7 +57,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPlus"
-            style="@style/Widget.GiaPha.Button.Outlined"
+            style="@style/Widget.GiaPha.NutVien"
             android:layout_width="56dp"
             android:layout_height="52dp"
             android:insetTop="0dp"
@@ -74,7 +74,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:fontFamily="@font/be_vietnam_pro"
-        android:textColor="@color/danger"
+        android:textColor="@color/do_nguy_hiem"
         android:textSize="12sp"
         android:visibility="gone" />
 
@@ -86,7 +86,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAll"
-            style="@style/Widget.GiaPha.Button.Outlined"
+            style="@style/Widget.GiaPha.NutVien"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -94,7 +94,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnApply"
-            style="@style/Widget.GiaPha.Button.Primary"
+            style="@style/Widget.GiaPha.NutChinh"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"

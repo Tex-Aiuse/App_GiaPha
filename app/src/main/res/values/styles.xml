@@ -2,11 +2,11 @@
 <resources>
 
     <!-- Nút chính: nâu, cao 52dp (đặt layout_height="52dp" trong layout), bo 16dp -->
-    <style name="Widget.GiaPha.Button.Primary" parent="Widget.Material3.Button">
+    <style name="Widget.GiaPha.NutChinh" parent="Widget.Material3.Button">
         <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/trang</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">52dp</item>
         <item name="android:insetTop">0dp</item>
@@ -17,50 +17,50 @@
     </style>
 
     <!-- Nút phụ: viền nâu, nền trong -->
-    <style name="Widget.GiaPha.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+    <style name="Widget.GiaPha.NutVien" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/brown_primary</item>
+        <item name="android:textColor">@color/nau_chinh</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">52dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
-        <item name="strokeColor">@color/brown_primary</item>
+        <item name="strokeColor">@color/nau_chinh</item>
         <item name="strokeWidth">1dp</item>
         <item name="cornerRadius">16dp</item>
     </style>
 
     <!-- Nút nguy hiểm (xóa, chặn, cấm) -->
-    <style name="Widget.GiaPha.Button.Danger" parent="Widget.GiaPha.Button.Primary">
-        <item name="backgroundTint">@color/danger</item>
+    <style name="Widget.GiaPha.NutNguyHiem" parent="Widget.GiaPha.NutChinh">
+        <item name="backgroundTint">@color/do_nguy_hiem</item>
     </style>
 
     <!-- Nút chữ (ví dụ "Đăng nhập" ở cuối màn hình) -->
-    <style name="Widget.GiaPha.Button.Text" parent="Widget.Material3.Button.TextButton">
+    <style name="Widget.GiaPha.NutChu" parent="Widget.Material3.Button.TextButton">
         <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/brown_primary</item>
+        <item name="android:textColor">@color/nau_chinh</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
     <!-- Ô nhập: trắng, bo 16dp, cao 52dp -->
-    <style name="Widget.GiaPha.Input" parent="Widget.AppCompat.EditText">
+    <style name="Widget.GiaPha.ONhapLieu" parent="Widget.AppCompat.EditText">
         <item name="android:background">@drawable/bg_input</item>
         <item name="android:minHeight">52dp</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:textColor">@color/chu_chinh</item>
+        <item name="android:textColorHint">@color/chu_goi_y</item>
         <item name="android:fontFamily">@font/be_vietnam_pro</item>
         <item name="android:maxLines">1</item>
         <item name="android:inputType">text</item>
     </style>
 
     <!-- Nhãn nhỏ dạng viên thuốc (vai trò, trạng thái). Màu nền do code đặt. -->
-    <style name="Widget.GiaPha.Badge" parent="">
+    <style name="Widget.GiaPha.NhanTrangThai" parent="">
         <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="android:textSize">11sp</item>
         <item name="android:textAllCaps">true</item>
@@ -74,7 +74,7 @@
     </style>
 
     <!-- Dòng trong sidebar -->
-    <style name="Widget.GiaPha.DrawerItem" parent="">
+    <style name="Widget.GiaPha.MucMenuBen" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">52dp</item>
         <item name="android:gravity">center_vertical</item>
@@ -82,14 +82,14 @@
         <item name="android:paddingEnd">20dp</item>
         <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColor">@color/chu_chinh</item>
     </style>
 
     <!-- Nhãn nhỏ phía trên ô nhập -->
-    <style name="Widget.GiaPha.FieldLabel" parent="">
+    <style name="Widget.GiaPha.NhanTruong" parent="">
         <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/brown_primary</item>
+        <item name="android:textColor">@color/nau_chinh</item>
     </style>
 
     <!-- Dòng gạch đầu ở thẻ tóm tắt GD-25 -->
@@ -110,7 +110,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:fontFamily">@font/be_vietnam_pro</item>
-        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColor">@color/chu_chinh</item>
         <item name="android:textSize">14sp</item>
     </style>
 </resources>

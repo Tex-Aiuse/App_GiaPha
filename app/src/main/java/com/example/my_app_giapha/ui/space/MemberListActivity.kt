@@ -133,10 +133,10 @@ class MemberListActivity : AppCompatActivity() {
             val chon = vt == vaiTroLoc
             tv.background = GradientDrawable().apply {
                 cornerRadius = 100 * d
-                setColor(getColor(if (chon) R.color.brown_primary else R.color.surface))
-                setStroke((1 * d).toInt(), getColor(R.color.brown_primary))
+                setColor(getColor(if (chon) R.color.nau_chinh else R.color.be_mat))
+                setStroke((1 * d).toInt(), getColor(R.color.nau_chinh))
             }
-            tv.setTextColor(getColor(if (chon) R.color.white else R.color.brown_primary))
+            tv.setTextColor(getColor(if (chon) R.color.trang else R.color.nau_chinh))
         }
     }
 

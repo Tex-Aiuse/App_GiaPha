@@ -18,6 +18,6 @@
         android:layout_marginTop="4dp"
         android:fontFamily="@font/be_vietnam_pro"
         android:gravity="center"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/chu_phu"
         android:textSize="11sp" />
 </LinearLayout>

@@ -27,7 +27,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/be_vietnam_pro_bold"
             android:maxLines="1"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="16sp" />
 
         <TextView
@@ -38,13 +38,13 @@
             android:ellipsize="end"
             android:fontFamily="@font/be_vietnam_pro"
             android:maxLines="1"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/chu_phu"
             android:textSize="13sp" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/tvStatus"
-        style="@style/Widget.GiaPha.Badge"
+        style="@style/Widget.GiaPha.NhanTrangThai"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp" />

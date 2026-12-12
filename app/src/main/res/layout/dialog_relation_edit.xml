@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/be_vietnam_pro_bold"
         android:text="Sửa quan hệ"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="18sp" />
 
     <!-- Người đã cố định, không đổi được -->
@@ -28,7 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/be_vietnam_pro_bold"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="15sp" />
 
         <TextView
@@ -37,12 +37,12 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="@font/be_vietnam_pro"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/chu_phu"
             android:textSize="12sp" />
     </LinearLayout>
 
     <TextView
-        style="@style/Widget.GiaPha.FieldLabel"
+        style="@style/Widget.GiaPha.NhanTruong"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -55,7 +55,7 @@
         android:layout_marginTop="6dp" />
 
     <TextView
-        style="@style/Widget.GiaPha.FieldLabel"
+        style="@style/Widget.GiaPha.NhanTruong"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -81,7 +81,7 @@
             android:layout_weight="1"
             android:fontFamily="@font/be_vietnam_pro"
             android:text="Chọn ngày (tùy chọn)"
-            android:textColor="@color/text_hint"
+            android:textColor="@color/chu_goi_y"
             android:textSize="16sp" />
 
         <ImageView
@@ -100,7 +100,7 @@
         android:fontFamily="@font/be_vietnam_pro_semibold"
         android:padding="4dp"
         android:text="Xóa ngày"
-        android:textColor="@color/brown_primary"
+        android:textColor="@color/nau_chinh"
         android:textSize="12sp"
         android:visibility="gone" />
 
@@ -110,7 +110,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:fontFamily="@font/be_vietnam_pro"
-        android:textColor="@color/danger"
+        android:textColor="@color/do_nguy_hiem"
         android:textSize="13sp"
         android:visibility="gone" />
 
@@ -122,7 +122,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"
-            style="@style/Widget.GiaPha.Button.Outlined"
+            style="@style/Widget.GiaPha.NutVien"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_marginEnd="6dp"

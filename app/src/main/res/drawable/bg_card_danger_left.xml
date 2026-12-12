@@ -3,13 +3,13 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/danger" />
+            <solid android:color="@color/do_nguy_hiem" />
             <corners android:radius="16dp" />
         </shape>
     </item>
     <item android:left="4dp">
         <shape android:shape="rectangle">
-            <solid android:color="@color/surface" />
+            <solid android:color="@color/be_mat" />
             <corners
                 android:bottomRightRadius="16dp"
                 android:topRightRadius="16dp" />

@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <!-- Ô tìm theo số điện thoại -->
@@ -39,8 +39,8 @@
             android:inputType="phone"
             android:maxLength="12"
             android:maxLines="1"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_hint"
+            android:textColor="@color/chu_chinh"
+            android:textColorHint="@color/chu_goi_y"
             android:textSize="16sp" />
 
         <ImageView

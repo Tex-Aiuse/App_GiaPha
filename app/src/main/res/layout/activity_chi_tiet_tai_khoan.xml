@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -48,12 +48,12 @@
                         android:layout_marginTop="12dp"
                         android:fontFamily="@font/be_vietnam_pro_bold"
                         android:gravity="center"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/chu_chinh"
                         android:textSize="18sp" />
 
                     <TextView
                         android:id="@+id/tvStatus"
-                        style="@style/Widget.GiaPha.Badge"
+                        style="@style/Widget.GiaPha.NhanTrangThai"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
@@ -84,7 +84,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/be_vietnam_pro_bold"
                         android:text="Không gian đang tham gia"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/chu_chinh"
                         android:textSize="14sp" />
 
                     <LinearLayout
@@ -103,7 +103,7 @@
                         android:paddingTop="16dp"
                         android:paddingBottom="16dp"
                         android:text="Chưa tham gia Không gian nào"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/chu_phu"
                         android:textSize="14sp"
                         android:visibility="gone" />
                 </LinearLayout>
@@ -121,22 +121,22 @@
         android:id="@+id/actionBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface"
+        android:background="@color/be_mat"
         android:orientation="vertical"
         android:visibility="gone">
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/border_default" />
+            android:background="@color/vien_mac_dinh" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAction"
-            style="@style/Widget.GiaPha.Button.Primary"
+            style="@style/Widget.GiaPha.NutChinh"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_margin="16dp"
             app:iconGravity="textStart"
-            app:iconTint="@color/white" />
+            app:iconTint="@color/trang" />
     </LinearLayout>
 </LinearLayout>

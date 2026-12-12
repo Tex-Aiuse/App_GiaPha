@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -32,7 +32,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/be_vietnam_pro_bold"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="16sp" />
 
                 <LinearLayout
@@ -76,14 +76,14 @@
                             android:layout_marginTop="12dp"
                             android:fontFamily="@font/be_vietnam_pro_medium"
                             android:text="Chưa có thông tin cha/mẹ"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/chu_phu"
                             android:textSize="14sp" />
                     </LinearLayout>
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddParent"
-                    style="@style/Widget.GiaPha.Button.Outlined"
+                    style="@style/Widget.GiaPha.NutVien"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="12dp"
@@ -96,7 +96,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
                     android:fontFamily="@font/be_vietnam_pro_bold"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="16sp" />
 
                 <LinearLayout
@@ -140,14 +140,14 @@
                             android:layout_marginTop="12dp"
                             android:fontFamily="@font/be_vietnam_pro_medium"
                             android:text="Chưa có con nào được ghi nhận"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/chu_phu"
                             android:textSize="14sp" />
                     </LinearLayout>
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddChild"
-                    style="@style/Widget.GiaPha.Button.Outlined"
+                    style="@style/Widget.GiaPha.NutVien"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="12dp"

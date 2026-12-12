@@ -2,22 +2,22 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_activated="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/surface" />
-            <stroke android:width="1.5dp" android:color="@color/danger" />
+            <solid android:color="@color/be_mat" />
+            <stroke android:width="1.5dp" android:color="@color/do_nguy_hiem" />
             <corners android:radius="16dp" />
         </shape>
     </item>
     <item android:state_focused="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/surface" />
-            <stroke android:width="1.5dp" android:color="@color/brown_primary" />
+            <solid android:color="@color/be_mat" />
+            <stroke android:width="1.5dp" android:color="@color/nau_chinh" />
             <corners android:radius="16dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/surface" />
-            <stroke android:width="1dp" android:color="@color/border_default" />
+            <solid android:color="@color/be_mat" />
+            <stroke android:width="1dp" android:color="@color/vien_mac_dinh" />
             <corners android:radius="16dp" />
         </shape>
     </item>

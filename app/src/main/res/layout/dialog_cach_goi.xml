@@ -13,7 +13,7 @@
         android:fontFamily="@font/be_vietnam_pro_bold"
         android:gravity="center"
         android:text="Cách gọi"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="18sp" />
 
     <ScrollView
@@ -44,7 +44,7 @@
                 android:fontFamily="@font/be_vietnam_pro"
                 android:gravity="center"
                 android:lineSpacingMultiplier="1.15"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/chu_chinh"
                 android:textSize="14sp"
                 android:visibility="gone" />
         </LinearLayout>
@@ -52,7 +52,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnClose"
-        style="@style/Widget.GiaPha.Button.Primary"
+        style="@style/Widget.GiaPha.NutChinh"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="20dp"

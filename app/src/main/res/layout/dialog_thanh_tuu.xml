@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/be_vietnam_pro_bold"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="18sp" />
 
         <!-- Tên thành tựu (bắt buộc) -->
@@ -27,22 +27,22 @@
             android:orientation="horizontal">
 
             <TextView
-                style="@style/Widget.GiaPha.FieldLabel"
+                style="@style/Widget.GiaPha.NhanTruong"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tên thành tựu" />
 
             <TextView
-                style="@style/Widget.GiaPha.FieldLabel"
+                style="@style/Widget.GiaPha.NhanTruong"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=" *"
-                android:textColor="@color/danger" />
+                android:textColor="@color/do_nguy_hiem" />
         </LinearLayout>
 
         <EditText
             android:id="@+id/etName"
-            style="@style/Widget.GiaPha.Input"
+            style="@style/Widget.GiaPha.ONhapLieu"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="6dp"
@@ -53,7 +53,7 @@
 
         <!-- Năm (tùy chọn) -->
         <TextView
-            style="@style/Widget.GiaPha.FieldLabel"
+            style="@style/Widget.GiaPha.NhanTruong"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -79,7 +79,7 @@
                 android:layout_weight="1"
                 android:fontFamily="@font/be_vietnam_pro"
                 android:text="Chọn năm"
-                android:textColor="@color/text_hint"
+                android:textColor="@color/chu_goi_y"
                 android:textSize="16sp" />
 
             <ImageView
@@ -91,7 +91,7 @@
 
         <!-- Mô tả (tùy chọn) -->
         <TextView
-            style="@style/Widget.GiaPha.FieldLabel"
+            style="@style/Widget.GiaPha.NhanTruong"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -99,7 +99,7 @@
 
         <EditText
             android:id="@+id/etDesc"
-            style="@style/Widget.GiaPha.Input"
+            style="@style/Widget.GiaPha.ONhapLieu"
             android:layout_width="match_parent"
             android:layout_height="96dp"
             android:layout_marginTop="6dp"
@@ -118,7 +118,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:fontFamily="@font/be_vietnam_pro"
-            android:textColor="@color/danger"
+            android:textColor="@color/do_nguy_hiem"
             android:textSize="12sp"
             android:visibility="gone" />
 
@@ -130,7 +130,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancel"
-                style="@style/Widget.GiaPha.Button.Outlined"
+                style="@style/Widget.GiaPha.NutVien"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_marginEnd="6dp"

@@ -20,7 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/be_vietnam_pro_bold"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="15sp" />
 
         <TextView
@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="@font/be_vietnam_pro"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/chu_phu"
             android:textSize="12sp" />
     </LinearLayout>
 

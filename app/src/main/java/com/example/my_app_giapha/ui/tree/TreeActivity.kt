@@ -298,7 +298,7 @@ class TreeActivity : AppCompatActivity() {
                 tai()
                 val bar = Snackbar.make(b.root, "Đã ẩn: $mota", Snackbar.LENGTH_LONG)
                     .setAction("Hoàn tác") { hoanTacAn(nut) }
-                    .setActionTextColor(getColor(R.color.peach_light))
+                    .setActionTextColor(getColor(R.color.dao_nhat))
                 if (b.fab.visibility == View.VISIBLE) bar.anchorView = b.fab
                 bar.show()
             }

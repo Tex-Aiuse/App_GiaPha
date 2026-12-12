@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/danger_disabled" android:state_enabled="false" />
-    <item android:color="@color/danger" />
+    <item android:color="@color/do_vo_hieu" android:state_enabled="false" />
+    <item android:color="@color/do_nguy_hiem" />
 </selector>

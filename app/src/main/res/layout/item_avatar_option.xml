@@ -21,6 +21,6 @@
         android:fontFamily="@font/be_vietnam_pro"
         android:gravity="center"
         android:maxLines="2"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="12sp" />
 </LinearLayout>

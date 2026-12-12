@@ -142,8 +142,8 @@ class GanOActivity : AppCompatActivity() {
             r.ivCheck.visibility = if (bat) View.VISIBLE else View.GONE
             r.root.background = GradientDrawable().apply {
                 cornerRadius = 12 * d
-                setColor(getColor(if (bat) R.color.green_light else R.color.surface))
-                setStroke(d.toInt(), getColor(if (bat) R.color.green_mid else R.color.border_default))
+                setColor(getColor(if (bat) R.color.xanh_nhat else R.color.be_mat))
+                setStroke(d.toInt(), getColor(if (bat) R.color.xanh_vua else R.color.vien_mac_dinh))
             }
             r.root.alpha = if (dangGan) 0.6f else 1f
             r.root.setOnClickListener {
@@ -226,10 +226,10 @@ class GanOActivity : AppCompatActivity() {
 
     private fun nenThe(chonRoi: Boolean) = GradientDrawable().apply {
         cornerRadius = 16 * d
-        setColor(getColor(if (chonRoi) R.color.green_light else R.color.surface))
+        setColor(getColor(if (chonRoi) R.color.xanh_nhat else R.color.be_mat))
         setStroke(
             ((if (chonRoi) 1.5f else 1f) * d).toInt(),
-            getColor(if (chonRoi) R.color.brown_primary else R.color.border_default)
+            getColor(if (chonRoi) R.color.nau_chinh else R.color.vien_mac_dinh)
         )
     }
 }

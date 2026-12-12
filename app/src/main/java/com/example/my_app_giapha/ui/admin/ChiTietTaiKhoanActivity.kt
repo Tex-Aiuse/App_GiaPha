@@ -125,12 +125,12 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
         if (khoa) {
             b.btnAction.text = "Gỡ cấm"
             b.btnAction.setIconResource(R.drawable.ic_lock_open)
-            b.btnAction.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.brown_primary))
+            b.btnAction.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.nau_chinh))
             b.btnAction.setOnClickListener { hoiGoCam(tk.tenHienThi) }
         } else {
             b.btnAction.text = "Cấm tài khoản"
             b.btnAction.setIconResource(R.drawable.ic_block)
-            b.btnAction.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.danger))
+            b.btnAction.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.do_nguy_hiem))
             b.btnAction.setOnClickListener { hoiCam(tk.tenHienThi) }
         }
     }
@@ -141,7 +141,7 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
         if (giaTri.isNullOrBlank()) {
             row.tvValue.text = trong
             row.tvValue.setTypeface(row.tvValue.typeface, Typeface.ITALIC)
-            row.tvValue.setTextColor(ContextCompat.getColor(this, R.color.text_hint))
+            row.tvValue.setTextColor(ContextCompat.getColor(this, R.color.chu_goi_y))
         } else {
             row.tvValue.text = giaTri
         }

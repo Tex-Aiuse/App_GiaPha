@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.My_App_GiaPha" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/brown_primary</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/nau_chinh</item>
+        <item name="colorOnPrimary">@color/trang</item>
         <item name="colorPrimaryContainer">@color/peach</item>
-        <item name="colorOnPrimaryContainer">@color/text_primary</item>
-        <item name="colorSecondary">@color/green_mid</item>
-        <item name="colorOnSecondary">@color/white</item>
-        <item name="colorError">@color/danger</item>
-        <item name="colorSurface">@color/surface</item>
-        <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="colorOutline">@color/border_default</item>
-        <item name="android:colorBackground">@color/bg_screen</item>
-        <item name="android:textColorPrimary">@color/text_primary</item>
-        <item name="android:textColorSecondary">@color/text_secondary</item>
-        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="colorOnPrimaryContainer">@color/chu_chinh</item>
+        <item name="colorSecondary">@color/xanh_vua</item>
+        <item name="colorOnSecondary">@color/trang</item>
+        <item name="colorError">@color/do_nguy_hiem</item>
+        <item name="colorSurface">@color/be_mat</item>
+        <item name="colorOnSurface">@color/chu_chinh</item>
+        <item name="colorOnSurfaceVariant">@color/chu_phu</item>
+        <item name="colorOutline">@color/vien_mac_dinh</item>
+        <item name="android:colorBackground">@color/nen_man_hinh</item>
+        <item name="android:textColorPrimary">@color/chu_chinh</item>
+        <item name="android:textColorSecondary">@color/chu_phu</item>
+        <item name="android:textColorHint">@color/chu_goi_y</item>
         <item name="android:fontFamily">@font/be_vietnam_pro</item>
         <item name="fontFamily">@font/be_vietnam_pro</item>
-        <item name="android:statusBarColor">@color/brown_primary</item>
+        <item name="android:statusBarColor">@color/nau_chinh</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
 
-        <item name="materialButtonStyle">@style/Widget.GiaPha.Button.Primary</item>
+        <item name="materialButtonStyle">@style/Widget.GiaPha.NutChinh</item>
     </style>
 </resources>

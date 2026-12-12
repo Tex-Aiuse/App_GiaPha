@@ -145,7 +145,7 @@ class ThanhTuuActivity : AppCompatActivity() {
         fun capNhatNam() {
             val n = nam
             d.tvYear.text = n?.toString() ?: "Chọn năm"
-            d.tvYear.setTextColor(ContextCompat.getColor(this, if (n != null) R.color.text_primary else R.color.text_hint))
+            d.tvYear.setTextColor(ContextCompat.getColor(this, if (n != null) R.color.chu_chinh else R.color.chu_goi_y))
         }
 
         fun capNhatNut() {

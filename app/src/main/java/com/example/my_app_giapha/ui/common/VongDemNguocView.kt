@@ -21,13 +21,13 @@ class VongDemNguocView @JvmOverloads constructor(
     private val nen = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 10 * dp
-        color = ContextCompat.getColor(context, R.color.border_default)
+        color = ContextCompat.getColor(context, R.color.vien_mac_dinh)
     }
     private val cung = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 10 * dp
         strokeCap = Paint.Cap.ROUND
-        color = ContextCompat.getColor(context, R.color.brown_primary)
+        color = ContextCompat.getColor(context, R.color.nau_chinh)
     }
 
     var progress: Float = 1f

@@ -54,7 +54,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
         // Công tắc: xanh vừa khi bật, xám khi tắt (cùng kiểu công tắc "Còn sống" ở GD-07)
         b.swPrivate.trackTintList = ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-            intArrayOf(getColor(R.color.green_mid), getColor(R.color.border_default))
+            intArrayOf(getColor(R.color.xanh_vua), getColor(R.color.vien_mac_dinh))
         )
 
         b.etName.doAfterTextChanged {

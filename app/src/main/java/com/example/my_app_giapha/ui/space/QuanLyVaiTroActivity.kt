@@ -110,8 +110,8 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
 
     private fun dong(m: DongThanhVien): View {
         val r = ItemRoleMemberBinding.inflate(layoutInflater, b.list, false)
-        val nau = ContextCompat.getColor(this, R.color.brown_primary)
-        val do_ = ContextCompat.getColor(this, R.color.danger)
+        val nau = ContextCompat.getColor(this, R.color.nau_chinh)
+        val do_ = ContextCompat.getColor(this, R.color.do_nguy_hiem)
 
         r.avatar.hienCuaO(m.anhO, m.tenHienThi)
         r.tvName.text = m.tenHienThi

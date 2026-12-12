@@ -34,12 +34,12 @@
             android:layout_marginTop="16dp"
             android:fontFamily="@font/be_vietnam_pro_medium"
             android:gravity="center"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetry"
-            style="@style/Widget.GiaPha.Button.Outlined"
+            style="@style/Widget.GiaPha.NutVien"
             android:layout_width="wrap_content"
             android:layout_height="52dp"
             android:layout_marginTop="16dp"

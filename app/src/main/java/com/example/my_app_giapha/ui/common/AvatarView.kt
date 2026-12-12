@@ -82,9 +82,9 @@ class AvatarView @JvmOverloads constructor(
     private var banKinhDp: Float? = null
     private var lamMo = false
 
-    private val nau = ContextCompat.getColor(context, R.color.brown_primary)
+    private val nau = ContextCompat.getColor(context, R.color.nau_chinh)
     private val paintAnh = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val paintNen = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ContextCompat.getColor(context, R.color.green_light) }
+    private val paintNen = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ContextCompat.getColor(context, R.color.xanh_nhat) }
     private val paintChu = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = nau
         textAlign = Paint.Align.CENTER

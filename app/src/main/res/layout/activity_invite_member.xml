@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -48,8 +48,8 @@
                 android:importantForAutofill="no"
                 android:inputType="number"
                 android:maxLines="1"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
+                android:textColor="@color/chu_chinh"
+                android:textColorHint="@color/chu_goi_y"
                 android:textSize="16sp" />
 
             <ImageView
@@ -68,7 +68,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:fontFamily="@font/be_vietnam_pro"
-            android:textColor="@color/danger"
+            android:textColor="@color/do_nguy_hiem"
             android:textSize="12sp"
             android:visibility="gone" />
 
@@ -98,7 +98,7 @@
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_person_add"
-                        android:tint="@color/brown_primary" />
+                        android:tint="@color/nau_chinh" />
                 </FrameLayout>
             </LinearLayout>
 
@@ -137,7 +137,7 @@
                             android:ellipsize="end"
                             android:fontFamily="@font/be_vietnam_pro_bold"
                             android:maxLines="1"
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/chu_chinh"
                             android:textSize="16sp" />
 
                         <TextView
@@ -147,13 +147,13 @@
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/be_vietnam_pro"
                             android:maxLines="1"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/chu_phu"
                             android:textSize="13sp" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnInvite"
-                        style="@style/Widget.GiaPha.Button.Primary"
+                        style="@style/Widget.GiaPha.NutChinh"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:layout_marginStart="8dp"
@@ -176,7 +176,7 @@
                         android:layout_height="20dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_info"
-                        android:tint="@color/text_primary" />
+                        android:tint="@color/chu_chinh" />
 
                     <TextView
                         android:id="@+id/tvNote"
@@ -185,7 +185,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:fontFamily="@font/be_vietnam_pro"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/chu_chinh"
                         android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -211,7 +211,7 @@
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_search"
-                        android:tint="@color/brown_primary" />
+                        android:tint="@color/nau_chinh" />
                 </FrameLayout>
 
                 <TextView
@@ -223,7 +223,7 @@
                     android:paddingStart="24dp"
                     android:paddingEnd="24dp"
                     android:text="Không tìm thấy tài khoản với số điện thoại này — người này cần đăng ký tài khoản trước"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="15sp" />
             </LinearLayout>
 

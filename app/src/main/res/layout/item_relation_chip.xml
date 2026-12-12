@@ -25,7 +25,7 @@
         android:ellipsize="end"
         android:fontFamily="@font/be_vietnam_pro_semibold"
         android:maxLines="1"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="14sp" />
 
     <TextView

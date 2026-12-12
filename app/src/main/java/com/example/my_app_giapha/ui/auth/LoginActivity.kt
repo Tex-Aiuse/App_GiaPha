@@ -80,7 +80,7 @@ class LoginActivity : AppCompatActivity() {
         b.phoneInput.root.isActivated = message != null
         b.tvPhoneHint.text = message ?: "Mã OTP bảo mật sẽ gửi qua SMS"
         b.tvPhoneHint.setTextColor(
-            getColor(if (message != null) R.color.danger else R.color.text_hint)
+            getColor(if (message != null) R.color.do_nguy_hiem else R.color.chu_goi_y)
         )
     }
 

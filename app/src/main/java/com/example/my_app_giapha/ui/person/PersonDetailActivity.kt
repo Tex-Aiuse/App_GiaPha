@@ -130,7 +130,7 @@ class PersonDetailActivity : AppCompatActivity() {
         themDong("Giới tính", o.gioiTinh?.nhan ?: "Không rõ")
         themDong("Ngày sinh", o.ngaySinh?.format(fmt) ?: "Không rõ")
         themDong("Quê quán", o.queQuan ?: "Không rõ")
-        if (o.conSong) themDong("Trạng thái", "● Còn sống", R.color.green_dark)
+        if (o.conSong) themDong("Trạng thái", "● Còn sống", R.color.xanh_dam)
         else themDong("Trạng thái", "Đã mất — " + (o.ngayMat?.format(fmt) ?: "không rõ ngày"))
         // CCCD/CMND: chỉ Admin/Quản lý; vai trò khác bỏ hẳn dòng này khỏi layout
         if (quanTri) themDong("CCCD/CMND", o.cccd?.chunked(3)?.joinToString(" ") ?: "Chưa có")
@@ -169,7 +169,7 @@ class PersonDetailActivity : AppCompatActivity() {
             // Cao 44dp và cách đáy 8dp như một thẻ người, để chữ thẳng hàng với nhãn bên trái
             g.listPeople.addView(TextView(this).apply {
                 text = "Chưa có thông tin"
-                setTextColor(ContextCompat.getColor(context, R.color.text_hint))
+                setTextColor(ContextCompat.getColor(context, R.color.chu_goi_y))
                 textSize = 14f
                 gravity = android.view.Gravity.CENTER_VERTICAL
                 typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.be_vietnam_pro)
@@ -195,11 +195,11 @@ class PersonDetailActivity : AppCompatActivity() {
     private fun datNhan(tv: TextView, nhan: String?, honNhan: Boolean) {
         if (nhan == null) { tv.visibility = View.GONE; return }
         val xanh = honNhan && nhan == "Đang kết hôn"
-        val nen = if (xanh) R.color.green_light else R.color.peach
+        val nen = if (xanh) R.color.xanh_nhat else R.color.peach
         val chu = when {
-            xanh -> R.color.green_dark
-            honNhan -> R.color.text_secondary
-            else -> R.color.brown_pressed
+            xanh -> R.color.xanh_dam
+            honNhan -> R.color.chu_phu
+            else -> R.color.nau_khi_nhan
         }
         tv.text = nhan
         tv.visibility = View.VISIBLE
@@ -300,7 +300,7 @@ class PersonDetailActivity : AppCompatActivity() {
             hienHopChonNgay(supportFragmentManager, chon, o.ngaySinh) { n ->
                 chon = n
                 d.tvDate.text = n.format(fmt)
-                d.tvDate.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
+                d.tvDate.setTextColor(ContextCompat.getColor(this, R.color.chu_chinh))
                 d.tvError.visibility = View.GONE
                 d.btnConfirm.isEnabled = true
             }

@@ -28,7 +28,7 @@
         android:layout_marginStart="12dp"
         android:layout_weight="1"
         android:fontFamily="@font/be_vietnam_pro_semibold"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="14sp" />
 
     <ImageView

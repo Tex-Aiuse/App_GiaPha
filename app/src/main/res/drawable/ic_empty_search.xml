@@ -6,17 +6,17 @@
     android:viewportWidth="100"
     android:viewportHeight="100">
     <path
-        android:fillColor="@color/green_light"
-        android:strokeColor="@color/brown_primary"
+        android:fillColor="@color/xanh_nhat"
+        android:strokeColor="@color/nau_chinh"
         android:strokeWidth="4"
         android:pathData="M18,42a24,24 0,1 0,48 0a24,24 0,1 0,-48 0" />
     <path
-        android:strokeColor="@color/brown_primary"
+        android:strokeColor="@color/nau_chinh"
         android:strokeWidth="6"
         android:strokeLineCap="round"
         android:pathData="M59,59L82,82" />
     <path
-        android:strokeColor="@color/brown_primary"
+        android:strokeColor="@color/nau_chinh"
         android:strokeWidth="3"
         android:strokeLineCap="round"
         android:pathData="M30,34C32,30 36,28 40,28" />

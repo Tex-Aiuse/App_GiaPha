@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -38,14 +38,14 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnUpload"
-                    style="@style/Widget.GiaPha.Button.Outlined"
+                    style="@style/Widget.GiaPha.NutVien"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="20dp"
                     android:text="Tải ảnh mới"
                     app:icon="@drawable/ic_upload"
                     app:iconGravity="textStart"
-                    app:iconTint="@color/brown_primary" />
+                    app:iconTint="@color/nau_chinh" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -53,7 +53,7 @@
                     android:layout_marginTop="24dp"
                     android:fontFamily="@font/be_vietnam_pro_bold"
                     android:text="Khung"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="14sp" />
 
                 <HorizontalScrollView
@@ -75,7 +75,7 @@
                     android:layout_marginTop="20dp"
                     android:fontFamily="@font/be_vietnam_pro_bold"
                     android:text="Hiệu ứng"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="14sp" />
 
                 <HorizontalScrollView
@@ -105,7 +105,7 @@
                     android:layout_marginTop="24dp"
                     android:fontFamily="@font/be_vietnam_pro_bold"
                     android:text="Ảnh đã dùng trước đây"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="14sp" />
 
                 <GridLayout
@@ -123,7 +123,7 @@
                     android:fontFamily="@font/be_vietnam_pro"
                     android:gravity="center"
                     android:text="Chưa có ảnh nào khác"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/chu_phu"
                     android:textSize="14sp"
                     android:visibility="gone" />
             </LinearLayout>

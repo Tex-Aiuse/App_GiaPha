@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <!-- Hàng tìm kiếm: ô tìm tên không gian + nút bộ lọc -->
@@ -45,8 +45,8 @@
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:maxLines="1"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
+                android:textColor="@color/chu_chinh"
+                android:textColorHint="@color/chu_goi_y"
                 android:textSize="16sp" />
 
             <ImageView
@@ -97,7 +97,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
-        android:background="@color/peach_light"
+        android:background="@color/dao_nhat"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
@@ -112,7 +112,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="@font/be_vietnam_pro"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="13sp" />
 
         <TextView
@@ -122,7 +122,7 @@
             android:layout_marginStart="12dp"
             android:fontFamily="@font/be_vietnam_pro_bold"
             android:text="Bỏ lọc"
-            android:textColor="@color/brown_primary"
+            android:textColor="@color/nau_chinh"
             android:textSize="13sp" />
     </LinearLayout>
 

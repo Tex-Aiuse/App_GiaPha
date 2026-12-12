@@ -25,7 +25,7 @@
             android:layout_marginTop="12dp"
             android:fontFamily="@font/be_vietnam_pro"
             android:gravity="center"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/chu_phu"
             android:textSize="13sp" />
 
         <!-- Xếp dọc: chữ "Dùng lại ảnh này" luôn đủ chỗ, không bị cắt xuống dòng -->
@@ -39,7 +39,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnClose"
-            style="@style/Widget.GiaPha.Button.Outlined"
+            style="@style/Widget.GiaPha.NutVien"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="8dp"

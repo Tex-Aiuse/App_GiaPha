@@ -136,13 +136,13 @@ class CayGiaPhaView @JvmOverloads constructor(
     }
 
     // ---- màu và cọ ----
-    private val nau = ResourcesCompat.getColor(resources, R.color.brown_primary, null)
-    private val nauDam = ResourcesCompat.getColor(resources, R.color.text_primary, null)
-    private val chuPhu = ResourcesCompat.getColor(resources, R.color.text_secondary, null)
-    private val vien = ResourcesCompat.getColor(resources, R.color.border_default, null)
-    private val vang = ResourcesCompat.getColor(resources, R.color.gold, null)
-    private val do_ = ResourcesCompat.getColor(resources, R.color.danger, null)
-    private val dai1 = ResourcesCompat.getColor(resources, R.color.peach_light, null)
+    private val nau = ResourcesCompat.getColor(resources, R.color.nau_chinh, null)
+    private val nauDam = ResourcesCompat.getColor(resources, R.color.chu_chinh, null)
+    private val chuPhu = ResourcesCompat.getColor(resources, R.color.chu_phu, null)
+    private val vien = ResourcesCompat.getColor(resources, R.color.vien_mac_dinh, null)
+    private val vang = ResourcesCompat.getColor(resources, R.color.vang, null)
+    private val do_ = ResourcesCompat.getColor(resources, R.color.do_nguy_hiem, null)
+    private val dai1 = ResourcesCompat.getColor(resources, R.color.dao_nhat, null)
 
     private val fontTen: Typeface = font(R.font.be_vietnam_pro_medium, Typeface.DEFAULT)
     private val fontDam: Typeface = font(R.font.be_vietnam_pro_semibold, Typeface.DEFAULT_BOLD)
@@ -160,7 +160,7 @@ class CayGiaPhaView @JvmOverloads constructor(
     private val cuVienThe = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1f; color = vien }
     private val cuVienVang = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f; color = vang }
     private val cuAvatar = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = XANH_NHAT }
-    private val xanhChon = ResourcesCompat.getColor(resources, R.color.green_mid, null)
+    private val xanhChon = ResourcesCompat.getColor(resources, R.color.xanh_vua, null)
     private val cuChon = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeWidth = 4f; color = xanhChon; strokeCap = Paint.Cap.ROUND
     }
@@ -171,7 +171,7 @@ class CayGiaPhaView @JvmOverloads constructor(
         color = Color.WHITE; textSize = 13f; typeface = fontDam; textAlign = Paint.Align.CENTER
     }
     private val cuVuongMien = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = vang }
-    private val hong = ResourcesCompat.getColor(resources, R.color.self_pink, null)
+    private val hong = ResourcesCompat.getColor(resources, R.color.hong_ban_than, null)
     private val cuVienHong = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2.5f; color = hong }
     private val cuNenHong = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = hong }
     private val cuVienThChon = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2.5f; color = nau }

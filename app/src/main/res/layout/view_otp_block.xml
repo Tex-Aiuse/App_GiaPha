@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/be_vietnam_pro"
         android:gravity="center"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/chu_phu"
         android:textSize="14sp" />
 
     <com.example.my_app_giapha.ui.common.OtpView
@@ -27,7 +27,7 @@
         android:layout_marginTop="8dp"
         android:fontFamily="@font/be_vietnam_pro"
         android:gravity="center"
-        android:textColor="@color/danger"
+        android:textColor="@color/do_nguy_hiem"
         android:textSize="13sp"
         android:visibility="gone" />
 

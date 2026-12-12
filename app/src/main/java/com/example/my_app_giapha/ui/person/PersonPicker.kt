@@ -109,8 +109,8 @@ class PersonPicker(
         r.ivCheck.visibility = if (bat) View.VISIBLE else View.GONE
         r.root.background = GradientDrawable().apply {
             cornerRadius = 12 * d
-            setColor(ContextCompat.getColor(ctx, if (bat) R.color.green_light else R.color.surface))
-            setStroke(d.toInt(), ContextCompat.getColor(ctx, if (bat) R.color.green_mid else R.color.border_default))
+            setColor(ContextCompat.getColor(ctx, if (bat) R.color.xanh_nhat else R.color.be_mat))
+            setStroke(d.toInt(), ContextCompat.getColor(ctx, if (bat) R.color.xanh_vua else R.color.vien_mac_dinh))
         }
         return r
     }
@@ -156,6 +156,6 @@ class PersonPicker(
 
     private fun hienNgay(tv: TextView, n: LocalDate) {
         tv.text = n.format(fmt)
-        tv.setTextColor(ctx.getColor(R.color.text_primary))
+        tv.setTextColor(ctx.getColor(R.color.chu_chinh))
     }
 }

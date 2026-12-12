@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -27,7 +27,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/be_vietnam_pro"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/chu_chinh"
                 android:textSize="14sp" />
 
             <!-- Lựa chọn 1: Chọn Ô có sẵn. Chiều cao 72dp lúc đầu, 56dp khi đã chọn nhánh -->
@@ -56,7 +56,7 @@
                     android:layout_weight="1"
                     android:fontFamily="@font/be_vietnam_pro_bold"
                     android:text="Chọn Ô có sẵn"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="16sp" />
 
                 <ImageView
@@ -86,7 +86,7 @@
                     android:layout_height="28dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_person_add"
-                    android:tint="@color/brown_primary" />
+                    android:tint="@color/nau_chinh" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -95,7 +95,7 @@
                     android:layout_weight="1"
                     android:fontFamily="@font/be_vietnam_pro_bold"
                     android:text="Tạo Ô mới"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="16sp" />
             </LinearLayout>
 
@@ -138,8 +138,8 @@
                         android:inputType="textPersonName|textCapWords"
                         android:maxLength="100"
                         android:maxLines="1"
-                        android:textColor="@color/text_primary"
-                        android:textColorHint="@color/text_hint"
+                        android:textColor="@color/chu_chinh"
+                        android:textColorHint="@color/chu_goi_y"
                         android:textSize="16sp" />
                 </LinearLayout>
 
@@ -171,7 +171,7 @@
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:fontFamily="@font/be_vietnam_pro"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/chu_chinh"
                         android:textSize="14sp" />
                 </LinearLayout>
 
@@ -203,7 +203,7 @@
                         android:fontFamily="@font/be_vietnam_pro"
                         android:gravity="center"
                         android:text="Không tìm thấy Ô nào chưa được gán — hãy chọn &quot;Tạo Ô mới&quot;"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/chu_chinh"
                         android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -215,7 +215,7 @@
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bg_screen"
+        android:background="@color/nen_man_hinh"
         android:paddingStart="16dp"
         android:paddingTop="8dp"
         android:paddingEnd="16dp"
@@ -224,7 +224,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirm"
-            style="@style/Widget.GiaPha.Button.Primary"
+            style="@style/Widget.GiaPha.NutChinh"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:enabled="false"
@@ -237,7 +237,7 @@
             android:layout_height="20dp"
             android:layout_gravity="center_vertical|start"
             android:layout_marginStart="24dp"
-            android:indeterminateTint="@color/white"
+            android:indeterminateTint="@color/trang"
             android:visibility="gone" />
     </FrameLayout>
 </LinearLayout>

@@ -30,7 +30,7 @@ fun Context.hienHopXacNhan(
     b.btnConfirm.text = confirmText
     if (!destructive) {
         b.btnConfirm.backgroundTintList =
-            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.brown_primary))
+            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.nau_chinh))
     }
     if (!showIcon) b.iconWrap.visibility = android.view.View.GONE
     if (iconRes != null) b.ivIcon.setImageResource(iconRes)

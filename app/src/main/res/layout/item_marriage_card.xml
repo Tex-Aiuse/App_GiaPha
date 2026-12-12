@@ -37,7 +37,7 @@
                 android:ellipsize="end"
                 android:fontFamily="@font/be_vietnam_pro_bold"
                 android:maxLines="2"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/chu_chinh"
                 android:textSize="16sp" />
 
             <TextView
@@ -72,7 +72,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:fontFamily="@font/be_vietnam_pro"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/chu_phu"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -96,7 +96,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:fontFamily="@font/be_vietnam_pro"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/chu_phu"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
@@ -112,7 +112,7 @@
             android:paddingTop="2dp"
             android:paddingEnd="10dp"
             android:paddingBottom="2dp"
-            android:textColor="@color/brown_primary"
+            android:textColor="@color/nau_chinh"
             android:textSize="11sp" />
     </LinearLayout>
 

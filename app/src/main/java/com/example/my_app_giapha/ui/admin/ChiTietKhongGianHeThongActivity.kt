@@ -116,7 +116,7 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
         val tk = d.nguoiTao
         val row = themDong("Người tạo", if (tk == null) "Không rõ" else "${tk.tenHienThi} · ${dinhDangSdt(tk.sdt)}")
         if (tk == null) return
-        row.tvValue.setTextColor(getColor(R.color.brown_primary))
+        row.tvValue.setTextColor(getColor(R.color.nau_chinh))
         row.tvValue.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_chevron_right, 0)
         row.tvValue.compoundDrawablePadding = (4 * resources.displayMetrics.density).toInt()
         row.root.isClickable = true

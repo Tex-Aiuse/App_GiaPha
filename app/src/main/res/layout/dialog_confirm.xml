@@ -29,7 +29,7 @@
         android:layout_marginTop="16dp"
         android:fontFamily="@font/be_vietnam_pro_bold"
         android:gravity="center"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/chu_chinh"
         android:textSize="18sp" />
 
     <TextView
@@ -40,7 +40,7 @@
         android:fontFamily="@font/be_vietnam_pro"
         android:gravity="center"
         android:lineSpacingMultiplier="1.15"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/chu_phu"
         android:textSize="14sp" />
 
     <LinearLayout
@@ -51,7 +51,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"
-            style="@style/Widget.GiaPha.Button.Outlined"
+            style="@style/Widget.GiaPha.NutVien"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_marginEnd="6dp"
@@ -59,7 +59,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirm"
-            style="@style/Widget.GiaPha.Button.Danger"
+            style="@style/Widget.GiaPha.NutNguyHiem"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_marginStart="6dp"

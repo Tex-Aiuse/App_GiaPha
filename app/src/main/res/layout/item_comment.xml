@@ -17,7 +17,7 @@
         android:background="@drawable/bg_circle_green"
         android:fontFamily="@font/be_vietnam_pro_bold"
         android:gravity="center"
-        android:textColor="@color/brown_primary"
+        android:textColor="@color/nau_chinh"
         android:textSize="16sp" />
 
     <LinearLayout
@@ -32,7 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/be_vietnam_pro_bold"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="14sp" />
 
         <TextView
@@ -42,7 +42,7 @@
             android:layout_marginTop="2dp"
             android:fontFamily="@font/be_vietnam_pro"
             android:lineSpacingMultiplier="1.15"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="14sp" />
 
         <TextView
@@ -51,7 +51,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:fontFamily="@font/be_vietnam_pro"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/chu_phu"
             android:textSize="12sp" />
     </LinearLayout>
 

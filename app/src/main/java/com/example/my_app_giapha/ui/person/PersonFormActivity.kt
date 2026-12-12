@@ -77,7 +77,7 @@ class PersonFormActivity : AppCompatActivity() {
         // Công tắc "Còn sống": màu xanh vừa khi bật
         b.swAlive.trackTintList = ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-            intArrayOf(getColor(R.color.green_mid), getColor(R.color.border_default))
+            intArrayOf(getColor(R.color.xanh_vua), getColor(R.color.vien_mac_dinh))
         )
         b.swAlive.setOnCheckedChangeListener { _, conSong ->
             b.groupDeath.visibility = if (conSong) View.GONE else View.VISIBLE
@@ -241,10 +241,10 @@ class PersonFormActivity : AppCompatActivity() {
     private fun hienNgay(tv: TextView, d: LocalDate?, goiY: String) {
         if (d == null) {
             tv.text = goiY
-            tv.setTextColor(getColor(R.color.text_hint))
+            tv.setTextColor(getColor(R.color.chu_goi_y))
         } else {
             tv.text = d.format(fmt)
-            tv.setTextColor(getColor(R.color.text_primary))
+            tv.setTextColor(getColor(R.color.chu_chinh))
         }
     }
 
@@ -263,9 +263,9 @@ class PersonFormActivity : AppCompatActivity() {
         listOf(b.btnRelCon to 1, b.btnRelSpouse to 2, b.btnRelNone to 3).forEach { (btn, i) ->
             val bat = i == che
             btn.backgroundTintList = ColorStateList.valueOf(
-                if (bat) getColor(R.color.brown_primary) else Color.TRANSPARENT
+                if (bat) getColor(R.color.nau_chinh) else Color.TRANSPARENT
             )
-            btn.setTextColor(getColor(if (bat) R.color.white else R.color.brown_primary))
+            btn.setTextColor(getColor(if (bat) R.color.trang else R.color.nau_chinh))
         }
 
         if (che == 1 || che == 2) {

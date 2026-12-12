@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:clipToPadding="false"
     android:fillViewport="true">
 
@@ -31,7 +31,7 @@
             android:layout_marginTop="8dp"
             android:fontFamily="@font/be_vietnam_pro_semibold"
             android:text="Gia phả"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="18sp" />
 
         <TextView
@@ -41,7 +41,7 @@
             android:fontFamily="@font/be_vietnam_pro"
             android:letterSpacing="0.08"
             android:text="CỘI NGUỒN &amp; TIẾP NỐI"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/chu_phu"
             android:textSize="11sp" />
 
         <TextView
@@ -51,7 +51,7 @@
             android:layout_marginTop="32dp"
             android:fontFamily="@font/be_vietnam_pro_bold"
             android:text="Đăng nhập"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/chu_chinh"
             android:textSize="28sp" />
 
         <TextView
@@ -61,7 +61,7 @@
             android:fontFamily="@font/be_vietnam_pro"
             android:gravity="center"
             android:text="Nhập số điện thoại để nhận mã xác thực\nđăng nhập vào ứng dụng"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/chu_phu"
             android:textSize="14sp" />
 
         <TextView
@@ -70,7 +70,7 @@
             android:layout_marginTop="28dp"
             android:fontFamily="@font/be_vietnam_pro_semibold"
             android:text="Số điện thoại di động"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/chu_phu"
             android:textSize="12sp" />
 
         <include
@@ -87,7 +87,7 @@
             android:layout_marginTop="8dp"
             android:fontFamily="@font/be_vietnam_pro"
             android:text="Mã OTP bảo mật sẽ gửi qua SMS"
-            android:textColor="@color/text_hint"
+            android:textColor="@color/chu_goi_y"
             android:textSize="12sp" />
 
         <include
@@ -127,7 +127,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/be_vietnam_pro"
                 android:text="Chưa có tài khoản?"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/chu_phu"
                 android:textSize="14sp" />
 
             <TextView
@@ -138,7 +138,7 @@
                 android:fontFamily="@font/be_vietnam_pro_bold"
                 android:padding="8dp"
                 android:text="Đăng ký"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/chu_chinh"
                 android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>

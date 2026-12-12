@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -55,7 +55,7 @@
                         android:layout_marginTop="16dp"
                         android:fontFamily="@font/be_vietnam_pro_bold"
                         android:gravity="center"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/chu_chinh"
                         android:textSize="22sp" />
 
                     <!-- Thẻ tóm tắt dữ liệu sẽ bị xóa -->
@@ -75,7 +75,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/be_vietnam_pro_semibold"
                             android:text="DỮ LIỆU SẼ BỊ XÓA"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/chu_phu"
                             android:textSize="11sp" />
 
                         <LinearLayout
@@ -115,7 +115,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="12dp"
-                            android:background="@color/border_default" />
+                            android:background="@color/vien_mac_dinh" />
 
                         <TextView
                             android:layout_width="match_parent"
@@ -125,7 +125,7 @@
                             android:fontFamily="@font/be_vietnam_pro_bold"
                             android:gravity="center_vertical"
                             android:text="Hành động này không thể hoàn tác."
-                            android:textColor="@color/danger"
+                            android:textColor="@color/do_nguy_hiem"
                             android:textSize="14sp"
                             app:drawableStartCompat="@drawable/ic_warning" />
                     </LinearLayout>
@@ -159,7 +159,7 @@
                             android:layout_weight="1"
                             android:fontFamily="@font/be_vietnam_pro"
                             android:text="Không thể xóa không gian. Đã xảy ra lỗi giữa chừng, dữ liệu chưa bị thay đổi. Vui lòng thử lại."
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/chu_chinh"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -170,12 +170,12 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            style="@style/Widget.GiaPha.FieldLabel"
+                            style="@style/Widget.GiaPha.NhanTruong"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/be_vietnam_pro_bold"
                             android:text="Lý do xóa"
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/chu_chinh"
                             android:textSize="14sp" />
 
                         <TextView
@@ -184,13 +184,13 @@
                             android:layout_marginStart="2dp"
                             android:fontFamily="@font/be_vietnam_pro_bold"
                             android:text="*"
-                            android:textColor="@color/danger"
+                            android:textColor="@color/do_nguy_hiem"
                             android:textSize="14sp" />
                     </LinearLayout>
 
                     <EditText
                         android:id="@+id/etReason"
-                        style="@style/Widget.GiaPha.Input"
+                        style="@style/Widget.GiaPha.ONhapLieu"
                         android:layout_width="match_parent"
                         android:layout_height="112dp"
                         android:layout_marginTop="8dp"
@@ -211,7 +211,7 @@
                         android:fontFamily="@font/be_vietnam_pro"
                         android:gravity="end"
                         android:text="0/200"
-                        android:textColor="@color/text_hint"
+                        android:textColor="@color/chu_goi_y"
                         android:textSize="12sp" />
                 </LinearLayout>
             </ScrollView>
@@ -221,17 +221,17 @@
                 android:id="@+id/actionBar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/surface"
+                android:background="@color/be_mat"
                 android:orientation="vertical">
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/border_default" />
+                    android:background="@color/vien_mac_dinh" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnConfirm"
-                    style="@style/Widget.GiaPha.Button.Danger"
+                    style="@style/Widget.GiaPha.NutNguyHiem"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginStart="16dp"
@@ -241,11 +241,11 @@
                     app:backgroundTint="@color/button_danger_bg"
                     app:icon="@drawable/ic_trash_white"
                     app:iconGravity="textStart"
-                    app:iconTint="@color/white" />
+                    app:iconTint="@color/trang" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCancel"
-                    style="@style/Widget.GiaPha.Button.Text"
+                    style="@style/Widget.GiaPha.NutChu"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_margin="16dp"
@@ -253,7 +253,7 @@
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:text="Hủy"
-                    app:backgroundTint="@color/peach_light"
+                    app:backgroundTint="@color/dao_nhat"
                     app:cornerRadius="16dp" />
             </LinearLayout>
         </LinearLayout>
@@ -263,7 +263,7 @@
             android:id="@+id/overlay"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/scrim_cream"
+            android:background="@color/phu_kem"
             android:clickable="true"
             android:focusable="true"
             android:visibility="gone">
@@ -288,7 +288,7 @@
                         android:layout_height="48dp"
                         android:layout_gravity="center"
                         android:indeterminate="true"
-                        android:indeterminateTint="@color/brown_primary" />
+                        android:indeterminateTint="@color/nau_chinh" />
 
                     <FrameLayout
                         android:id="@+id/tick"
@@ -313,7 +313,7 @@
                     android:layout_marginTop="16dp"
                     android:fontFamily="@font/be_vietnam_pro_bold"
                     android:gravity="center"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="16sp" />
 
                 <TextView
@@ -323,7 +323,7 @@
                     android:layout_marginTop="6dp"
                     android:fontFamily="@font/be_vietnam_pro"
                     android:gravity="center"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/chu_phu"
                     android:textSize="13sp" />
             </LinearLayout>
         </FrameLayout>

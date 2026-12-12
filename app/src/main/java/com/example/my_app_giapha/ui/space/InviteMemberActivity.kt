@@ -46,7 +46,7 @@ class InviteMemberActivity : AppCompatActivity() {
 
         b.noteJoined.background = GradientDrawable().apply {
             cornerRadius = 12 * resources.displayMetrics.density
-            setColor(getColor(R.color.green_light))
+            setColor(getColor(R.color.xanh_nhat))
         }
 
         b.etPhone.ganDinhDangSdt { digits -> khiDoiSo(digits) }

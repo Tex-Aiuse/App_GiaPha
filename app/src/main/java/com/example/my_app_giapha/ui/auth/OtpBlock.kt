@@ -57,7 +57,7 @@ class OtpBlock(private val b: ViewOtpBlockBinding) {
         timer?.cancel()
         val ctx = b.root.context
         b.tvResend.isEnabled = false
-        b.tvResend.setTextColor(ContextCompat.getColor(ctx, R.color.text_hint))
+        b.tvResend.setTextColor(ContextCompat.getColor(ctx, R.color.chu_goi_y))
         timer = object : CountDownTimer(60_000, 1_000) {
             override fun onTick(ms: Long) {
                 b.tvResend.text = "Gửi lại mã sau ${(ms + 999) / 1000}s"
@@ -65,7 +65,7 @@ class OtpBlock(private val b: ViewOtpBlockBinding) {
             override fun onFinish() {
                 b.tvResend.text = "Gửi lại mã"
                 b.tvResend.isEnabled = true
-                b.tvResend.setTextColor(ContextCompat.getColor(ctx, R.color.brown_primary))
+                b.tvResend.setTextColor(ContextCompat.getColor(ctx, R.color.nau_chinh))
             }
         }.start()
     }

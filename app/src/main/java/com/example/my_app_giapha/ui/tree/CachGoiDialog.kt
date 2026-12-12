@@ -65,13 +65,13 @@ private fun Context.veHuong(
         val dong = TextView(this).apply {
             text = VanBanCachGoi.dong(tenGoi(m), nhieu)
             typeface = ResourcesCompat.getFont(context, R.font.be_vietnam_pro_bold)
-            setTextColor(getColor(R.color.text_primary))
+            setTextColor(getColor(R.color.chu_chinh))
             textSize = 14f
         }
         val kieu = TextView(this).apply {
             text = m.kieu
             typeface = ResourcesCompat.getFont(context, R.font.be_vietnam_pro)
-            setTextColor(getColor(R.color.text_secondary))
+            setTextColor(getColor(R.color.chu_phu))
             textSize = 12f
         }
         val khoi = LinearLayout(this).apply {

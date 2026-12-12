@@ -6,7 +6,7 @@
     android:layout_marginBottom="12dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/surface"
+    app:cardBackgroundColor="@color/be_mat"
     app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
     app:strokeWidth="0dp">
@@ -43,7 +43,7 @@
                 android:ellipsize="end"
                 android:fontFamily="@font/be_vietnam_pro_semibold"
                 android:maxLines="1"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/chu_chinh"
                 android:textSize="16sp" />
 
             <ImageView
@@ -58,7 +58,7 @@
 
         <TextView
             android:id="@+id/badge"
-            style="@style/Widget.GiaPha.Badge"
+            style="@style/Widget.GiaPha.NhanTrangThai"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp" />

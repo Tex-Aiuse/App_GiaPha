@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -27,7 +27,7 @@
 
         <EditText
             android:id="@+id/etCode"
-            style="@style/Widget.GiaPha.Input"
+            style="@style/Widget.GiaPha.ONhapLieu"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="28dp"
@@ -45,7 +45,7 @@
             android:layout_marginTop="8dp"
             android:fontFamily="@font/be_vietnam_pro"
             android:gravity="center"
-            android:textColor="@color/danger"
+            android:textColor="@color/do_nguy_hiem"
             android:textSize="13sp"
             android:visibility="gone" />
 
@@ -58,7 +58,7 @@
             android:fontFamily="@font/be_vietnam_pro"
             android:gravity="center"
             android:text="Mã có hiệu lực 5 phút kể từ lúc được tạo và chỉ dùng được 1 lần"
-            android:textColor="@color/brown_primary"
+            android:textColor="@color/nau_chinh"
             android:textSize="13sp" />
 
         <com.google.android.material.button.MaterialButton

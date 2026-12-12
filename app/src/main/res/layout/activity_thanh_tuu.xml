@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/nen_man_hinh"
     android:orientation="vertical">
 
     <include
@@ -55,12 +55,12 @@
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/be_vietnam_pro_bold"
                 android:text="Chưa có thành tựu nào"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/chu_chinh"
                 android:textSize="15sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddEmpty"
-                style="@style/Widget.GiaPha.Button.Primary"
+                style="@style/Widget.GiaPha.NutChinh"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:layout_marginTop="16dp"
@@ -69,7 +69,7 @@
                 android:visibility="gone"
                 app:icon="@drawable/ic_add"
                 app:iconGravity="textStart"
-                app:iconTint="@color/white" />
+                app:iconTint="@color/trang" />
         </LinearLayout>
 
         <com.example.my_app_giapha.ui.common.TrangThaiView
@@ -85,10 +85,10 @@
             android:layout_margin="16dp"
             android:fontFamily="@font/be_vietnam_pro_semibold"
             android:text="Thêm thành tựu"
-            android:textColor="@color/white"
+            android:textColor="@color/trang"
             android:visibility="gone"
-            app:backgroundTint="@color/brown_primary"
+            app:backgroundTint="@color/nau_chinh"
             app:icon="@drawable/ic_add"
-            app:iconTint="@color/white" />
+            app:iconTint="@color/trang" />
     </FrameLayout>
 </LinearLayout>

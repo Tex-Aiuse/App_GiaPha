@@ -33,7 +33,7 @@ class TrangThaiView @JvmOverloads constructor(
         tvState = findViewById(R.id.tvState)
         btnRetry = findViewById(R.id.btnRetry)
 
-        setBackgroundColor(ContextCompat.getColor(context, R.color.bg_screen))
+        setBackgroundColor(ContextCompat.getColor(context, R.color.nen_man_hinh))
         isClickable = true // chặn chạm xuyên xuống danh sách phía sau
         repeat(6) {
             LayoutInflater.from(context).inflate(R.layout.item_skeleton_row, skeletonList, true)

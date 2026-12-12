@@ -106,7 +106,7 @@ class ParentRelationActivity : AppCompatActivity() {
             val row = ItemRelationRowBinding.inflate(layoutInflater, ds, false)
             row.divider.visibility = if (i == 0) View.GONE else View.VISIBLE
             row.tvName.text = r.hoTen
-            row.tvName.setTextColor(getColor(if (r.conSong) R.color.text_primary else R.color.text_hint))
+            row.tvName.setTextColor(getColor(if (r.conSong) R.color.chu_chinh else R.color.chu_goi_y))
             row.avatar.hienCuaO(r.anh, r.hoTen, r.conSong)
             datNhan(row.tvTag, r.loai.nhan)
             row.tvDate.text = r.ngayXacLap?.let { "Ngày xác lập: ${it.format(fmt)}" } ?: ""
@@ -123,7 +123,7 @@ class ParentRelationActivity : AppCompatActivity() {
 
     private fun datNhan(tv: TextView, nhan: String) {
         tv.text = nhan
-        tv.setTextColor(getColor(R.color.brown_pressed))
+        tv.setTextColor(getColor(R.color.nau_khi_nhan))
         tv.background = GradientDrawable().apply {
             cornerRadius = 100 * resources.displayMetrics.density
             setColor(getColor(R.color.peach))
@@ -178,8 +178,8 @@ class ParentRelationActivity : AppCompatActivity() {
         val dp = resources.displayMetrics.density
         d.rowPerson.background = GradientDrawable().apply {
             cornerRadius = 12 * dp
-            setColor(getColor(R.color.bg_screen))
-            setStroke(dp.toInt(), getColor(R.color.border_default))
+            setColor(getColor(R.color.nen_man_hinh))
+            setStroke(dp.toInt(), getColor(R.color.vien_mac_dinh))
         }
         d.tvPersonName.text = r.hoTen
         d.tvPersonContext.text =
@@ -193,7 +193,7 @@ class ParentRelationActivity : AppCompatActivity() {
         fun hienNgay() {
             val co = ngay != null
             d.tvDate.text = ngay?.format(fmt) ?: "Chọn ngày (tùy chọn)"
-            d.tvDate.setTextColor(getColor(if (co) R.color.text_primary else R.color.text_hint))
+            d.tvDate.setTextColor(getColor(if (co) R.color.chu_chinh else R.color.chu_goi_y))
             d.tvClearDate.visibility = if (co) View.VISIBLE else View.GONE
         }
         hienNgay()

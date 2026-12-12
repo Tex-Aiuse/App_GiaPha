@@ -4,7 +4,7 @@
     android:id="@+id/drawer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen">
+    android:background="@color/nen_man_hinh">
 
     <!-- Nội dung chính -->
     <FrameLayout
@@ -22,7 +22,7 @@
 
             <EditText
                 android:id="@+id/etSearch"
-                style="@style/Widget.GiaPha.Input"
+                style="@style/Widget.GiaPha.ONhapLieu"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_margin="16dp"
@@ -62,10 +62,10 @@
             android:layout_margin="16dp"
             android:fontFamily="@font/be_vietnam_pro_semibold"
             android:text="Tạo Không gian mới"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/brown_primary"
+            android:textColor="@color/trang"
+            app:backgroundTint="@color/nau_chinh"
             app:icon="@drawable/ic_add"
-            app:iconTint="@color/white" />
+            app:iconTint="@color/trang" />
     </FrameLayout>
 
     <!-- Sidebar -->
@@ -74,7 +74,7 @@
         android:layout_width="300dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="@color/surface"
+        android:background="@color/be_mat"
         android:clickable="true"
         android:focusable="true"
         android:orientation="vertical">
@@ -95,7 +95,7 @@
                 android:background="@drawable/bg_circle_green"
                 android:fontFamily="@font/be_vietnam_pro_bold"
                 android:gravity="center"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/chu_chinh"
                 android:textSize="20sp" />
 
             <LinearLayout
@@ -112,7 +112,7 @@
                     android:ellipsize="end"
                     android:fontFamily="@font/be_vietnam_pro_bold"
                     android:maxLines="1"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/chu_chinh"
                     android:textSize="16sp" />
 
                 <TextView
@@ -120,7 +120,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/be_vietnam_pro"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/chu_phu"
                     android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
@@ -128,29 +128,29 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/border_default" />
+            android:background="@color/vien_mac_dinh" />
 
         <TextView
             android:id="@+id/itemSpaces"
-            style="@style/Widget.GiaPha.DrawerItem"
-            android:background="@color/peach_light"
+            style="@style/Widget.GiaPha.MucMenuBen"
+            android:background="@color/dao_nhat"
             android:text="Xem không gian" />
 
         <TextView
             android:id="@+id/itemFilter"
-            style="@style/Widget.GiaPha.DrawerItem"
+            style="@style/Widget.GiaPha.MucMenuBen"
             android:background="?attr/selectableItemBackground"
             android:text="Bộ lọc" />
 
         <TextView
             android:id="@+id/itemTrash"
-            style="@style/Widget.GiaPha.DrawerItem"
+            style="@style/Widget.GiaPha.MucMenuBen"
             android:background="?attr/selectableItemBackground"
             android:text="Thùng rác" />
 
         <TextView
             android:id="@+id/itemJoinCode"
-            style="@style/Widget.GiaPha.DrawerItem"
+            style="@style/Widget.GiaPha.MucMenuBen"
             android:background="?attr/selectableItemBackground"
             android:text="Nhập mã lời mời" />
 
@@ -162,13 +162,13 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/border_default" />
+            android:background="@color/vien_mac_dinh" />
 
         <TextView
             android:id="@+id/itemLogout"
-            style="@style/Widget.GiaPha.DrawerItem"
+            style="@style/Widget.GiaPha.MucMenuBen"
             android:background="?attr/selectableItemBackground"
             android:text="Đăng xuất"
-            android:textColor="@color/danger" />
+            android:textColor="@color/do_nguy_hiem" />
     </LinearLayout>
 </androidx.drawerlayout.widget.DrawerLayout>
