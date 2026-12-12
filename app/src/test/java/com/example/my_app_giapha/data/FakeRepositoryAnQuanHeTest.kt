@@ -1,11 +1,10 @@
 package com.example.my_app_giapha.data
 
-import com.example.my_app_giapha.tree.LayoutEngine
+import com.example.my_app_giapha.tree.BoCucCay
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Ẩn/hiện lại quan hệ qua FakeRepository, rồi dựng cây bằng LayoutEngine (chạy bằng JVM). */
 class FakeRepositoryAnQuanHeTest {
 
     private fun dangNhap(repo: FakeRepository, sdt: String) {
@@ -13,7 +12,7 @@ class FakeRepositoryAnQuanHeTest {
     }
 
     private fun soThe(repo: FakeRepository): Int =
-        LayoutEngine.tinh((repo.duLieuCay(1) as Kq.Ok).giaTri).the.size
+        BoCucCay.tinh((repo.duLieuCay(1) as Kq.Ok).giaTri).the.size
 
     @Test
     fun adminAnRoiHienLaiHonNhan() {
@@ -35,7 +34,7 @@ class FakeRepositoryAnQuanHeTest {
         val du = (repo.duLieuCay(1) as Kq.Ok).giaTri
         assertEquals(truoc, du.quanHeChaMe.size)                    // dữ liệu vẫn nguyên
         assertTrue(du.quanHeChaMe.filter { it.idCon == 18 }.none { it.hienThiLienKet })
-        assertEquals(theGoc - 3, LayoutEngine.tinh(du).the.size)
+        assertEquals(theGoc - 3, BoCucCay.tinh(du).the.size)
         assertTrue(repo.anQuanHeChaMe(18, listOf(8, 9), false).laOk)
         assertTrue((repo.duLieuCay(1) as Kq.Ok).giaTri.quanHeChaMe.filter { it.idCon == 18 }.all { it.hienThiLienKet })
     }

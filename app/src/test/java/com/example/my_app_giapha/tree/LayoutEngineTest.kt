@@ -8,7 +8,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Kiểm tra LayoutEngine trên dữ liệu mẫu (chạy bằng JVM, không cần máy ảo Android). */
 class LayoutEngineTest {
 
     private class Cay(val o: List<OThanhVien>, val ket: KetQuaBoCuc)
@@ -18,7 +17,7 @@ class LayoutEngineTest {
         val ids = o.map { it.idOThanhVien }.toSet()
         val qh: List<QuanHeChaMe> = DuLieuMau.quanHeChaMe.filter { it.idCon in ids && it.idPhuHuynh in ids }
         val hn: List<QHeHonNhan> = DuLieuMau.honNhan.filter { it.idChong in ids && it.idVo in ids }
-        return Cay(o, LayoutEngine.tinh(o, qh, hn))
+        return Cay(o, BoCucCay.tinh(o, qh, hn))
     }
 
     private val tatCa get() = DuLieuMau.khongGian.map { it.idKhongGian }
@@ -97,7 +96,7 @@ class LayoutEngineTest {
             OThanhVien(idOThanhVien = 1, idKhongGian = 1, hoTen = "A"),
             OThanhVien(idOThanhVien = 2, idKhongGian = 1, hoTen = "B")
         )
-        val k = LayoutEngine.tinh(o, emptyList(), emptyList())
+        val k = BoCucCay.tinh(o, emptyList(), emptyList())
         assertEquals(2, k.the.size)
         assertTrue(k.the.all { it.doi == null })
         assertTrue(k.tieuDe.any { it.chu == "Chưa rõ vị trí" })
@@ -112,7 +111,7 @@ class LayoutEngineTest {
         val qh = DuLieuMau.quanHeChaMe.filter { it.idCon in ids && it.idPhuHuynh in ids }
         val hn = DuLieuMau.honNhan.filter { it.idChong in ids && it.idVo in ids }
             .map { if (it.id == 5) it.copy(hienThiLienKet = false) else it }
-        return LayoutEngine.tinh(o, qh, hn)
+        return BoCucCay.tinh(o, qh, hn)
     }
 
     @Test
@@ -156,7 +155,7 @@ class LayoutEngineTest {
 
     @Test
     fun khongCoOThiCanvasRong() {
-        val k = LayoutEngine.tinh(emptyList(), emptyList(), emptyList())
+        val k = BoCucCay.tinh(emptyList(), emptyList(), emptyList())
         assertTrue(k.the.isEmpty())
         assertEquals(0f, k.rong)
     }

@@ -23,7 +23,7 @@ import com.example.my_app_giapha.databinding.ActivityTreeBinding
 import com.example.my_app_giapha.databinding.ItemQuanHeAnBinding
 import com.example.my_app_giapha.databinding.SheetQuanHeAnBinding
 import com.example.my_app_giapha.model.VaiTro
-import com.example.my_app_giapha.tree.LayoutEngine
+import com.example.my_app_giapha.tree.BoCucCay
 import com.example.my_app_giapha.tree.NutQuanHe
 import com.example.my_app_giapha.ui.Routes
 import com.example.my_app_giapha.ui.common.applyBottomMarginInset
@@ -138,7 +138,7 @@ class TreeActivity : AppCompatActivity() {
         }
 
         // Lọc số đời quanh Ô mốc đã lưu. Mốc không còn trên cây chính (bị xóa, bị ẩn quan hệ) thì không lọc.
-        val kqDay = LayoutEngine.tinh(du)
+        val kqDay = BoCucCay.tinh(du)
         val luu = if (chiXem) null else kho.doc(du.toi.idTaiKhoan, idKhongGian)
         val hopLe = luu != null && kqDay.the.firstOrNull { it.id == luu.idMoc }?.doi != null
         locDangBat = if (hopLe) luu else null
@@ -148,7 +148,7 @@ class TreeActivity : AppCompatActivity() {
             val ten = du.oThanhVien.firstOrNull { it.idOThanhVien == loc.idMoc }?.hoTen.orEmpty()
             b.tvFilterInfo.text = "Đang lọc ${loc.n} đời quanh $ten"
         }
-        val kq = if (loc != null) LayoutEngine.tinh(du, loc = BoLocDoi(loc.idMoc, loc.n)) else kqDay
+        val kq = if (loc != null) BoCucCay.tinh(du, loc = BoLocDoi(loc.idMoc, loc.n)) else kqDay
 
         b.viewport.datDuLieu(kq, du.oThanhVien, anh = du.anhDangDung)
         idDangChon = b.viewport.cay.idTheChon      // thẻ đang chọn có thể đã bị lọc mất
@@ -233,7 +233,7 @@ class TreeActivity : AppCompatActivity() {
         val du = duHienTai ?: return
         if (locDangBat != null) return          // cây đang được lọc: không lọc chồng
         val moc = idDangChon ?: return
-        val nMax = LayoutEngine.soDoiToiDa(du, moc)
+        val nMax = BoCucCay.soDoiToiDa(du, moc)
         if (nMax == null) {
             Snackbar.make(b.root, "Ô này chưa nối với ai trên cây nên không lọc được", Snackbar.LENGTH_SHORT).show()
             return
