@@ -245,11 +245,7 @@ data class AnhDaiDienO(
     val dangDung: Avatar?,
     val lichSu: List<Avatar>
 )
-/**
- * Cửa duy nhất giữa màn hình và dữ liệu. Màn hình không đọc SampleData trực tiếp.
- * Hiện chạy bằng FakeRepository (bộ nhớ); sau này thay bằng bản gọi API.
- * Các nhóm hàm cho bước 8–11 sẽ được thêm vào khi làm tới bước đó.
- */
+
 interface Repository {
 
     // ---- Tài khoản (GD-01, 02, 04) ----

@@ -25,13 +25,7 @@ import com.example.my_app_giapha.model.KhungAvatar
 import com.example.my_app_giapha.ui.common.AnhLoader
 import com.example.my_app_giapha.ui.common.AvatarPainter
 
-/**
- * TreeView (bước 7b): CHỈ VẼ. Nhận KetQuaBoCuc từ LayoutEngine, không tính bố cục.
- * Mọi toạ độ của engine là dp. View vẽ trong "đơn vị dp" bằng cách scale canvas một lần
- * (mật độ màn hình x heSo), nên nét 1.5 nghĩa là 1.5dp ở mức 100%.
- * Cuộn, zoom bằng nút, chạm thẻ: bước 7c. Ở 7b mới có heSo để đo kích thước.
- */
-class TreeView @JvmOverloads constructor(
+class CayGiaPhaView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : View(context, attrs) {

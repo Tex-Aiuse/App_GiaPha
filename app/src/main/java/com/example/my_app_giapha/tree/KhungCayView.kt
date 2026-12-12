@@ -16,15 +16,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import com.example.my_app_giapha.model.Avatar
 
-/**
- * Khung xem cây của GD-06 và GD-24: bọc một TreeView và xử lý cử chỉ.
- *  - Một ngón: kéo tự do mọi hướng (kể cả xéo), thả tay thì trượt tiếp (fling).
- *  - Hai ngón: phóng to/thu nhỏ liên tục trong khoảng 50%..150%, giữ nguyên điểm giữa hai ngón.
- *  - Chạm một thẻ: CHỌN thẻ (viền ngoài), báo qua khiDoiChon. Chạm trống: bỏ chọn.
- *  - Chạm đúp thẻ đang chọn: mở chi tiết, báo qua khiChamDupThe.
- * Không có nút +/− (loại bỏ rồi)
- */
-class TreeViewport @JvmOverloads constructor(
+class KhungCayView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : FrameLayout(context, attrs) {
@@ -35,7 +27,7 @@ class TreeViewport @JvmOverloads constructor(
         const val DUNG_SAI_CHAM = 12f      // dp màn hình, cho nhấn giữ đường nối và bấm nhãn "Ẩn"
     }
 
-    val cay = TreeView(context)
+    val cay = CayGiaPhaView(context)
 
     /** Nhận id Ô khi người dùng chạm đúp một thẻ (mở chi tiết). */
     var khiChamDupThe: ((Int) -> Unit)? = null

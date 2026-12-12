@@ -85,7 +85,7 @@ class KetQuaBoCuc(
     }
 }
 
-object LayoutEngine {
+object BoCucCay {
 
     fun tinh(
         oThanhVien: List<OThanhVien>,

@@ -1,9 +1,5 @@
 package com.example.my_app_giapha.data
 
-/**
- * Cửa duy nhất để lấy dữ liệu cứng. FakeRepository (bước 5) chỉ đọc từ đây.
- * Dữ liệu gốc lấy từ GiaPha_DuLieuMau.sql: 30 tài khoản, 4 không gian, 84 Ô.
- */
 object DuLieuMau {
     /** OTP cố định của bản hardcode. */
     const val OTP = "123456"

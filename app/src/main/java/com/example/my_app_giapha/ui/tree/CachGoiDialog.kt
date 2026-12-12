@@ -11,11 +11,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.res.ResourcesCompat
-import androidx.core.view.doOnLayout
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.databinding.DialogCachGoiBinding
 import com.example.my_app_giapha.databinding.ItemCachGoiHuongBinding
-import com.example.my_app_giapha.tree.CachGoiText
+import com.example.my_app_giapha.tree.VanBanCachGoi
 import com.example.my_app_giapha.tree.KetQuaGoi
 import com.example.my_app_giapha.tree.MoiQuanHeGoi
 
@@ -35,8 +34,8 @@ fun Context.moHopCachGoi(kq: KetQuaGoi) {
         b.tvGhiChu.visibility = View.VISIBLE
         b.tvGhiChu.text = kq.ghiChu.orEmpty()
     } else {
-        veHuong(b.cardAB, CachGoiText.tieuDe(kq.a.hoTen, kq.b.hoTen), kq.ds) { it.aGoiB }
-        veHuong(b.cardBA, CachGoiText.tieuDe(kq.b.hoTen, kq.a.hoTen), kq.ds) { it.bGoiA }
+        veHuong(b.cardAB, VanBanCachGoi.tieuDe(kq.a.hoTen, kq.b.hoTen), kq.ds) { it.aGoiB }
+        veHuong(b.cardBA, VanBanCachGoi.tieuDe(kq.b.hoTen, kq.a.hoTen), kq.ds) { it.bGoiA }
         (b.cardBA.root.layoutParams as ViewGroup.MarginLayoutParams).topMargin = (12 * d).toInt()
     }
 
@@ -64,7 +63,7 @@ private fun Context.veHuong(
     val nhieu = ds.size > 1
     ds.forEachIndexed { i, m ->
         val dong = TextView(this).apply {
-            text = CachGoiText.dong(tenGoi(m), nhieu)
+            text = VanBanCachGoi.dong(tenGoi(m), nhieu)
             typeface = ResourcesCompat.getFont(context, R.font.be_vietnam_pro_bold)
             setTextColor(getColor(R.color.text_primary))
             textSize = 14f

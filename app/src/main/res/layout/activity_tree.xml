@@ -128,7 +128,7 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <com.example.my_app_giapha.tree.TreeViewport
+        <com.example.my_app_giapha.tree.KhungCayView
             android:id="@+id/viewport"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

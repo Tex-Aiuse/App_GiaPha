@@ -3,10 +3,6 @@ package com.example.my_app_giapha.data
 import com.example.my_app_giapha.model.*
 import java.time.LocalDateTime
 
-/**
- * Bản dữ liệu cứng: giữ mọi thứ trong bộ nhớ, khởi tạo từ SampleData.
- * Mỗi lần chạy app là bắt đầu lại từ đầu (không lưu file, không nhớ đăng nhập).
- */
 class FakeRepository : Repository {
 
     private val taiKhoan = DuLieuMau.taiKhoan.toMutableList()
