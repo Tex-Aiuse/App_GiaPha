@@ -32,6 +32,7 @@ import com.example.my_app_giapha.ui.common.lotLeDay
 import com.example.my_app_giapha.ui.common.chuCaiDau
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.baoLoi
 import com.google.android.material.snackbar.Snackbar
 import java.io.File
 
@@ -208,7 +209,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
         if (moi != null) { luuAnhMoi(moi); return }
         val g = du?.dangDung ?: return
         when (val r = repo.suaKieuAnh(g.idAvatar, khungChon.db, hieuChon.db)) {
-            is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+            is Kq.Loi -> b.root.baoLoi(r.thongBao)
             is Kq.Ok -> {
                 tai()
                 Snackbar.make(b.root, "Đã lưu ảnh đại diện", Snackbar.LENGTH_SHORT).show()
@@ -229,7 +230,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
             is Kq.Loi -> {
                 dich.delete()
                 b.btnSave.isEnabled = true
-                Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                b.root.baoLoi(r.thongBao)
             }
             is Kq.Ok -> {
                 boAnhMoi()
@@ -256,7 +257,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
         d.btnClose.setOnClickListener { dialog.dismiss() }
         d.btnReuse.setOnClickListener {
             when (val r = repo.dungLaiAnh(a.idAvatar)) {
-                is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                is Kq.Loi -> b.root.baoLoi(r.thongBao)
                 is Kq.Ok -> {
                     dialog.dismiss()
                     boAnhMoi()          // ảnh mới chưa lưu mà còn đó thì ảnh lớn vẫn hiện nó, không hiện ảnh vừa chọn dùng lại

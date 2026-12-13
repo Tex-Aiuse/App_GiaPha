@@ -33,6 +33,8 @@ import java.time.LocalDate
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.dinhDangNgay
 import com.example.my_app_giapha.ui.common.datNgay
+import com.example.my_app_giapha.ui.common.baoLoi
+import com.example.my_app_giapha.ui.common.hienChuLoi
 
 /**
  * GD-13 — Quản lý quan hệ hôn nhân của một Ô (Admin, Quản lý).
@@ -164,7 +166,7 @@ class MarriageActivity : AppCompatActivity() {
             val chon = picker.voChong()
             if (chon == null) { picker.hienLoi(true); return@setOnClickListener }
             when (val r = repo.themHonNhan(idO, chon.idNguoiKia, chon.ngayCuoi, chon.thuTu)) {
-                is Kq.Loi -> { d.tvError.text = r.thongBao; d.tvError.visibility = View.VISIBLE }
+                is Kq.Loi -> { d.tvError.hienChuLoi(r.thongBao) }
                 is Kq.Ok -> {
                     dialog.dismiss()
                     tai()
@@ -226,7 +228,7 @@ class MarriageActivity : AppCompatActivity() {
         d.btnConfirm.setOnClickListener {
             val thuTu = d.etOrder.text.toString().toIntOrNull() ?: 0
             when (val r = repo.suaHonNhan(h.id, ngayCoi, trangThai, ngayLy, thuTu)) {
-                is Kq.Loi -> { d.tvError.text = r.thongBao; d.tvError.visibility = View.VISIBLE }
+                is Kq.Loi -> { d.tvError.hienChuLoi(r.thongBao) }
                 is Kq.Ok -> {
                     dialog.dismiss()
                     tai()
@@ -247,7 +249,7 @@ class MarriageActivity : AppCompatActivity() {
             showIcon = false
         ) {
             when (val r = repo.xoaHonNhan(h.id)) {
-                is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                is Kq.Loi -> b.root.baoLoi(r.thongBao)
                 is Kq.Ok -> {
                     tai()
                     Snackbar.make(b.root, "Đã xóa hôn nhân", Snackbar.LENGTH_SHORT).show()

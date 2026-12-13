@@ -13,7 +13,7 @@ import com.example.my_app_giapha.ui.common.lotLeDay
 import com.example.my_app_giapha.ui.common.datChuHanhDong
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
-import com.google.android.material.snackbar.Snackbar
+import com.example.my_app_giapha.ui.common.baoLoi
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -97,7 +97,7 @@ class BioEditActivity : AppCompatActivity() {
         btnSave.alpha = 0.5f
         when (val r = repo.luuTieuSu(idO, noiDung())) {
             is Kq.Loi -> {
-                Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                b.root.baoLoi(r.thongBao)
                 capNhat()
             }
             is Kq.Ok -> {

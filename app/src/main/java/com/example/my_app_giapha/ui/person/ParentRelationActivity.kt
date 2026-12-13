@@ -32,6 +32,8 @@ import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.baoLoi
+import com.example.my_app_giapha.ui.common.hienChuLoi
 
 /**
  * GD-12 — Quản lý quan hệ cha/mẹ–con của một Ô (Admin, Quản lý).
@@ -158,7 +160,7 @@ class ParentRelationActivity : AppCompatActivity() {
             val chon = picker.chaMe()
             if (chon == null) { picker.hienLoi(true); return@setOnClickListener }
             when (val r = repo.themQuanHeChaMe(idO, chieu, chon.idO, chon.loai, chon.ngayXacLap)) {
-                is Kq.Loi -> { d.tvError.text = r.thongBao; d.tvError.visibility = View.VISIBLE }
+                is Kq.Loi -> { d.tvError.hienChuLoi(r.thongBao) }
                 is Kq.Ok -> {
                     dialog.dismiss()
                     tai()
@@ -203,7 +205,7 @@ class ParentRelationActivity : AppCompatActivity() {
         d.btnCancel.setOnClickListener { dialog.dismiss() }
         d.btnConfirm.setOnClickListener {
             when (val kq = repo.suaQuanHeChaMe(idCon, idPhuHuynh, loai, ngay)) {
-                is Kq.Loi -> { d.tvError.text = kq.thongBao; d.tvError.visibility = View.VISIBLE }
+                is Kq.Loi -> { d.tvError.hienChuLoi(kq.thongBao) }
                 is Kq.Ok -> {
                     dialog.dismiss()
                     tai()
@@ -224,7 +226,7 @@ class ParentRelationActivity : AppCompatActivity() {
             showIcon = false
         ) {
             when (val kq = repo.xoaQuanHeChaMe(idCon, idPhuHuynh)) {
-                is Kq.Loi -> Snackbar.make(b.root, kq.thongBao, Snackbar.LENGTH_LONG).show()
+                is Kq.Loi -> b.root.baoLoi(kq.thongBao)
                 is Kq.Ok -> {
                     tai()
                     Snackbar.make(b.root, "Đã gỡ quan hệ", Snackbar.LENGTH_SHORT).show()

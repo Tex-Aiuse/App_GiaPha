@@ -40,6 +40,8 @@ import com.example.my_app_giapha.model.KhungAvatar
 import com.example.my_app_giapha.model.HieuUngAvatar
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.baoLoi
+import com.example.my_app_giapha.ui.common.hienChuLoi
 
 /**
  * GD-08 — Chi tiết Ô thành viên.
@@ -244,7 +246,7 @@ class PersonDetailActivity : AppCompatActivity() {
 
     private fun thucHien(r: Kq<OThanhVien>, thanhCong: String) {
         when (r) {
-            is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+            is Kq.Loi -> b.root.baoLoi(r.thongBao)
             is Kq.Ok -> { tai(); Snackbar.make(b.root, thanhCong, Snackbar.LENGTH_SHORT).show() }
         }
     }
@@ -254,14 +256,14 @@ class PersonDetailActivity : AppCompatActivity() {
     /** Tính tác động trước, rồi hỏi xác nhận bằng hộp cảnh báo đỏ. */
     private fun hoiXoa(o: OThanhVien) {
         when (val r = repo.xemTruocXoaO(o.idOThanhVien)) {
-            is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+            is Kq.Loi -> b.root.baoLoi(r.thongBao)
             is Kq.Ok -> hienHopXacNhan("Xóa ${o.hoTen}?", noiDungXoa(r.giaTri), "Xóa") { xoa(o) }
         }
     }
 
     private fun xoa(o: OThanhVien) {
         when (val r = repo.xoaO(o.idOThanhVien)) {
-            is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+            is Kq.Loi -> b.root.baoLoi(r.thongBao)
             is Kq.Ok -> Routes.veCay(this, idKhongGian)   // xóa xong quay về GD-06, cây tự tải lại
         }
     }
@@ -307,7 +309,7 @@ class PersonDetailActivity : AppCompatActivity() {
         d.btnCancel.setOnClickListener { dialog.dismiss() }
         d.btnConfirm.setOnClickListener {
             when (val r = repo.datTuVong(o.idOThanhVien, conSong = false, ngayMat = chon)) {
-                is Kq.Loi -> { d.tvError.text = r.thongBao; d.tvError.visibility = View.VISIBLE }
+                is Kq.Loi -> { d.tvError.hienChuLoi(r.thongBao) }
                 is Kq.Ok -> { dialog.dismiss(); tai(); Snackbar.make(b.root, "Đã xác nhận tử vong", Snackbar.LENGTH_SHORT).show() }
             }
         }

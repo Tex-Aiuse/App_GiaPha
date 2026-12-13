@@ -28,6 +28,7 @@ import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.example.my_app_giapha.ui.common.dinhDangNgay
 import com.example.my_app_giapha.ui.common.dinhDangNgayGio
+import com.example.my_app_giapha.ui.common.baoLoi
 import com.google.android.material.snackbar.Snackbar
 
 /**
@@ -167,7 +168,7 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
 
     private fun xuLy(r: Kq<Unit>, thanhCong: String) {
         when (r) {
-            is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+            is Kq.Loi -> b.root.baoLoi(r.thongBao)
             is Kq.Ok -> {
                 tai()
                 Snackbar.make(b.root, thanhCong, Snackbar.LENGTH_SHORT).show()

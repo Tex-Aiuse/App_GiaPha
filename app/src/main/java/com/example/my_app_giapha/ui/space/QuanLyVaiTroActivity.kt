@@ -29,6 +29,7 @@ import com.example.my_app_giapha.ui.common.datNhanBiChan
 import com.example.my_app_giapha.ui.common.datNhanVaiTro
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
+import com.example.my_app_giapha.ui.common.baoLoi
 import com.google.android.material.snackbar.Snackbar
 
 /**
@@ -232,7 +233,7 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
         when (r) {
             is Kq.Loi -> {
                 ve()
-                Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                b.root.baoLoi(r.thongBao)
             }
             is Kq.Ok -> {
                 tai()

@@ -17,6 +17,7 @@ import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.example.my_app_giapha.ui.common.tuongDoi
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.baoLoi
 import com.google.android.material.snackbar.Snackbar
 
 /**
@@ -126,7 +127,7 @@ class BioActivity : AppCompatActivity() {
         b.btnSend.alpha = 0.4f
         when (val r = repo.themBinhLuan(idO, nd)) {
             is Kq.Loi -> {
-                Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                b.root.baoLoi(r.thongBao)
                 capNhatNutGui()
             }
             is Kq.Ok -> {
@@ -146,7 +147,7 @@ class BioActivity : AppCompatActivity() {
             showIcon = false
         ) {
             when (val r = repo.xoaBinhLuan(idBinhLuan)) {
-                is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                is Kq.Loi -> b.root.baoLoi(r.thongBao)
                 is Kq.Ok -> {
                     tai()
                     Snackbar.make(b.root, "Đã xóa bình luận", Snackbar.LENGTH_SHORT).show()

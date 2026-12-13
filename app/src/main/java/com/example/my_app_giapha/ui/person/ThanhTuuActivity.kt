@@ -26,6 +26,7 @@ import com.example.my_app_giapha.model.ThanhTuu
 import com.example.my_app_giapha.ui.common.canLeDay
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
+import com.example.my_app_giapha.ui.common.hienChuLoi
 import com.google.android.material.snackbar.Snackbar
 import java.time.Year
 
@@ -173,8 +174,7 @@ class ThanhTuuActivity : AppCompatActivity() {
             else repo.suaThanhTuu(sua.idThanhTuu, ten, nam, moTa)
             when (r) {
                 is Kq.Loi -> {
-                    d.tvError.text = r.thongBao
-                    d.tvError.visibility = View.VISIBLE
+                    d.tvError.hienChuLoi(r.thongBao)
                     d.btnSave.text = "Lưu"
                     capNhatNut()
                 }

@@ -17,7 +17,7 @@ import com.example.my_app_giapha.ui.Routes
 import com.example.my_app_giapha.ui.common.lotLeDay
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
-import com.google.android.material.snackbar.Snackbar
+import com.example.my_app_giapha.ui.common.baoLoi
 
 /**
  * GD-18 — Cài đặt Không gian. Chỉ Admin (Quản lý không vào được).
@@ -121,7 +121,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
                     b.etName.clearFocus()
                     Toast.makeText(this, "Đã lưu tên không gian", Toast.LENGTH_SHORT).show()
                 }
-                is Kq.Loi -> Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                is Kq.Loi -> b.root.baoLoi(r.thongBao)
             }
             b.btnSave.text = "Lưu"
             datBan(false)
@@ -153,7 +153,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
                 ).show()
                 is Kq.Loi -> {
                     datCongTac(!bat)     // không đổi được: trả công tắc về như cũ
-                    Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                    b.root.baoLoi(r.thongBao)
                 }
             }
             datBan(false)
@@ -191,7 +191,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
                 is Kq.Loi -> {
                     b.btnDelete.text = "Xóa Không gian"
                     datBan(false)
-                    Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                    b.root.baoLoi(r.thongBao)
                 }
             }
         }, TRE_GIA_LAP_MS)

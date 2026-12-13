@@ -18,7 +18,7 @@ import com.example.my_app_giapha.ui.common.ganDinhDangSdt
 import com.example.my_app_giapha.ui.common.dinhDangSdt
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.datTieuDe
-import com.google.android.material.snackbar.Snackbar
+import com.example.my_app_giapha.ui.common.baoLoi
 
 /**
  * GD-15 — Mời một tài khoản đã có vào không gian bằng số điện thoại, vai trò Thành viên hờ. Chỉ Admin, Quản lý.
@@ -113,7 +113,7 @@ class InviteMemberActivity : AppCompatActivity() {
             is Kq.Loi -> {
                 b.btnInvite.isEnabled = true
                 b.btnInvite.text = "Mời"
-                Snackbar.make(b.root, r.thongBao, Snackbar.LENGTH_LONG).show()
+                b.root.baoLoi(r.thongBao)
             }
             is Kq.Ok -> {
                 Toast.makeText(this, "Đã mời ${k.tenHienThi} làm Thành viên hờ", Toast.LENGTH_SHORT).show()
