@@ -139,7 +139,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
             confirmText = "Xác nhận",
             destructive = false,
             showIcon = true,
-            iconRes = R.drawable.ic_lock_brown,
+            iconRes = R.drawable.ic_lock,
             onCancel = { datCongTac(false) }
         ) { doiRiengTu(true) }
     }

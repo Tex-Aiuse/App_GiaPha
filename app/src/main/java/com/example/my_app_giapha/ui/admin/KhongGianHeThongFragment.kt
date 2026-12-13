@@ -1,5 +1,6 @@
 package com.example.my_app_giapha.ui.admin
 
+import android.content.res.ColorStateList
 import com.example.my_app_giapha.ui.common.hienHopChonNgay
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -9,6 +10,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import androidx.core.widget.TextViewCompat
 import androidx.fragment.app.Fragment
 import androidx.core.widget.doAfterTextChanged
 import com.example.my_app_giapha.R
@@ -122,6 +125,7 @@ class KhongGianHeThongFragment : Fragment() {
         val kg = d.khongGian
         r.tvName.text = kg.tenKhongGian
         r.tvName.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (kg.cheDoRiengTu) R.drawable.ic_lock else 0, 0)
+        TextViewCompat.setCompoundDrawableTintList(r.tvName, ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.chu_goi_y)))
         r.tvSub.text = "Người tạo: ${d.tenChu} · ${kg.ngayTao.format(fmtNgay)}"
         r.root.setOnClickListener { Routes.moChiTietKhongGianHeThong(requireActivity(), kg.idKhongGian) }
         return r.root

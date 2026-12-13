@@ -179,7 +179,7 @@
             android:layout_height="52dp"
             android:layout_margin="16dp"
             android:text="Xóa không gian này"
-            app:icon="@drawable/ic_trash_white"
+            app:icon="@drawable/ic_trash"
             app:iconGravity="textStart"
             app:iconTint="@color/trang" />
     </LinearLayout>

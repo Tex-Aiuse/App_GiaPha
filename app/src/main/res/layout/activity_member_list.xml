@@ -65,6 +65,7 @@
                     android:contentDescription="Xóa nội dung tìm"
                     android:padding="6dp"
                     android:src="@drawable/ic_close"
+                    app:tint="@color/chu_goi_y"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -121,7 +122,7 @@
                             android:layout_height="96dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_search"
-                            android:tint="@color/nau_chinh" />
+                            app:tint="@color/nau_chinh" />
 
                         <TextView
                             android:layout_width="wrap_content"

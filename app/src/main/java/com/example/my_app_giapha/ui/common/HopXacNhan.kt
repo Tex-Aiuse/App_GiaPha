@@ -33,8 +33,10 @@ fun Context.hienHopXacNhan(
             ColorStateList.valueOf(ContextCompat.getColor(this, R.color.nau_chinh))
     }
     if (!showIcon) b.iconWrap.visibility = android.view.View.GONE
-    if (iconRes != null) b.ivIcon.setImageResource(iconRes)
-
+    if (iconRes != null) {
+        b.ivIcon.setImageResource(iconRes)
+        b.ivIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.nau_chinh))
+    }
 
     val dialog = AlertDialog.Builder(this).setView(b.root).create()
     var daXacNhan = false

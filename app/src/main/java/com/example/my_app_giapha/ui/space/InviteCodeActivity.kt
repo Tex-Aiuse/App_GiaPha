@@ -3,6 +3,7 @@ package com.example.my_app_giapha.ui.space
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Paint
 import android.os.Build
 import android.os.Bundle
@@ -11,6 +12,7 @@ import android.os.Looper
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
@@ -55,7 +57,8 @@ class InviteCodeActivity : AppCompatActivity() {
         b = ActivityInviteCodeBinding.inflate(layoutInflater)
         setContentView(b.root)
         b.appBar.datTieuDe(this, "Mã mời")
-        b.appBar.btnBack.setImageResource(R.drawable.ic_close_white)
+        b.appBar.btnBack.setImageResource(R.drawable.ic_close)
+        b.appBar.btnBack.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.trang))
         b.appBar.btnBack.contentDescription = "Đóng"
         b.scroll.lotLeDay()
         b.ringExpired.progress = 0f

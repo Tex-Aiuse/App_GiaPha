@@ -239,7 +239,7 @@
                     android:layout_marginEnd="16dp"
                     android:text="Xác nhận xóa"
                     app:backgroundTint="@color/button_danger_bg"
-                    app:icon="@drawable/ic_trash_white"
+                    app:icon="@drawable/ic_trash"
                     app:iconGravity="textStart"
                     app:iconTint="@color/trang" />
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/nen_man_hinh"
@@ -56,7 +57,8 @@
                 android:contentDescription="Xóa nội dung tìm"
                 android:padding="6dp"
                 android:src="@drawable/ic_close"
-                android:visibility="gone" />
+                android:visibility="gone"
+                app:tint="@color/chu_goi_y" />
         </LinearLayout>
 
         <FrameLayout
