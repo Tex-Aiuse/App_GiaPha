@@ -35,11 +35,11 @@ import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import com.example.my_app_giapha.ui.common.BoNapAnh
 import com.example.my_app_giapha.model.KhungAvatar
 import com.example.my_app_giapha.model.HieuUngAvatar
 import com.example.my_app_giapha.ui.common.hienCuaO
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 
 /**
  * GD-08 — Chi tiết Ô thành viên.
@@ -55,7 +55,6 @@ class PersonDetailActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityPersonDetailBinding
     private val repo get() = DichVu.repository
-    private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var idO = 0
     private var daCoDuLieu = false
@@ -128,10 +127,10 @@ class PersonDetailActivity : AppCompatActivity() {
         themDong("Họ tên", o.hoTen)
         themDong("Biệt danh", o.bietDanh ?: "—")
         themDong("Giới tính", o.gioiTinh?.nhan ?: "Không rõ")
-        themDong("Ngày sinh", o.ngaySinh?.format(fmt) ?: "Không rõ")
+        themDong("Ngày sinh", o.ngaySinh?.dinhDangNgay() ?: "Không rõ")
         themDong("Quê quán", o.queQuan ?: "Không rõ")
         if (o.conSong) themDong("Trạng thái", "● Còn sống", R.color.xanh_dam)
-        else themDong("Trạng thái", "Đã mất — " + (o.ngayMat?.format(fmt) ?: "không rõ ngày"))
+        else themDong("Trạng thái", "Đã mất — " + (o.ngayMat?.dinhDangNgay() ?: "không rõ ngày"))
         // CCCD/CMND: chỉ Admin/Quản lý; vai trò khác bỏ hẳn dòng này khỏi layout
         if (quanTri) themDong("CCCD/CMND", o.cccd?.chunked(3)?.joinToString(" ") ?: "Chưa có")
 
@@ -299,7 +298,7 @@ class PersonDetailActivity : AppCompatActivity() {
         d.fieldDate.setOnClickListener {
             hienHopChonNgay(supportFragmentManager, chon, o.ngaySinh) { n ->
                 chon = n
-                d.tvDate.text = n.format(fmt)
+                d.tvDate.text = n.dinhDangNgay()
                 d.tvDate.setTextColor(ContextCompat.getColor(this, R.color.chu_chinh))
                 d.tvError.visibility = View.GONE
                 d.btnConfirm.isEnabled = true

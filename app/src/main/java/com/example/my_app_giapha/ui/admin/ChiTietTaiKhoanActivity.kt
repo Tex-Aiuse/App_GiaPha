@@ -26,8 +26,9 @@ import com.example.my_app_giapha.ui.common.datNhanBiChan
 import com.example.my_app_giapha.ui.common.datNhanVaiTro
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
+import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.dinhDangNgayGio
 import com.google.android.material.snackbar.Snackbar
-import java.time.format.DateTimeFormatter
 
 /**
  * GD-22 — Chi tiết tài khoản (AdminApp): xem thông tin, các không gian đang tham gia, cấm / gỡ cấm.
@@ -42,8 +43,6 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityChiTietTaiKhoanBinding
     private val repo get() = DichVu.repository
-    private val fmtNgay = DateTimeFormatter.ofPattern("dd/MM/yyyy")
-    private val fmtGio = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm")
     private var idTaiKhoan = 0
     private var daCoDuLieu = false
 
@@ -100,8 +99,8 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
                 LoaiDangNhap.APPLE -> "Apple"
             }
         )
-        themDong("Ngày tạo tài khoản", tk.ngayTao.format(fmtNgay))
-        themDong("Lần đăng nhập gần nhất", tk.lanDangNhapCuoi?.format(fmtGio), trong = "Chưa đăng nhập")
+        themDong("Ngày tạo tài khoản", tk.ngayTao.dinhDangNgay())
+        themDong("Lần đăng nhập gần nhất", tk.lanDangNhapCuoi?.dinhDangNgayGio(), trong = "Chưa đăng nhập")
 
         // Thẻ không gian đang tham gia
         b.listSpaces.removeAllViews()

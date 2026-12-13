@@ -30,8 +30,8 @@ import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import com.example.my_app_giapha.ui.common.hienCuaO
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 
 /**
  * GD-13 — Quản lý quan hệ hôn nhân của một Ô (Admin, Quản lý).
@@ -47,7 +47,6 @@ class MarriageActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityMarriageBinding
     private val repo get() = DichVu.repository
-    private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var idO = 0
     private var daCoDuLieu = false
@@ -101,10 +100,10 @@ class MarriageActivity : AppCompatActivity() {
             datTrangThai(c.tvStatus, h.trangThai)
 
             c.rowWedding.visibility = if (h.ngayCoi != null) View.VISIBLE else View.GONE
-            c.tvWedding.text = "Ngày cưới: ${h.ngayCoi?.format(fmt)}"
+            c.tvWedding.text = "Ngày cưới: ${h.ngayCoi?.dinhDangNgay()}"
             val coLy = h.trangThai == TrangThaiHonNhan.DA_LY_HON && h.ngayLyHon != null
             c.rowDivorce.visibility = if (coLy) View.VISIBLE else View.GONE
-            c.tvDivorce.text = "Ngày ly hôn: ${h.ngayLyHon?.format(fmt)}"
+            c.tvDivorce.text = "Ngày ly hôn: ${h.ngayLyHon?.dinhDangNgay()}"
 
             c.tvOrder.visibility = if (nhieu) View.VISIBLE else View.GONE
             c.tvOrder.text = "Lần ${h.thuTu ?: (i + 1)}"
@@ -194,7 +193,7 @@ class MarriageActivity : AppCompatActivity() {
         d.etOrder.setText((h.thuTu ?: 1).toString())
 
         fun hienNgay(tv: TextView, n: LocalDate?, goiY: String) {
-            tv.text = n?.format(fmt) ?: goiY
+            tv.text = n?.dinhDangNgay() ?: goiY
             tv.setTextColor(getColor(if (n != null) R.color.chu_chinh else R.color.chu_goi_y))
         }
         fun capNhatTrangThai() {

@@ -26,8 +26,8 @@ import com.example.my_app_giapha.databinding.ItemKhongGianHeThongBinding
 import com.example.my_app_giapha.ui.Routes
 import com.example.my_app_giapha.ui.common.ganDinhDangSdt
 import com.example.my_app_giapha.ui.common.dinhDangSdt
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 /**
  * GD-23 — Danh sách không gian toàn hệ thống (AdminApp). 20 dòng mỗi trang, mới tạo xếp trước.
@@ -40,7 +40,6 @@ class KhongGianHeThongFragment : Fragment() {
     private var _b: ActivityKhongGianHeThongBinding? = null
     private val b get() = _b!!
     private val repo get() = DichVu.repository
-    private val fmtNgay = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var trang = 1
     private var loc = BoLocKhongGian()
     private var daCoDuLieu = false
@@ -126,7 +125,7 @@ class KhongGianHeThongFragment : Fragment() {
         r.tvName.text = kg.tenKhongGian
         r.tvName.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (kg.cheDoRiengTu) R.drawable.bieutuong_khoa else 0, 0)
         TextViewCompat.setCompoundDrawableTintList(r.tvName, ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.chu_goi_y)))
-        r.tvSub.text = "Người tạo: ${d.tenChu} · ${kg.ngayTao.format(fmtNgay)}"
+        r.tvSub.text = "Người tạo: ${d.tenChu} · ${kg.ngayTao.dinhDangNgay()}"
         r.root.setOnClickListener { Routes.moChiTietKhongGianHeThong(requireActivity(), kg.idKhongGian) }
         return r.root
     }
@@ -160,8 +159,8 @@ class KhongGianHeThongFragment : Fragment() {
         if (loc.sdtChu.isNotEmpty()) d.etSdt.setText(dinhDangSdt(loc.sdtChu))
 
         fun hienNgay() {
-            d.tvTu.text = tu?.format(fmtNgay) ?: ""
-            d.tvDen.text = den?.format(fmtNgay) ?: ""
+            d.tvTu.text = tu?.dinhDangNgay() ?: ""
+            d.tvDen.text = den?.dinhDangNgay() ?: ""
             d.ivXoaTu.visibility = if (tu == null) View.GONE else View.VISIBLE
             d.ivXoaDen.visibility = if (den == null) View.GONE else View.VISIBLE
             d.tvError.visibility = View.GONE

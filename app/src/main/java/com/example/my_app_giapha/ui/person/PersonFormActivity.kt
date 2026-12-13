@@ -20,11 +20,11 @@ import com.example.my_app_giapha.ui.common.datChuHanhDong
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import android.graphics.Color
 import android.widget.LinearLayout
 import com.example.my_app_giapha.data.QuanHeMoi
 import com.example.my_app_giapha.databinding.ViewPersonPickerBinding
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 
 /**
  * GD-07 — Thêm/Sửa Ô thành viên. Chỉ Admin, Quản lý.
@@ -42,7 +42,6 @@ class PersonFormActivity : AppCompatActivity() {
     private lateinit var b: ActivityPersonFormBinding
     private lateinit var btnSave: TextView
     private val repo get() = DichVu.repository
-    private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
     private var idKhongGian = 0
     private var idO = 0
@@ -243,7 +242,7 @@ class PersonFormActivity : AppCompatActivity() {
             tv.text = goiY
             tv.setTextColor(getColor(R.color.chu_goi_y))
         } else {
-            tv.text = d.format(fmt)
+            tv.text = d.dinhDangNgay()
             tv.setTextColor(getColor(R.color.chu_chinh))
         }
     }

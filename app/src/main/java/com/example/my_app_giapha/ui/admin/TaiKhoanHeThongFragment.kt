@@ -18,7 +18,7 @@ import com.example.my_app_giapha.ui.common.ganDinhDangSdt
 import com.example.my_app_giapha.ui.common.dinhDangSdt
 import com.example.my_app_giapha.ui.common.datNhanBiChan
 import com.example.my_app_giapha.ui.common.datNhanVaiTro
-import java.time.format.DateTimeFormatter
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 
 /**
  * GD-21 — Danh sách tài khoản toàn hệ thống. Màn đầu tiên của AdminApp sau khi đăng nhập.
@@ -31,7 +31,6 @@ class TaiKhoanHeThongFragment : Fragment() {
     private var _b: ActivityTaiKhoanHeThongBinding? = null
     private val b get() = _b!!
     private val repo get() = DichVu.repository
-    private val fmtNgay = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var trang = 1
     private var tuKhoa = ""
     private var daCoDuLieu = false
@@ -102,7 +101,7 @@ class TaiKhoanHeThongFragment : Fragment() {
     private fun dong(tk: TaiKhoan): View {
         val r = ItemTaiKhoanHeThongBinding.inflate(layoutInflater, b.list, false)
         r.tvName.text = tk.tenHienThi
-        r.tvSub.text = "${dinhDangSdt(tk.sdt)} · ${tk.ngayTao.format(fmtNgay)}"
+        r.tvSub.text = "${dinhDangSdt(tk.sdt)} · ${tk.ngayTao.dinhDangNgay()}"
         if (tk.trangThai == TrangThaiTaiKhoan.DA_KHOA) {
             r.tvStatus.datNhanBiChan("Đã khóa")
         } else {

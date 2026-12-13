@@ -17,7 +17,7 @@ import com.example.my_app_giapha.ui.common.dinhDangSdt
 import com.example.my_app_giapha.ui.common.datNhanBiChan
 import com.example.my_app_giapha.ui.common.datNhanVaiTro
 import com.example.my_app_giapha.ui.common.datTieuDe
-import java.time.format.DateTimeFormatter
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 
 /**
  * GD-24 — Chi tiết không gian (AdminApp): xem thông tin, danh sách thành viên, cây gia phả (chỉ xem).
@@ -35,7 +35,6 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityChiTietKhongGianHeThongBinding
     private val repo get() = DichVu.repository
-    private val fmtNgay = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var daCoDuLieu = false
     private var moRong = false
@@ -93,7 +92,7 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
         b.infoRows.removeAllViews()
         themDong("Tên không gian", d.khongGian.tenKhongGian)
         themDongNguoiTao(d)
-        themDong("Ngày tạo", d.khongGian.ngayTao.format(fmtNgay))
+        themDong("Ngày tạo", d.khongGian.ngayTao.dinhDangNgay())
         themDongTrangThai(d.khongGian.cheDoRiengTu)
         themDong("Số thành viên", d.soThanhVien.toString())
         themDong("Số Ô trên cây", d.soO.toString())

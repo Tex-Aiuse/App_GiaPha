@@ -16,8 +16,8 @@ import com.example.my_app_giapha.ui.common.chuCaiDau
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.example.my_app_giapha.ui.common.tuongDoi
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 import com.google.android.material.snackbar.Snackbar
-import java.time.format.DateTimeFormatter
 
 /**
  * GD-09a — Tiểu sử và bình luận của một Ô.
@@ -33,7 +33,6 @@ class BioActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityBioBinding
     private val repo get() = DichVu.repository
-    private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var idO = 0
     private var daCoDuLieu = false
@@ -91,7 +90,7 @@ class BioActivity : AppCompatActivity() {
         b.btnWrite.visibility = if (quanTri) View.VISIBLE else View.GONE
         if (ts != null) {
             b.tvBio.text = ts.noiDung
-            b.tvAuthor.text = "Viết bởi ${ts.tenNguoiViet} — ${ts.ngayCapNhat.format(fmt)}"
+            b.tvAuthor.text = "Viết bởi ${ts.tenNguoiViet} — ${ts.ngayCapNhat.dinhDangNgay()}"
         }
 
         // Khối bình luận

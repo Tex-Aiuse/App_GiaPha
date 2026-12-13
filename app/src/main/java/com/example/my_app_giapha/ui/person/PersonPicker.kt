@@ -15,9 +15,9 @@ import com.example.my_app_giapha.databinding.ItemSearchResultBinding
 import com.example.my_app_giapha.databinding.ViewPersonPickerBinding
 import com.example.my_app_giapha.model.LoaiQuanHe
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import com.example.my_app_giapha.ui.common.anBanPhim
 import com.example.my_app_giapha.ui.common.hienCuaO
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 
 /**
  * Khối "tìm một người trong cây rồi chọn" của GD-07.
@@ -38,7 +38,6 @@ class PersonPicker(
 ) {
     private val ctx: Context = b.root.context
     private val d = ctx.resources.displayMetrics.density
-    private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
     private var ketQua: List<KetQuaTim> = emptyList()
     private var chon: KetQuaTim? = null
@@ -155,7 +154,7 @@ class PersonPicker(
     }
 
     private fun hienNgay(tv: TextView, n: LocalDate) {
-        tv.text = n.format(fmt)
+        tv.text = n.dinhDangNgay()
         tv.setTextColor(ctx.getColor(R.color.chu_chinh))
     }
 }

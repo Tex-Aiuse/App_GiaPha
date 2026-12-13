@@ -17,8 +17,9 @@ import com.example.my_app_giapha.ui.common.lotLeDay
 import com.example.my_app_giapha.ui.common.chuCaiDau
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
+import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.dinhDangNgayGio
 import com.google.android.material.snackbar.Snackbar
-import java.time.format.DateTimeFormatter
 
 /** GD-04 — Hồ sơ cá nhân: sửa Tên hiển thị và Email; SĐT chỉ đọc. */
 class ProfileActivity : AppCompatActivity() {
@@ -52,9 +53,9 @@ class ProfileActivity : AppCompatActivity() {
         b.etEmail.setText(tk.email.orEmpty())
         // "0912345678" -> "+84 912 345 678"
         b.tvPhone.text = "+84 " + tk.sdt.drop(1).chunked(3).joinToString(" ")
-        b.tvCreated.text = tk.ngayTao.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        b.tvCreated.text = tk.ngayTao.dinhDangNgay()
         b.tvLastLogin.text =
-            tk.lanDangNhapCuoi?.format(DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm")) ?: "—"
+            tk.lanDangNhapCuoi?.dinhDangNgayGio() ?: "—"
     }
 
     private fun save() {

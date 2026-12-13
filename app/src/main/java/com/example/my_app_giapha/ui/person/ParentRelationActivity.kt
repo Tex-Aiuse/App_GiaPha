@@ -30,8 +30,8 @@ import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import com.example.my_app_giapha.ui.common.hienCuaO
+import com.example.my_app_giapha.ui.common.dinhDangNgay
 
 /**
  * GD-12 — Quản lý quan hệ cha/mẹ–con của một Ô (Admin, Quản lý).
@@ -46,7 +46,6 @@ class ParentRelationActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityRelationParentsBinding
     private val repo get() = DichVu.repository
-    private val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     private var idKhongGian = 0
     private var idO = 0
     private var daCoDuLieu = false
@@ -109,7 +108,7 @@ class ParentRelationActivity : AppCompatActivity() {
             row.tvName.setTextColor(getColor(if (r.conSong) R.color.chu_chinh else R.color.chu_goi_y))
             row.avatar.hienCuaO(r.anh, r.hoTen, r.conSong)
             datNhan(row.tvTag, r.loai.nhan)
-            row.tvDate.text = r.ngayXacLap?.let { "Ngày xác lập: ${it.format(fmt)}" } ?: ""
+            row.tvDate.text = r.ngayXacLap?.let { "Ngày xác lập: ${it.dinhDangNgay()}" } ?: ""
             row.tvDate.visibility = if (r.ngayXacLap == null) View.GONE else View.VISIBLE
 
             val idCon = if (chieu == ChieuQuanHe.LA_CON) idO else r.idNguoi
@@ -192,7 +191,7 @@ class ParentRelationActivity : AppCompatActivity() {
 
         fun hienNgay() {
             val co = ngay != null
-            d.tvDate.text = ngay?.format(fmt) ?: "Chọn ngày (tùy chọn)"
+            d.tvDate.text = ngay?.dinhDangNgay() ?: "Chọn ngày (tùy chọn)"
             d.tvDate.setTextColor(getColor(if (co) R.color.chu_chinh else R.color.chu_goi_y))
             d.tvClearDate.visibility = if (co) View.VISIBLE else View.GONE
         }
