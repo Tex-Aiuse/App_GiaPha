@@ -18,6 +18,7 @@ import java.time.LocalDate
 import com.example.my_app_giapha.ui.common.anBanPhim
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.datNgay
 
 /**
  * Khối "tìm một người trong cây rồi chọn" của GD-07.
@@ -55,10 +56,10 @@ class PersonPicker(
         b.etSearch.doAfterTextChanged { tim(it?.toString().orEmpty()) }
         b.btnChange.setOnClickListener { doiNguoi() }
         b.fieldXacLap.setOnClickListener {
-            chonNgay(ngay) { n -> ngay = n; hienNgay(b.tvXacLap, n) }
+            chonNgay(ngay) { n -> ngay = n; b.tvXacLap.datNgay(n) }
         }
         b.fieldCuoi.setOnClickListener {
-            chonNgay(ngay) { n -> ngay = n; hienNgay(b.tvCuoi, n) }
+            chonNgay(ngay) { n -> ngay = n; b.tvCuoi.datNgay(n) }
         }
     }
 
@@ -153,8 +154,4 @@ class PersonPicker(
         b.groupVo.visibility = if (chon != null && !cheDoCon) View.VISIBLE else View.GONE
     }
 
-    private fun hienNgay(tv: TextView, n: LocalDate) {
-        tv.text = n.dinhDangNgay()
-        tv.setTextColor(ctx.getColor(R.color.chu_chinh))
-    }
 }

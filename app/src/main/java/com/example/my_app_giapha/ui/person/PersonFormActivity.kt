@@ -25,6 +25,7 @@ import android.widget.LinearLayout
 import com.example.my_app_giapha.data.QuanHeMoi
 import com.example.my_app_giapha.databinding.ViewPersonPickerBinding
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.datNgay
 
 /**
  * GD-07 — Thêm/Sửa Ô thành viên. Chỉ Admin, Quản lý.
@@ -82,7 +83,7 @@ class PersonFormActivity : AppCompatActivity() {
             b.groupDeath.visibility = if (conSong) View.GONE else View.VISIBLE
             if (conSong) {
                 ngayMat = null
-                hienNgay(b.tvDeath, null, "Chọn ngày mất")
+                b.tvDeath.datNgay(null, "Chọn ngày mất")
                 hienLoiNgayMat(false)
             }
         }
@@ -107,13 +108,13 @@ class PersonFormActivity : AppCompatActivity() {
         b.fieldBirth.setOnClickListener {
             chonNgay(ngaySinh, null) { d ->
                 ngaySinh = d
-                hienNgay(b.tvBirth, d, "Chọn ngày sinh")
+                b.tvBirth.datNgay(d, "Chọn ngày sinh")
             }
         }
         b.fieldDeath.setOnClickListener {
             chonNgay(ngayMat, ngaySinh) { d ->
                 ngayMat = d
-                hienNgay(b.tvDeath, d, "Chọn ngày mất")
+                b.tvDeath.datNgay(d, "Chọn ngày mất")
                 hienLoiNgayMat(false)
             }
         }
@@ -147,12 +148,12 @@ class PersonFormActivity : AppCompatActivity() {
                 gioiTinh = o.gioiTinh
                 b.segGender.chon(o.gioiTinh?.let { GioiTinh.entries.indexOf(it) } ?: -1)
                 ngaySinh = o.ngaySinh
-                hienNgay(b.tvBirth, ngaySinh, "Chọn ngày sinh")
+                b.tvBirth.datNgay(ngaySinh, "Chọn ngày sinh")
                 b.etHometown.setText(o.queQuan ?: "")
                 b.etCccd.setText(o.cccd ?: "")
                 b.swAlive.isChecked = o.conSong
                 ngayMat = o.ngayMat
-                hienNgay(b.tvDeath, ngayMat, "Chọn ngày mất")
+                b.tvDeath.datNgay(ngayMat, "Chọn ngày mất")
             }
         }
     }
@@ -235,16 +236,6 @@ class PersonFormActivity : AppCompatActivity() {
     private fun hienLoiNgayMat(co: Boolean) {
         b.fieldDeath.isActivated = co
         b.tvDeathError.visibility = if (co) View.VISIBLE else View.GONE
-    }
-
-    private fun hienNgay(tv: TextView, d: LocalDate?, goiY: String) {
-        if (d == null) {
-            tv.text = goiY
-            tv.setTextColor(getColor(R.color.chu_goi_y))
-        } else {
-            tv.text = d.dinhDangNgay()
-            tv.setTextColor(getColor(R.color.chu_chinh))
-        }
     }
 
     /** Không cho chọn ngày ở tương lai; toiThieu (ngày sinh) chặn ngày mất sớm hơn ngày sinh. */

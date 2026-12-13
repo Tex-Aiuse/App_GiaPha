@@ -32,6 +32,7 @@ import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.datNgay
 
 /**
  * GD-13 — Quản lý quan hệ hôn nhân của một Ô (Admin, Quản lý).
@@ -192,24 +193,20 @@ class MarriageActivity : AppCompatActivity() {
         var trangThai = h.trangThai
         d.etOrder.setText((h.thuTu ?: 1).toString())
 
-        fun hienNgay(tv: TextView, n: LocalDate?, goiY: String) {
-            tv.text = n?.dinhDangNgay() ?: goiY
-            tv.setTextColor(getColor(if (n != null) R.color.chu_chinh else R.color.chu_goi_y))
-        }
         fun capNhatTrangThai() {
             d.tvStatus.text = trangThai.nhan
             d.groupDivorce.visibility = if (trangThai == TrangThaiHonNhan.DA_LY_HON) View.VISIBLE else View.GONE
             d.noteBox.visibility = if (trangThai == TrangThaiHonNhan.DANG_KET_HON) View.GONE else View.VISIBLE
         }
-        hienNgay(d.tvWedding, ngayCoi, "Chọn ngày (tùy chọn)")
-        hienNgay(d.tvDivorce, ngayLy, "Chọn ngày ly hôn")
+        d.tvWedding.datNgay(ngayCoi, "Chọn ngày (tùy chọn)")
+        d.tvDivorce.datNgay(ngayLy, "Chọn ngày ly hôn")
         capNhatTrangThai()
 
         d.fieldWedding.setOnClickListener {
-            chonNgay(ngayCoi, null) { n -> ngayCoi = n; hienNgay(d.tvWedding, n, ""); d.tvError.visibility = View.GONE }
+            chonNgay(ngayCoi, null) { n -> ngayCoi = n; d.tvWedding.datNgay(n, ""); d.tvError.visibility = View.GONE }
         }
         d.fieldDivorce.setOnClickListener {
-            chonNgay(ngayLy, ngayCoi) { n -> ngayLy = n; hienNgay(d.tvDivorce, n, ""); d.tvError.visibility = View.GONE }
+            chonNgay(ngayLy, ngayCoi) { n -> ngayLy = n; d.tvDivorce.datNgay(n, ""); d.tvError.visibility = View.GONE }
         }
         d.fieldStatus.setOnClickListener {
             PopupMenu(this, d.fieldStatus).apply {
