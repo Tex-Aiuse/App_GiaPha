@@ -121,7 +121,7 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
             r.tvBlocked.datNhanBiChan()
             r.tvBlocked.visibility = View.VISIBLE
         }
-        if (m.idTaiKhoan == idDangChon) r.root.setBackgroundResource(R.drawable.bg_card_selected)
+        r.root.isSelected = m.idTaiKhoan == idDangChon
 
         // Nút vai trò: chỉ Thành viên và Quản lý; Thành viên bị chặn thì ẩn nút Cấp Quản lý
         val nutVaiTro = when {
