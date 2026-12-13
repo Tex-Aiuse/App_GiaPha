@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_chip_relation"
+    android:background="@drawable/nen_nhan_quan_he"
     android:gravity="center_vertical"
     android:minHeight="44dp"
     android:orientation="horizontal"

@@ -31,7 +31,7 @@
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card">
+                    android:background="@drawable/nen_the">
 
                     <LinearLayout
                         android:id="@+id/bioFilled"
@@ -195,7 +195,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_pill_input"
+            android:background="@drawable/nen_o_binh_luan"
             android:fontFamily="@font/be_vietnam_pro"
             android:hint="Viết bình luận..."
             android:importantForAutofill="no"

@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="52dp"
     android:addStatesFromChildren="true"
-    android:background="@drawable/bg_input"
+    android:background="@drawable/vien_o_nhap"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="12dp"

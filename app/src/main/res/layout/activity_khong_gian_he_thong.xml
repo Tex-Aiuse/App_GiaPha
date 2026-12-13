@@ -22,7 +22,7 @@
             android:layout_height="48dp"
             android:layout_weight="1"
             android:addStatesFromChildren="true"
-            android:background="@drawable/bg_input"
+            android:background="@drawable/vien_o_nhap"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="16dp"
@@ -66,7 +66,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
-            android:background="@drawable/bg_input"
+            android:background="@drawable/vien_o_nhap"
             android:clickable="true"
             android:contentDescription="Bộ lọc"
             android:focusable="true">

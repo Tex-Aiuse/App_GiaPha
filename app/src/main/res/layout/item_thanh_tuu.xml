@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/bg_card"
+    android:background="@drawable/nen_the"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -60,7 +60,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:background="@drawable/bg_pill_year"
+        android:background="@drawable/nen_nhan_nam"
         android:fontFamily="@font/be_vietnam_pro_semibold"
         android:paddingStart="10dp"
         android:paddingTop="2dp"

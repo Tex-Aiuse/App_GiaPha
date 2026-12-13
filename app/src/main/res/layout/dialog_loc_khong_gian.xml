@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_dialog"
+    android:background="@drawable/nen_hop_thoai"
     android:orientation="vertical"
     android:padding="24dp">
 
@@ -86,7 +86,7 @@
                     android:layout_width="0dp"
                     android:layout_height="52dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_input"
+                    android:background="@drawable/vien_o_nhap"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
@@ -126,7 +126,7 @@
                     android:layout_width="0dp"
                     android:layout_height="52dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_input"
+                    android:background="@drawable/vien_o_nhap"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"

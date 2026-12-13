@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:addStatesFromChildren="true"
-            android:background="@drawable/bg_input"
+            android:background="@drawable/vien_o_nhap"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="16dp"
@@ -116,7 +116,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card"
+                    android:background="@drawable/nen_the"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="12dp">

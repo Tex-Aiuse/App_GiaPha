@@ -29,7 +29,7 @@
                 android:layout_marginTop="12dp"
                 android:layout_marginEnd="16dp"
                 android:addStatesFromChildren="true"
-                android:background="@drawable/bg_input"
+                android:background="@drawable/vien_o_nhap"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"

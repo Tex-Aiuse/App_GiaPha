@@ -39,7 +39,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_card"
+                    android:background="@drawable/nen_the"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -104,7 +104,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_card"
+                    android:background="@drawable/nen_the"
                     android:orientation="vertical">
 
                     <LinearLayout

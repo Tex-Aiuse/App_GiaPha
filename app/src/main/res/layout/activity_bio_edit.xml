@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_input"
+            android:background="@drawable/vien_o_nhap"
             android:fontFamily="@font/be_vietnam_pro"
             android:gravity="top|start"
             android:hint="Viết về cuộc đời, kỷ niệm, dấu mốc đáng nhớ..."

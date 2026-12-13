@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="72dp"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/bg_dialog"
+    android:background="@drawable/nen_hop_thoai"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="16dp">
@@ -24,12 +24,12 @@
         <View
             android:layout_width="140dp"
             android:layout_height="14dp"
-            android:background="@drawable/bg_skeleton" />
+            android:background="@drawable/nen_khung_xuong" />
 
         <View
             android:layout_width="90dp"
             android:layout_height="10dp"
             android:layout_marginTop="8dp"
-            android:background="@drawable/bg_skeleton" />
+            android:background="@drawable/nen_khung_xuong" />
     </LinearLayout>
 </LinearLayout>

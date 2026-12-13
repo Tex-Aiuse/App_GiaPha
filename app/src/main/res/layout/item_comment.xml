@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/bg_card"
+    android:background="@drawable/nen_the"
     android:orientation="horizontal"
     android:paddingStart="12dp"
     android:paddingTop="12dp"

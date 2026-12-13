@@ -47,7 +47,7 @@
 
     <!-- Ô nhập: trắng, bo 16dp, cao 52dp -->
     <style name="Widget.GiaPha.ONhapLieu" parent="Widget.AppCompat.EditText">
-        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:background">@drawable/vien_o_nhap</item>
         <item name="android:minHeight">52dp</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
