@@ -24,7 +24,7 @@
             android:backgroundTint="@color/xanh_nhat"
             android:importantForAccessibility="no"
             android:padding="30dp"
-            android:src="@drawable/ic_ticket_lock" />
+            android:src="@drawable/bieutuong_ma_moi" />
 
         <EditText
             android:id="@+id/etCode"

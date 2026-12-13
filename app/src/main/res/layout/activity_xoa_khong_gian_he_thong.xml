@@ -46,7 +46,7 @@
                             android:layout_height="48dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_warning" />
+                            android:src="@drawable/bieutuong_canh_bao" />
                     </FrameLayout>
 
                     <TextView
@@ -128,7 +128,7 @@
                             android:text="Hành động này không thể hoàn tác."
                             android:textColor="@color/do_nguy_hiem"
                             android:textSize="14sp"
-                            app:drawableStartCompat="@drawable/ic_warning" />
+                            app:drawableStartCompat="@drawable/bieutuong_canh_bao" />
                     </LinearLayout>
 
                     <!-- Báo lỗi (chỉ hiện sau khi xóa thất bại) -->
@@ -150,7 +150,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_warning" />
+                            android:src="@drawable/bieutuong_canh_bao" />
 
                         <TextView
                             android:id="@+id/tvError"
@@ -240,7 +240,7 @@
                     android:layout_marginEnd="16dp"
                     android:text="Xác nhận xóa"
                     app:backgroundTint="@color/button_danger_bg"
-                    app:icon="@drawable/ic_trash"
+                    app:icon="@drawable/bieutuong_xoa"
                     app:iconGravity="textStart"
                     app:iconTint="@color/trang" />
 
@@ -304,7 +304,7 @@
                             android:layout_height="30dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_check_white" />
+                            android:src="@drawable/bieutuong_dau_tich" />
                     </FrameLayout>
                 </FrameLayout>
 

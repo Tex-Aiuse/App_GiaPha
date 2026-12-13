@@ -28,7 +28,7 @@
             android:layout_width="16dp"
             android:layout_height="16dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_visibility" />
+            android:src="@drawable/bieutuong_xem" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -58,7 +58,7 @@
             android:layout_width="16dp"
             android:layout_height="16dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_info" />
+            android:src="@drawable/bieutuong_thong_tin" />
 
         <TextView
             android:layout_width="0dp"
@@ -150,7 +150,7 @@
             android:contentDescription="Lọc số đời"
             android:visibility="gone"
             app:backgroundTint="@color/nau_chinh"
-            app:srcCompat="@drawable/ic_filter"
+            app:srcCompat="@drawable/bieutuong_loc"
             app:tint="@color/trang" />
 
         <!-- Chỉ Admin và Quản lý thấy; ẩn mặc định, bật theo vai trò sau khi tải -->
@@ -165,7 +165,7 @@
             android:textColor="@color/trang"
             android:visibility="gone"
             app:backgroundTint="@color/nau_chinh"
-            app:icon="@drawable/ic_add"
+            app:icon="@drawable/bieutuong_them"
             app:iconTint="@color/trang" />
     </FrameLayout>
 </LinearLayout>

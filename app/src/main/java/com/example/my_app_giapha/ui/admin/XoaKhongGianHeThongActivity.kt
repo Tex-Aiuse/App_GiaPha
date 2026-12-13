@@ -140,7 +140,7 @@ class XoaKhongGianHeThongActivity : AppCompatActivity() {
         b.overlay.visibility = View.GONE
         b.bannerError.visibility = View.VISIBLE
         b.btnConfirm.text = "Thử lại"
-        b.btnConfirm.setIconResource(R.drawable.ic_refresh_white)
+        b.btnConfirm.setIconResource(R.drawable.bieutuong_lam_moi)
         capNhatNut()
         b.scroll.post { b.scroll.fullScroll(View.FOCUS_DOWN) }
     }

@@ -27,7 +27,7 @@
             android:backgroundTint="@color/dao_nhat"
             android:importantForAccessibility="no"
             android:padding="9dp"
-            android:src="@drawable/ic_logo_tree" />
+            android:src="@drawable/bieutuong_logo_cay" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -53,7 +53,7 @@
                 android:layout_height="16dp"
                 android:layout_marginStart="6dp"
                 android:contentDescription="Riêng tư"
-                android:src="@drawable/ic_lock"
+                android:src="@drawable/bieutuong_khoa"
                 android:visibility="gone"
                 app:tint="@color/chu_goi_y" />
         </LinearLayout>
@@ -70,6 +70,6 @@
             android:layout_height="20dp"
             android:layout_marginStart="4dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_chevron_right" />
+            android:src="@drawable/bieutuong_mui_ten_phai" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -86,7 +86,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_expand_more" />
+                android:src="@drawable/bieutuong_mo_rong" />
         </LinearLayout>
 
         <!-- Mô tả (tùy chọn) -->

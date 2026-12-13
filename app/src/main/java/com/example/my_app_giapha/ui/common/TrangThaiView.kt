@@ -49,7 +49,7 @@ class TrangThaiView @JvmOverloads constructor(
     }
 
     fun showEmpty(text: String) {
-        showMessage(R.drawable.ic_empty_tree, text)
+        showMessage(R.drawable.bieutuong_trong_cay, text)
         btnRetry.visibility = View.GONE
     }
 
@@ -57,7 +57,7 @@ class TrangThaiView @JvmOverloads constructor(
         text: String = "Không thể tải dữ liệu. Vui lòng kiểm tra kết nối.",
         onRetry: () -> Unit
     ) {
-        showMessage(R.drawable.ic_cloud_off, text)
+        showMessage(R.drawable.bieutuong_mat_ket_noi, text)
         btnRetry.visibility = View.VISIBLE
         btnRetry.setOnClickListener { onRetry() }
     }

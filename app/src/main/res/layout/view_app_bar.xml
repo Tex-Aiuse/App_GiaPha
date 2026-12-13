@@ -13,7 +13,7 @@
         android:layout_marginStart="4dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Quay lại"
-        android:src="@drawable/ic_arrow_back" />
+        android:src="@drawable/bieutuong_quay_lai" />
 
     <LinearLayout
         android:layout_width="0dp"

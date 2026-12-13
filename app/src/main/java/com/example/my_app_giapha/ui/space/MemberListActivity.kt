@@ -94,7 +94,7 @@ class MemberListActivity : AppCompatActivity() {
         b.appBar.tvSubtitle.text = d.khongGian.tenKhongGian
         b.appBar.tvSubtitle.visibility = View.VISIBLE
         if (d.toi.vaiTro == VaiTro.ADMIN) {
-            b.appBar.datNutHanhDong(this, R.drawable.ic_manage_accounts, "Quản lý vai trò và chặn thành viên") {
+            b.appBar.datNutHanhDong(this, R.drawable.bieutuong_quan_ly_tai_khoan, "Quản lý vai trò và chặn thành viên") {
                 Routes.moQuanLyVaiTro(this, idKhongGian)
             }
         } else {

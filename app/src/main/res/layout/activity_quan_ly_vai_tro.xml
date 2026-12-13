@@ -39,7 +39,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_search" />
+                    android:src="@drawable/bieutuong_tim_kiem" />
 
                 <EditText
                     android:id="@+id/etSearch"
@@ -64,7 +64,7 @@
                     android:layout_height="32dp"
                     android:contentDescription="Xóa nội dung tìm"
                     android:padding="6dp"
-                    android:src="@drawable/ic_close"
+                    android:src="@drawable/bieutuong_dong"
                     android:visibility="gone"
                     app:tint="@color/chu_goi_y" />
             </LinearLayout>
@@ -104,7 +104,7 @@
                             android:layout_width="96dp"
                             android:layout_height="96dp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_search"
+                            android:src="@drawable/bieutuong_tim_kiem"
                             app:tint="@color/nau_chinh" />
 
                         <TextView

@@ -52,7 +52,7 @@ class SpaceListActivity : AppCompatActivity() {
 
         // Thanh tiêu đề: dùng nút bên trái làm nút mở sidebar
         b.appBar.datTieuDe(this, "Không gian của tôi")
-        b.appBar.btnBack.setImageResource(R.drawable.ic_menu)
+        b.appBar.btnBack.setImageResource(R.drawable.bieutuong_menu)
         b.appBar.btnBack.contentDescription = "Mở menu"
         b.appBar.btnBack.setOnClickListener { b.drawer.openDrawer(GravityCompat.START) }
 

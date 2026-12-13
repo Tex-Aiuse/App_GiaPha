@@ -112,7 +112,7 @@
                         android:layout_height="32dp"
                         android:contentDescription="Xóa ngày"
                         android:padding="6dp"
-                        android:src="@drawable/ic_close"
+                        android:src="@drawable/bieutuong_dong"
                         app:tint="@color/chu_goi_y"
                         android:visibility="gone" />
                 </LinearLayout>
@@ -152,7 +152,7 @@
                         android:layout_height="32dp"
                         android:contentDescription="Xóa ngày"
                         android:padding="6dp"
-                        android:src="@drawable/ic_close"
+                        android:src="@drawable/bieutuong_dong"
                         android:visibility="gone"
                         app:tint="@color/chu_goi_y" />
                 </LinearLayout>

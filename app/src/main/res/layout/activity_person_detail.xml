@@ -53,7 +53,7 @@
                             android:layout_height="18dp"
                             android:layout_gravity="center"
                             android:contentDescription="Trưởng tộc"
-                            android:src="@drawable/ic_crown" />
+                            android:src="@drawable/bieutuong_vuong_mien" />
                     </FrameLayout>
 
                     <FrameLayout
@@ -71,7 +71,7 @@
                             android:layout_height="18dp"
                             android:layout_gravity="center"
                             android:contentDescription="Đổi ảnh đại diện"
-                            android:src="@drawable/ic_edit"
+                            android:src="@drawable/bieutuong_sua"
                             app:tint="@color/trang" />
                     </FrameLayout>
                 </FrameLayout>

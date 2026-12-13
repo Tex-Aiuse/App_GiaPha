@@ -124,12 +124,12 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
         b.actionBar.visibility = View.VISIBLE
         if (khoa) {
             b.btnAction.text = "Gỡ cấm"
-            b.btnAction.setIconResource(R.drawable.ic_lock_open)
+            b.btnAction.setIconResource(R.drawable.bieutuong_mo_khoa)
             b.btnAction.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.nau_chinh))
             b.btnAction.setOnClickListener { hoiGoCam(tk.tenHienThi) }
         } else {
             b.btnAction.text = "Cấm tài khoản"
-            b.btnAction.setIconResource(R.drawable.ic_block)
+            b.btnAction.setIconResource(R.drawable.bieutuong_chan)
             b.btnAction.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.do_nguy_hiem))
             b.btnAction.setOnClickListener { hoiCam(tk.tenHienThi) }
         }

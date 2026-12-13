@@ -36,5 +36,5 @@
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:importantForAccessibility="no"
-        android:src="@drawable/ic_chevron_right" />
+        android:src="@drawable/bieutuong_mui_ten_phai" />
 </LinearLayout>

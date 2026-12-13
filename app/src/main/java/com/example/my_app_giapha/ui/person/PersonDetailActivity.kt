@@ -70,10 +70,10 @@ class PersonDetailActivity : AppCompatActivity() {
         b.appBar.datTieuDe(this, "")
         b.scroll.lotLeDay()
 
-        b.rowBio.ivNavIcon.setImageResource(R.drawable.ic_book)
+        b.rowBio.ivNavIcon.setImageResource(R.drawable.bieutuong_tieu_su)
         b.rowBio.tvNavTitle.text = "Tiểu sử & bình luận"
         b.rowBio.root.setOnClickListener { Routes.moTieuSu(this, idKhongGian, idO) }
-        b.rowAchievements.ivNavIcon.setImageResource(R.drawable.ic_trophy)
+        b.rowAchievements.ivNavIcon.setImageResource(R.drawable.bieutuong_cup)
         b.rowAchievements.tvNavTitle.text = "Thành tựu"
         b.rowAchievements.root.setOnClickListener { Routes.moThanhTuu(this, idKhongGian, idO) }
 
@@ -109,7 +109,7 @@ class PersonDetailActivity : AppCompatActivity() {
 
         b.appBar.tvTitle.text = o.hoTen
         if (quanTri) {
-            b.appBar.datNutHanhDong(this, R.drawable.ic_more_vert, "Menu") { moMenu(b.appBar.actionContainer, o) }
+            b.appBar.datNutHanhDong(this, R.drawable.bieutuong_ba_cham, "Menu") { moMenu(b.appBar.actionContainer, o) }
         } else {
             b.appBar.actionContainer.removeAllViews()
         }

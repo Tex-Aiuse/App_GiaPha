@@ -150,7 +150,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_calendar" />
+                        android:src="@drawable/bieutuong_lich" />
                 </LinearLayout>
 
                 <!-- Quê quán -->
@@ -268,7 +268,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_calendar" />
+                            android:src="@drawable/bieutuong_lich" />
                     </LinearLayout>
 
                     <TextView

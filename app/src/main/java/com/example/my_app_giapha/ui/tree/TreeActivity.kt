@@ -347,7 +347,7 @@ class TreeActivity : AppCompatActivity() {
 
     private fun datNutBenPhai(riengTu: Boolean) {
         val dp = resources.displayMetrics.density
-        b.appBar.datNutHanhDong(this, R.drawable.ic_more_vert, "Menu") { }
+        b.appBar.datNutHanhDong(this, R.drawable.bieutuong_ba_cham, "Menu") { }
         val nutBaCham = b.appBar.actionContainer.getChildAt(0)
         nutBaCham.setOnClickListener { moMenu(it) }
 
@@ -358,7 +358,7 @@ class TreeActivity : AppCompatActivity() {
         }
         if (riengTu) {
             val khoa = ImageView(this).apply {
-                setImageResource(R.drawable.ic_lock)
+                setImageResource(R.drawable.bieutuong_khoa)
                 imageTintList = ColorStateList.valueOf(Color.WHITE)
                 contentDescription = "Không gian riêng tư"
             }

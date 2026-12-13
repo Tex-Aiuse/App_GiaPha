@@ -57,7 +57,7 @@ class InviteCodeActivity : AppCompatActivity() {
         b = ActivityInviteCodeBinding.inflate(layoutInflater)
         setContentView(b.root)
         b.appBar.datTieuDe(this, "Mã mời")
-        b.appBar.btnBack.setImageResource(R.drawable.ic_close)
+        b.appBar.btnBack.setImageResource(R.drawable.bieutuong_dong)
         b.appBar.btnBack.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.trang))
         b.appBar.btnBack.contentDescription = "Đóng"
         b.scroll.lotLeDay()

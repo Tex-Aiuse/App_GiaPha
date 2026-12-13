@@ -23,7 +23,7 @@
             android:backgroundTint="@color/dao_nhat"
             android:contentDescription="Gia phả"
             android:padding="22dp"
-            android:src="@drawable/ic_logo_tree" />
+            android:src="@drawable/bieutuong_logo_cay" />
 
         <TextView
             android:layout_width="wrap_content"

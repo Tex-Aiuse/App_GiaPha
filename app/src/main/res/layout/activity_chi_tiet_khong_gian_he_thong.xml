@@ -117,7 +117,7 @@
                             android:layout_height="22dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_account_tree" />
+                            android:src="@drawable/bieutuong_cay_gia_pha" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -148,7 +148,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_chevron_right" />
+                        android:src="@drawable/bieutuong_mui_ten_phai" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
@@ -180,7 +180,7 @@
             android:layout_height="52dp"
             android:layout_margin="16dp"
             android:text="Xóa không gian này"
-            app:icon="@drawable/ic_trash"
+            app:icon="@drawable/bieutuong_xoa"
             app:iconGravity="textStart"
             app:iconTint="@color/trang" />
     </LinearLayout>

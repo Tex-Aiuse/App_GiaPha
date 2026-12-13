@@ -47,7 +47,7 @@
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_person_search" />
+                    android:src="@drawable/bieutuong_tim_nguoi" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -64,7 +64,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_check_circle"
+                    android:src="@drawable/bieutuong_dau_tich_tron"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -85,7 +85,7 @@
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_person_add"
+                    android:src="@drawable/bieutuong_them_nguoi"
                     android:tint="@color/nau_chinh" />
 
                 <TextView
@@ -123,7 +123,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_search" />
+                        android:src="@drawable/bieutuong_tim_kiem" />
 
                     <EditText
                         android:id="@+id/etSearch"
@@ -162,7 +162,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_warning" />
+                        android:src="@drawable/bieutuong_canh_bao" />
 
                     <TextView
                         android:id="@+id/tvLoi"
@@ -194,7 +194,7 @@
                         android:layout_width="100dp"
                         android:layout_height="100dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_empty_search" />
+                        android:src="@drawable/bieutuong_trong_tim_kiem" />
 
                     <TextView
                         android:layout_width="match_parent"

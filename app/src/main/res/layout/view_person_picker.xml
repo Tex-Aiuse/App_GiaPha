@@ -20,7 +20,7 @@
             android:layout_width="20dp"
             android:layout_height="20dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_search" />
+            android:src="@drawable/bieutuong_tim_kiem" />
 
         <EditText
             android:id="@+id/etSearch"
@@ -101,7 +101,7 @@
             android:layout_width="64dp"
             android:layout_height="64dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_search"
+            android:src="@drawable/bieutuong_tim_kiem"
             android:tint="@color/nau_chinh" />
 
         <TextView
@@ -170,7 +170,7 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_calendar" />
+                android:src="@drawable/bieutuong_lich" />
         </LinearLayout>
     </LinearLayout>
 
@@ -216,7 +216,7 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_calendar" />
+                android:src="@drawable/bieutuong_lich" />
         </LinearLayout>
 
         <TextView

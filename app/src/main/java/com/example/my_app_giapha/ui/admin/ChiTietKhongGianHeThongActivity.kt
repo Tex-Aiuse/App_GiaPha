@@ -117,7 +117,7 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
         val row = themDong("Người tạo", if (tk == null) "Không rõ" else "${tk.tenHienThi} · ${dinhDangSdt(tk.sdt)}")
         if (tk == null) return
         row.tvValue.setTextColor(getColor(R.color.nau_chinh))
-        row.tvValue.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_chevron_right, 0)
+        row.tvValue.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.bieutuong_mui_ten_phai, 0)
         row.tvValue.compoundDrawablePadding = (4 * resources.displayMetrics.density).toInt()
         row.root.isClickable = true
         row.root.setOnClickListener { Routes.moChiTietTaiKhoan(this, tk.idTaiKhoan) }
@@ -160,10 +160,10 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
         b.btnToggle.visibility = if (coNutMoRong) View.VISIBLE else View.GONE
         if (moRong) {
             b.btnToggle.text = "Thu gọn"
-            b.btnToggle.setIconResource(R.drawable.ic_expand_less)
+            b.btnToggle.setIconResource(R.drawable.bieutuong_thu_gon)
         } else {
             b.btnToggle.text = "Xem tất cả (${ds.size})"
-            b.btnToggle.setIconResource(R.drawable.ic_expand_more)
+            b.btnToggle.setIconResource(R.drawable.bieutuong_mo_rong)
         }
     }
 }

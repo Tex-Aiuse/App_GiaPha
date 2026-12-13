@@ -94,7 +94,7 @@
                             android:layout_width="16dp"
                             android:layout_height="16dp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_lock"
+                            android:src="@drawable/bieutuong_khoa"
                             app:tint="@color/chu_chinh" />
 
                         <TextView
@@ -149,7 +149,7 @@
                         android:layout_marginTop="12dp"
                         android:minHeight="48dp"
                         android:text="Xóa Không gian"
-                        app:icon="@drawable/ic_trash"
+                        app:icon="@drawable/bieutuong_xoa"
                         app:iconGravity="textStart"
                         app:iconTint="@color/trang" />
                 </LinearLayout>

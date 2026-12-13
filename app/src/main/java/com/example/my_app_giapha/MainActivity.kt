@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.appBar.datTieuDe(this, "Hồ sơ cá nhân")
-        binding.appBar.datNutHanhDong(this, R.drawable.ic_more_vert, "Menu") { }
+        binding.appBar.datNutHanhDong(this, R.drawable.bieutuong_ba_cham, "Menu") { }
 
         binding.phoneInput.etPhone.ganDinhDangSdt()
         binding.otp.onCompleted = { code -> binding.otp.isError = code != "123456" }

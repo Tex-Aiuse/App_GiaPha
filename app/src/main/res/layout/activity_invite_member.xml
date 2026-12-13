@@ -34,7 +34,7 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_search" />
+                android:src="@drawable/bieutuong_tim_kiem" />
 
             <EditText
                 android:id="@+id/etPhone"
@@ -59,7 +59,7 @@
                 android:layout_height="32dp"
                 android:contentDescription="Xóa số điện thoại"
                 android:padding="6dp"
-                android:src="@drawable/ic_close"
+                android:src="@drawable/bieutuong_dong"
                 android:visibility="gone"
                 app:tint="@color/chu_goi_y" />
         </LinearLayout>
@@ -100,7 +100,7 @@
                         android:layout_height="64dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_person_add"
+                        android:src="@drawable/bieutuong_them_nguoi"
                         app:tint="@color/nau_chinh" />
                 </FrameLayout>
             </LinearLayout>
@@ -178,7 +178,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_info"
+                        android:src="@drawable/bieutuong_thong_tin"
                         app:tint="@color/chu_chinh" />
 
                     <TextView
@@ -214,7 +214,7 @@
                         android:layout_height="56dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_search"
+                        android:src="@drawable/bieutuong_tim_kiem"
                         app:tint="@color/nau_chinh" />
                 </FrameLayout>
 

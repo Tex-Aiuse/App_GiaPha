@@ -80,7 +80,7 @@
                             android:layout_height="18dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_edit"
+                            android:src="@drawable/bieutuong_sua"
                             app:tint="@color/trang" />
                     </FrameLayout>
 
@@ -97,7 +97,7 @@
                             android:layout_width="100dp"
                             android:layout_height="100dp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_empty_bio" />
+                            android:src="@drawable/bieutuong_trong_tieu_su" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -156,7 +156,7 @@
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_comment_empty" />
+                        android:src="@drawable/bieutuong_binh_luan_trong" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -218,6 +218,6 @@
             android:background="@drawable/nen_hinh_tron"
             android:backgroundTint="@color/nau_chinh"
             android:contentDescription="Gửi bình luận"
-            android:src="@drawable/ic_send" />
+            android:src="@drawable/bieutuong_gui" />
     </LinearLayout>
 </LinearLayout>

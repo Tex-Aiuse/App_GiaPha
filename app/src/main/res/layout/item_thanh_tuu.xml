@@ -39,7 +39,7 @@
                 android:contentDescription="Sửa thành tựu"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_edit"
+                android:src="@drawable/bieutuong_sua"
                 app:tint="@color/chu_chinh" />
 
             <ImageButton
@@ -50,7 +50,7 @@
                 android:contentDescription="Xóa thành tựu"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_trash"
+                android:src="@drawable/bieutuong_xoa"
                 app:tint="@color/do_nguy_hiem" />
         </LinearLayout>
     </LinearLayout>

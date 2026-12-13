@@ -20,7 +20,7 @@
             android:layout_height="24dp"
             android:layout_gravity="center"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_warning" />
+            android:src="@drawable/bieutuong_canh_bao" />
     </FrameLayout>
 
     <TextView

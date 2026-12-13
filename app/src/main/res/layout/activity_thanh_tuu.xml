@@ -47,7 +47,7 @@
                 android:layout_width="120dp"
                 android:layout_height="120dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_empty_achievement" />
+                android:src="@drawable/bieutuong_trang_thanh_tuu" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -67,7 +67,7 @@
                 android:minHeight="48dp"
                 android:text="Thêm thành tựu"
                 android:visibility="gone"
-                app:icon="@drawable/ic_add"
+                app:icon="@drawable/bieutuong_them"
                 app:iconGravity="textStart"
                 app:iconTint="@color/trang" />
         </LinearLayout>
@@ -88,7 +88,7 @@
             android:textColor="@color/trang"
             android:visibility="gone"
             app:backgroundTint="@color/nau_chinh"
-            app:icon="@drawable/ic_add"
+            app:icon="@drawable/bieutuong_them"
             app:iconTint="@color/trang" />
     </FrameLayout>
 </LinearLayout>

@@ -63,6 +63,6 @@
         android:layout_height="40dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Xóa bình luận"
-        android:src="@drawable/ic_trash"
+        android:src="@drawable/bieutuong_xoa"
         app:tint="@color/do_nguy_hiem" />
 </LinearLayout>
