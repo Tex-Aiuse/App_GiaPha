@@ -109,7 +109,8 @@
                     <FrameLayout
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@drawable/bg_circle_peach">
+                        android:background="@drawable/nen_hinh_tron"
+                        android:backgroundTint="@color/dao_nhat">
 
                         <ImageView
                             android:layout_width="22dp"

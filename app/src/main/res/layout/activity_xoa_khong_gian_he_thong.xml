@@ -38,7 +38,8 @@
                         android:layout_height="96dp"
                         android:layout_gravity="center_horizontal"
                         android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_circle_peach">
+                        android:background="@drawable/nen_hinh_tron"
+                        android:backgroundTint="@color/dao_nhat">
 
                         <ImageView
                             android:layout_width="48dp"
@@ -294,7 +295,8 @@
                         android:id="@+id/tick"
                         android:layout_width="56dp"
                         android:layout_height="56dp"
-                        android:background="@drawable/bg_circle_green_mid"
+                        android:background="@drawable/nen_hinh_tron"
+                        android:backgroundTint="@color/xanh_vua"
                         android:visibility="gone">
 
                         <ImageView

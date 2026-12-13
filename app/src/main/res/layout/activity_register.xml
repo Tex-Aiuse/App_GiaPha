@@ -19,7 +19,8 @@
             android:layout_width="80dp"
             android:layout_height="80dp"
             android:layout_gravity="center_horizontal"
-            android:background="@drawable/bg_circle_peach"
+            android:background="@drawable/nen_hinh_tron"
+            android:backgroundTint="@color/dao_nhat"
             android:contentDescription="Gia phả"
             android:padding="22dp"
             android:src="@drawable/ic_logo_tree" />

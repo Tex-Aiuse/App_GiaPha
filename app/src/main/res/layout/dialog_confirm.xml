@@ -11,7 +11,8 @@
         android:id="@+id/iconWrap"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:background="@drawable/bg_circle_peach">
+        android:background="@drawable/nen_hinh_tron"
+        android:backgroundTint="@color/dao_nhat">
 
         <ImageView
             android:id="@+id/ivIcon"

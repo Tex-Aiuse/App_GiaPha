@@ -86,7 +86,8 @@
                 android:layout_gravity="top|end"
                 android:layout_marginTop="8dp"
                 android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_circle_gold"
+                android:background="@drawable/nen_hinh_tron"
+                android:backgroundTint="@color/vang"
                 android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>

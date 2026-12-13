@@ -44,7 +44,8 @@
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:layout_gravity="top|start"
-                        android:background="@drawable/bg_circle_gold"
+                        android:background="@drawable/nen_hinh_tron"
+                        android:backgroundTint="@color/vang"
                         android:visibility="gone">
 
                         <ImageView
@@ -60,7 +61,8 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:layout_gravity="bottom|end"
-                        android:background="@drawable/bg_circle_brown"
+                        android:background="@drawable/nen_hinh_tron"
+                        android:backgroundTint="@color/nau_chinh"
                         android:clickable="true"
                         android:focusable="true">
 

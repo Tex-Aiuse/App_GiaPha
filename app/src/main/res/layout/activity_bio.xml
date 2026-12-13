@@ -68,7 +68,8 @@
                         android:layout_height="36dp"
                         android:layout_gravity="top|end"
                         android:layout_margin="12dp"
-                        android:background="@drawable/bg_circle_brown"
+                        android:background="@drawable/nen_hinh_tron"
+                        android:backgroundTint="@color/nau_chinh"
                         android:clickable="true"
                         android:contentDescription="Sửa tiểu sử"
                         android:focusable="true"
@@ -214,7 +215,8 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:layout_marginStart="8dp"
-            android:background="@drawable/bg_circle_brown"
+            android:background="@drawable/nen_hinh_tron"
+            android:backgroundTint="@color/nau_chinh"
             android:contentDescription="Gửi bình luận"
             android:src="@drawable/ic_send" />
     </LinearLayout>

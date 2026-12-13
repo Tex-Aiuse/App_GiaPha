@@ -92,7 +92,8 @@
                 <FrameLayout
                     android:layout_width="140dp"
                     android:layout_height="140dp"
-                    android:background="@drawable/bg_circle_green">
+                    android:background="@drawable/nen_hinh_tron"
+                    android:backgroundTint="@color/xanh_nhat">
 
                     <ImageView
                         android:layout_width="64dp"
@@ -205,7 +206,8 @@
                 <FrameLayout
                     android:layout_width="120dp"
                     android:layout_height="120dp"
-                    android:background="@drawable/bg_circle_green">
+                    android:background="@drawable/nen_hinh_tron"
+                    android:backgroundTint="@color/xanh_nhat">
 
                     <ImageView
                         android:layout_width="56dp"

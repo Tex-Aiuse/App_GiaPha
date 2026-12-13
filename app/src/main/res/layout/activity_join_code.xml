@@ -20,7 +20,8 @@
             android:layout_height="116dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
-            android:background="@drawable/bg_circle_green"
+            android:background="@drawable/nen_hinh_tron"
+            android:backgroundTint="@color/xanh_nhat"
             android:importantForAccessibility="no"
             android:padding="30dp"
             android:src="@drawable/ic_ticket_lock" />

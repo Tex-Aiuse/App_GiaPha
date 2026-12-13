@@ -103,7 +103,8 @@
         <item name="android:layout_height">6dp</item>
         <item name="android:layout_marginTop">8dp</item>
         <item name="android:layout_marginEnd">12dp</item>
-        <item name="android:background">@drawable/bg_circle_danger</item>
+        <item name="android:background">@drawable/nen_hinh_tron</item>
+        <item name="android:backgroundTint">@color/do_nguy_hiem</item>
     </style>
     <style name="Widget.GiaPha.XoaChu" parent="">
         <item name="android:layout_width">0dp</item>
