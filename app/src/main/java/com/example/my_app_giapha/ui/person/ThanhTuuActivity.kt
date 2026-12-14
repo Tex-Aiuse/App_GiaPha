@@ -13,6 +13,9 @@ import android.widget.FrameLayout
 import android.widget.NumberPicker
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
 import com.example.my_app_giapha.R
@@ -44,7 +47,8 @@ class ThanhTuuActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityThanhTuuBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
+    private var jobTai: Job? = null
     private var idKhongGian = 0
     private var idO = 0
     private var daCoDuLieu = false
@@ -70,13 +74,16 @@ class ThanhTuuActivity : AppCompatActivity() {
 
     private fun tai() {
         if (!daCoDuLieu) b.stateView.showLoading()
-        when (val r = repo.thanhTuuCua(idO)) {
-            is Kq.Loi -> {
-                daCoDuLieu = false
-                b.fab.visibility = View.GONE
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // tải chồng nhau: chỉ giữ lần mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.thanhTuuCua(idO)) {
+                is Kq.Loi -> {
+                    daCoDuLieu = false
+                    b.fab.visibility = View.GONE
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
     }
 
@@ -170,18 +177,20 @@ class ThanhTuuActivity : AppCompatActivity() {
             d.btnSave.text = "Đang lưu..."
             val ten = d.etName.text.toString()
             val moTa = d.etDesc.text.toString()
-            val r = if (sua == null) repo.themThanhTuu(idO, ten, nam, moTa)
-            else repo.suaThanhTuu(sua.idThanhTuu, ten, nam, moTa)
-            when (r) {
-                is Kq.Loi -> {
-                    d.tvError.hienChuLoi(r.thongBao)
-                    d.btnSave.text = "Lưu"
-                    capNhatNut()
-                }
-                is Kq.Ok -> {
-                    dialog.dismiss()
-                    tai()
-                    thongBao(if (sua == null) "Đã thêm thành tựu" else "Đã lưu thành tựu")
+            lifecycleScope.launch {
+                val r = if (sua == null) kho.themThanhTuu(idO, ten, nam, moTa)
+                else kho.suaThanhTuu(sua.idThanhTuu, ten, nam, moTa)
+                when (r) {
+                    is Kq.Loi -> {
+                        d.tvError.hienChuLoi(r.thongBao)
+                        d.btnSave.text = "Lưu"
+                        capNhatNut()
+                    }
+                    is Kq.Ok -> {
+                        dialog.dismiss()
+                        tai()
+                        thongBao(if (sua == null) "Đã thêm thành tựu" else "Đã lưu thành tựu")
+                    }
                 }
             }
         }
@@ -228,11 +237,13 @@ class ThanhTuuActivity : AppCompatActivity() {
             confirmText = "Xóa",
             showIcon = false
         ) {
-            when (val r = repo.xoaThanhTuu(t.idThanhTuu)) {
-                is Kq.Loi -> thongBao(r.thongBao, dai = true)
-                is Kq.Ok -> {
-                    tai()
-                    thongBao("Đã xóa thành tựu")
+            lifecycleScope.launch {
+                when (val r = kho.xoaThanhTuu(t.idThanhTuu)) {
+                    is Kq.Loi -> thongBao(r.thongBao, dai = true)
+                    is Kq.Ok -> {
+                        tai()
+                        thongBao("Đã xóa thành tựu")
+                    }
                 }
             }
         }

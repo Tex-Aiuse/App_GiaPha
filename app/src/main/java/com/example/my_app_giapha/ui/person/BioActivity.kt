@@ -3,6 +3,9 @@ package com.example.my_app_giapha.ui.person
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import androidx.core.widget.doAfterTextChanged
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
@@ -33,7 +36,8 @@ class BioActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityBioBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
+    private var jobTai: Job? = null
     private var idKhongGian = 0
     private var idO = 0
     private var daCoDuLieu = false
@@ -62,13 +66,16 @@ class BioActivity : AppCompatActivity() {
 
     private fun tai() {
         if (!daCoDuLieu) b.stateView.showLoading()
-        when (val r = repo.tieuSuVaBinhLuan(idO)) {
-            is Kq.Loi -> {
-                daCoDuLieu = false
-                b.inputBar.visibility = View.GONE
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // tải chồng nhau: chỉ giữ lần mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.tieuSuVaBinhLuan(idO)) {
+                is Kq.Loi -> {
+                    daCoDuLieu = false
+                    b.inputBar.visibility = View.GONE
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
     }
 
@@ -125,16 +132,18 @@ class BioActivity : AppCompatActivity() {
         if (nd.isEmpty()) return
         b.btnSend.isEnabled = false          // tránh bấm hai lần khi đang gửi
         b.btnSend.alpha = 0.4f
-        when (val r = repo.themBinhLuan(idO, nd)) {
-            is Kq.Loi -> {
-                b.root.baoLoi(r.thongBao)
-                capNhatNutGui()
-            }
-            is Kq.Ok -> {
-                b.etComment.text?.clear()
-                tai()
-                // Bình luận mới nằm đầu danh sách: cuộn tới tiêu đề "Bình luận"
-                b.scroll.post { b.scroll.smoothScrollTo(0, b.tvCommentHead.top) }
+        lifecycleScope.launch {
+            when (val r = kho.themBinhLuan(idO, nd)) {
+                is Kq.Loi -> {
+                    b.root.baoLoi(r.thongBao)
+                    capNhatNutGui()
+                }
+                is Kq.Ok -> {
+                    b.etComment.text?.clear()
+                    tai()
+                    // Bình luận mới nằm đầu danh sách: cuộn tới tiêu đề "Bình luận"
+                    b.scroll.post { b.scroll.smoothScrollTo(0, b.tvCommentHead.top) }
+                }
             }
         }
     }
@@ -146,11 +155,13 @@ class BioActivity : AppCompatActivity() {
             confirmText = "Xóa",
             showIcon = false
         ) {
-            when (val r = repo.xoaBinhLuan(idBinhLuan)) {
-                is Kq.Loi -> b.root.baoLoi(r.thongBao)
-                is Kq.Ok -> {
-                    tai()
-                    Snackbar.make(b.root, "Đã xóa bình luận", Snackbar.LENGTH_SHORT).show()
+            lifecycleScope.launch {
+                when (val r = kho.xoaBinhLuan(idBinhLuan)) {
+                    is Kq.Loi -> b.root.baoLoi(r.thongBao)
+                    is Kq.Ok -> {
+                        tai()
+                        Snackbar.make(b.root, "Đã xóa bình luận", Snackbar.LENGTH_SHORT).show()
+                    }
                 }
             }
         }

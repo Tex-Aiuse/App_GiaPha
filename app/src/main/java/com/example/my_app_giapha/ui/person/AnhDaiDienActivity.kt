@@ -15,6 +15,9 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import com.example.my_app_giapha.data.AnhDaiDienO
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
@@ -50,7 +53,8 @@ class AnhDaiDienActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityAnhDaiDienBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
+    private var jobTai: Job? = null
     private var idKhongGian = 0
     private var idO = 0
     private var du: AnhDaiDienO? = null
@@ -127,12 +131,15 @@ class AnhDaiDienActivity : AppCompatActivity() {
 
     private fun tai() {
         if (du == null) b.stateView.showLoading()
-        when (val r = repo.anhDaiDienCua(idO)) {
-            is Kq.Loi -> {
-                du = null
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // tải chồng nhau: chỉ giữ lần mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.anhDaiDienCua(idO)) {
+                is Kq.Loi -> {
+                    du = null
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
     }
 
@@ -208,11 +215,17 @@ class AnhDaiDienActivity : AppCompatActivity() {
         val moi = duongAnhMoi
         if (moi != null) { luuAnhMoi(moi); return }
         val g = du?.dangDung ?: return
-        when (val r = repo.suaKieuAnh(g.idAvatar, khungChon.db, hieuChon.db)) {
-            is Kq.Loi -> b.root.baoLoi(r.thongBao)
-            is Kq.Ok -> {
-                tai()
-                Snackbar.make(b.root, "Đã lưu ảnh đại diện", Snackbar.LENGTH_SHORT).show()
+        b.btnSave.isEnabled = false                   // chống bấm đúp trong lúc chờ
+        lifecycleScope.launch {
+            when (val r = kho.suaKieuAnh(g.idAvatar, khungChon.db, hieuChon.db)) {
+                is Kq.Loi -> {
+                    b.btnSave.isEnabled = true
+                    b.root.baoLoi(r.thongBao)
+                }
+                is Kq.Ok -> {
+                    tai()                             // vẽ lại xem trước sẽ tính lại trạng thái nút Lưu
+                    Snackbar.make(b.root, "Đã lưu ảnh đại diện", Snackbar.LENGTH_SHORT).show()
+                }
             }
         }
     }
@@ -226,17 +239,19 @@ class AnhDaiDienActivity : AppCompatActivity() {
             Snackbar.make(b.root, "Không lưu được ảnh. Vui lòng thử lại.", Snackbar.LENGTH_LONG).show()
             return
         }
-        when (val r = repo.themAnhDaiDien(idO, dich.absolutePath, khungChon.db, hieuChon.db)) {
-            is Kq.Loi -> {
-                dich.delete()
-                b.btnSave.isEnabled = true
-                b.root.baoLoi(r.thongBao)
-            }
-            is Kq.Ok -> {
-                boAnhMoi()
-                tai()
-                b.scroll.post { b.scroll.smoothScrollTo(0, 0) }
-                Snackbar.make(b.root, "Đã lưu ảnh đại diện", Snackbar.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            when (val r = kho.themAnhDaiDien(idO, dich.absolutePath, khungChon.db, hieuChon.db)) {
+                is Kq.Loi -> {
+                    dich.delete()
+                    b.btnSave.isEnabled = true
+                    b.root.baoLoi(r.thongBao)
+                }
+                is Kq.Ok -> {
+                    boAnhMoi()
+                    tai()
+                    b.scroll.post { b.scroll.smoothScrollTo(0, 0) }
+                    Snackbar.make(b.root, "Đã lưu ảnh đại diện", Snackbar.LENGTH_SHORT).show()
+                }
             }
         }
     }
@@ -256,14 +271,20 @@ class AnhDaiDienActivity : AppCompatActivity() {
         dialog.setOnDismissListener { o.datVienChon(false) }
         d.btnClose.setOnClickListener { dialog.dismiss() }
         d.btnReuse.setOnClickListener {
-            when (val r = repo.dungLaiAnh(a.idAvatar)) {
-                is Kq.Loi -> b.root.baoLoi(r.thongBao)
-                is Kq.Ok -> {
-                    dialog.dismiss()
-                    boAnhMoi()          // ảnh mới chưa lưu mà còn đó thì ảnh lớn vẫn hiện nó, không hiện ảnh vừa chọn dùng lại
-                    tai()
-                    b.scroll.post { b.scroll.smoothScrollTo(0, 0) }
-                    Snackbar.make(b.root, "Đã dùng lại ảnh này", Snackbar.LENGTH_SHORT).show()
+            d.btnReuse.isEnabled = false              // chống bấm đúp trong lúc chờ
+            lifecycleScope.launch {
+                when (val r = kho.dungLaiAnh(a.idAvatar)) {
+                    is Kq.Loi -> {
+                        d.btnReuse.isEnabled = true
+                        b.root.baoLoi(r.thongBao)
+                    }
+                    is Kq.Ok -> {
+                        dialog.dismiss()
+                        boAnhMoi()          // ảnh mới chưa lưu mà còn đó thì ảnh lớn vẫn hiện nó, không hiện ảnh vừa chọn dùng lại
+                        tai()
+                        b.scroll.post { b.scroll.smoothScrollTo(0, 0) }
+                        Snackbar.make(b.root, "Đã dùng lại ảnh này", Snackbar.LENGTH_SHORT).show()
+                    }
                 }
             }
         }
