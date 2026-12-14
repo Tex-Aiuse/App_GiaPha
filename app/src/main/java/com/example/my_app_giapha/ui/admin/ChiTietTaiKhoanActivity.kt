@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.ChiTietTaiKhoan
 import com.example.my_app_giapha.data.Kq
@@ -30,6 +31,8 @@ import com.example.my_app_giapha.ui.common.dinhDangNgay
 import com.example.my_app_giapha.ui.common.dinhDangNgayGio
 import com.example.my_app_giapha.ui.common.baoLoi
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * GD-22 — Chi tiết tài khoản (AdminApp): xem thông tin, các không gian đang tham gia, cấm / gỡ cấm.
@@ -43,9 +46,11 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityChiTietTaiKhoanBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
     private var idTaiKhoan = 0
     private var daCoDuLieu = false
+    private var jobTai: Job? = null
+    private var dangXuLy = false                 // đang cấm / gỡ cấm: không nhận bấm lần hai
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,13 +69,16 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
 
     private fun tai() {
         if (!daCoDuLieu) b.stateView.showLoading()
-        when (val r = repo.chiTietTaiKhoan(idTaiKhoan)) {
-            is Kq.Loi -> {
-                daCoDuLieu = false
-                b.actionBar.visibility = View.GONE
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // onResume liên tiếp, tải lại sau cấm / gỡ cấm: chỉ giữ lần mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.chiTietTaiKhoan(idTaiKhoan)) {
+                is Kq.Loi -> {
+                    daCoDuLieu = false
+                    b.actionBar.visibility = View.GONE
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
     }
 
@@ -122,6 +130,7 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
             return
         }
         b.actionBar.visibility = View.VISIBLE
+        b.btnAction.isEnabled = !dangXuLy
         if (khoa) {
             b.btnAction.text = "Gỡ cấm"
             b.btnAction.setIconResource(R.drawable.bieutuong_mo_khoa)
@@ -155,7 +164,7 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
             title = "Cấm tài khoản $ten?",
             message = "Tài khoản này sẽ không thể đăng nhập vào ứng dụng, ở mọi Không gian đang tham gia.",
             destructive = true
-        ) { xuLy(repo.camTaiKhoan(idTaiKhoan), "Đã cấm tài khoản $ten") }
+        ) { xuLy("Đã cấm tài khoản $ten") { kho.camTaiKhoan(idTaiKhoan) } }
     }
 
     private fun hoiGoCam(ten: String) {
@@ -163,15 +172,26 @@ class ChiTietTaiKhoanActivity : AppCompatActivity() {
             title = "Gỡ cấm tài khoản $ten?",
             message = "",
             destructive = false, showIcon = false
-        ) { xuLy(repo.goCamTaiKhoan(idTaiKhoan), "Đã gỡ cấm tài khoản $ten") }
+        ) { xuLy("Đã gỡ cấm tài khoản $ten") { kho.goCamTaiKhoan(idTaiKhoan) } }
     }
 
-    private fun xuLy(r: Kq<Unit>, thanhCong: String) {
-        when (r) {
-            is Kq.Loi -> b.root.baoLoi(r.thongBao)
-            is Kq.Ok -> {
-                tai()
-                Snackbar.make(b.root, thanhCong, Snackbar.LENGTH_SHORT).show()
+    /** Nút khóa trong lúc chờ; thành công thì giữ khóa đến khi tải lại xong (hien() bật lại), lỗi thì bật ngay. */
+    private fun xuLy(thanhCong: String, thaoTac: suspend () -> Kq<Unit>) {
+        if (dangXuLy) return
+        dangXuLy = true
+        b.btnAction.isEnabled = false
+        lifecycleScope.launch {
+            val r = thaoTac()
+            dangXuLy = false
+            when (r) {
+                is Kq.Loi -> {
+                    b.btnAction.isEnabled = true
+                    b.root.baoLoi(r.thongBao)
+                }
+                is Kq.Ok -> {
+                    tai()
+                    Snackbar.make(b.root, thanhCong, Snackbar.LENGTH_SHORT).show()
+                }
             }
         }
     }

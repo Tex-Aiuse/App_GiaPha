@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.widget.TextViewCompat
 import androidx.fragment.app.Fragment
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.BoLocKhongGian
 import com.example.my_app_giapha.data.DongKhongGianHeThong
@@ -28,6 +29,8 @@ import com.example.my_app_giapha.ui.common.ganDinhDangSdt
 import com.example.my_app_giapha.ui.common.dinhDangSdt
 import com.example.my_app_giapha.ui.common.dinhDangNgay
 import java.time.LocalDate
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * GD-23 — Danh sách không gian toàn hệ thống (AdminApp). 20 dòng mỗi trang, mới tạo xếp trước.
@@ -39,10 +42,11 @@ class KhongGianHeThongFragment : Fragment() {
 
     private var _b: ActivityKhongGianHeThongBinding? = null
     private val b get() = _b!!
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
     private var trang = 1
     private var loc = BoLocKhongGian()
     private var daCoDuLieu = false
+    private var jobTai: Job? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _b = ActivityKhongGianHeThongBinding.inflate(inflater, container, false)
@@ -78,8 +82,10 @@ class KhongGianHeThongFragment : Fragment() {
 
         b.pagination.onPageChange = {
             trang = it
-            tai()
-            b.scroll.scrollTo(0, 0)
+            viewLifecycleOwner.lifecycleScope.launch {
+                tai().join()                          // đợi trang mới về rồi mới cuộn lên đầu
+                b.scroll.scrollTo(0, 0)
+            }
         }
         capNhatDaiLoc()
     }
@@ -89,15 +95,20 @@ class KhongGianHeThongFragment : Fragment() {
         tai()
     }
 
-    private fun tai() {
+    private fun tai(): Job {
         if (!daCoDuLieu) b.stateView.showLoading()
-        when (val r = repo.danhSachKhongGianHeThong(loc, trang)) {
-            is Kq.Loi -> {
-                daCoDuLieu = false
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // gõ tìm, đổi lọc, đổi trang, onResume: chỉ giữ lần tải mới nhất
+        val job = viewLifecycleOwner.lifecycleScope.launch {
+            when (val r = kho.danhSachKhongGianHeThong(loc, trang)) {
+                is Kq.Loi -> {
+                    daCoDuLieu = false
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
+        jobTai = job
+        return job
     }
 
     private fun hien(t: TrangKhongGianHeThong) {

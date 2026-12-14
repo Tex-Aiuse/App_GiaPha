@@ -3,6 +3,7 @@ package com.example.my_app_giapha.ui.admin
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.ChiTietKhongGianHeThong
 import com.example.my_app_giapha.data.Kq
@@ -18,6 +19,8 @@ import com.example.my_app_giapha.ui.common.datNhanBiChan
 import com.example.my_app_giapha.ui.common.datNhanVaiTro
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * GD-24 — Chi tiết không gian (AdminApp): xem thông tin, danh sách thành viên, cây gia phả (chỉ xem).
@@ -34,9 +37,10 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityChiTietKhongGianHeThongBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
     private var idKhongGian = 0
     private var daCoDuLieu = false
+    private var jobTai: Job? = null
     private var moRong = false
     private var duHienTai: ChiTietKhongGianHeThong? = null
 
@@ -71,14 +75,17 @@ class ChiTietKhongGianHeThongActivity : AppCompatActivity() {
 
     private fun tai() {
         if (!daCoDuLieu) b.stateView.showLoading()
-        when (val r = repo.chiTietKhongGianHeThong(idKhongGian)) {
-            is Kq.Loi -> {
-                daCoDuLieu = false
-                duHienTai = null
-                b.actionBar.visibility = View.GONE
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // onResume liên tiếp, bấm Thử lại: chỉ giữ lần tải mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.chiTietKhongGianHeThong(idKhongGian)) {
+                is Kq.Loi -> {
+                    daCoDuLieu = false
+                    duHienTai = null
+                    b.actionBar.visibility = View.GONE
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
     }
 

@@ -2,13 +2,12 @@ package com.example.my_app_giapha.ui.admin
 
 import android.content.Context
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
@@ -16,6 +15,8 @@ import com.example.my_app_giapha.databinding.ActivityXoaKhongGianHeThongBinding
 import com.example.my_app_giapha.ui.Routes
 import com.example.my_app_giapha.ui.common.lotLeDay
 import com.example.my_app_giapha.ui.common.datTieuDe
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * GD-25 — Xác nhận xóa không gian vi phạm (AdminApp). Bước cuối trước khi xóa vĩnh viễn.
@@ -31,8 +32,7 @@ class XoaKhongGianHeThongActivity : AppCompatActivity() {
         const val EXTRA_SO_THANH_VIEN = "soThanhVien"
         const val EXTRA_SO_O = "soO"
         private const val KEY_BUOC = "buoc"
-        private const val TRE_GIA_LAP_MS = 800L   // giả lập thời gian giao dịch nhiều bước
-        private const val TRE_VE_DANH_SACH_MS = 1200L
+        private const val TRE_VE_DANH_SACH_MS = 1200L   // cho người dùng kịp thấy dấu tick "Đã xóa" trước khi về danh sách
         private const val DA_MO = 1f
         private const val DA_KHOA = 0.4f
     }
@@ -40,8 +40,7 @@ class XoaKhongGianHeThongActivity : AppCompatActivity() {
     private enum class Buoc { NHAP, DANG_XOA, XONG, LOI }
 
     private lateinit var b: ActivityXoaKhongGianHeThongBinding
-    private val repo get() = DichVu.repository
-    private val handler = Handler(Looper.getMainLooper())
+    private val kho get() = DichVu.kho
     private var idKhongGian = 0
     private var buoc = Buoc.NHAP
 
@@ -86,11 +85,6 @@ class XoaKhongGianHeThongActivity : AppCompatActivity() {
         outState.putString(KEY_BUOC, buoc.name)
     }
 
-    override fun onDestroy() {
-        handler.removeCallbacksAndMessages(null)
-        super.onDestroy()
-    }
-
     private fun capNhatNut() {
         b.btnConfirm.isEnabled = (buoc == Buoc.NHAP || buoc == Buoc.LOI) && b.etReason.text.toString().isNotBlank()
     }
@@ -113,12 +107,12 @@ class XoaKhongGianHeThongActivity : AppCompatActivity() {
         b.tvOverlayDesc.text = "Quá trình này có thể mất vài giây. Vui lòng không đóng ứng dụng."
         b.overlay.visibility = View.VISIBLE
 
-        handler.postDelayed({
-            when (repo.xoaKhongGianHeThong(idKhongGian, lyDo)) {
+        lifecycleScope.launch {
+            when (kho.xoaKhongGianHeThong(idKhongGian, lyDo)) {
                 is Kq.Ok -> hienDaXoa()
                 is Kq.Loi -> hienLoi()
             }
-        }, TRE_GIA_LAP_MS)
+        }
     }
 
     private fun hienDaXoa() {
@@ -130,7 +124,10 @@ class XoaKhongGianHeThongActivity : AppCompatActivity() {
         b.tvOverlayTitle.text = "Đã xóa không gian"
         b.tvOverlayDesc.text = "Đang quay lại danh sách..."
         // Không gian không còn: về GD-23 và dọn các màn GD-24, GD-06 chồng phía sau
-        handler.postDelayed({ Routes.moDanhSachKhongGianHeThong(this) }, TRE_VE_DANH_SACH_MS)
+        lifecycleScope.launch {
+            delay(TRE_VE_DANH_SACH_MS)
+            Routes.moDanhSachKhongGianHeThong(this@XoaKhongGianHeThongActivity)
+        }
     }
 
     /** Lỗi: dữ liệu chưa đổi. Giữ nguyên lý do đã nhập, đổi nút thành "Thử lại". */
