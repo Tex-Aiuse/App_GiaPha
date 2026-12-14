@@ -13,6 +13,9 @@ import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import androidx.core.content.ContextCompat
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.ChiTietO
@@ -56,7 +59,8 @@ class PersonDetailActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityPersonDetailBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
+    private var jobTai: Job? = null
     private var idKhongGian = 0
     private var idO = 0
     private var daCoDuLieu = false
@@ -90,12 +94,15 @@ class PersonDetailActivity : AppCompatActivity() {
 
     private fun tai() {
         if (!daCoDuLieu) b.stateView.showLoading()
-        when (val r = repo.chiTietO(idO)) {
-            is Kq.Loi -> {
-                daCoDuLieu = false
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // tải chồng nhau: chỉ giữ lần mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.chiTietO(idO)) {
+                is Kq.Loi -> {
+                    daCoDuLieu = false
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
     }
 
@@ -231,7 +238,11 @@ class PersonDetailActivity : AppCompatActivity() {
             "Hủy xác nhận tử vong?",
             "${o.hoTen} sẽ được đánh dấu là còn sống và ngày mất sẽ bị xóa.",
             "Đồng ý", destructive = false
-        ) { thucHien(repo.datTuVong(o.idOThanhVien, conSong = true, ngayMat = null), "Đã hủy xác nhận tử vong") }
+        ) {
+            lifecycleScope.launch {
+                thucHien(kho.datTuVong(o.idOThanhVien, conSong = true, ngayMat = null), "Đã hủy xác nhận tử vong")
+            }
+        }
     }
 
     private fun hoiTruongToc(o: OThanhVien) {
@@ -241,7 +252,11 @@ class PersonDetailActivity : AppCompatActivity() {
             if (gan) "${o.hoTen} sẽ được đánh dấu Trưởng tộc trên cây."
             else "${o.hoTen} sẽ không còn là Trưởng tộc.",
             if (gan) "Gán" else "Thu hồi", destructive = false
-        ) { thucHien(repo.datTruongToc(o.idOThanhVien, gan), if (gan) "Đã gán danh hiệu" else "Đã thu hồi danh hiệu") }
+        ) {
+            lifecycleScope.launch {
+                thucHien(kho.datTruongToc(o.idOThanhVien, gan), if (gan) "Đã gán danh hiệu" else "Đã thu hồi danh hiệu")
+            }
+        }
     }
 
     private fun thucHien(r: Kq<OThanhVien>, thanhCong: String) {
@@ -255,16 +270,20 @@ class PersonDetailActivity : AppCompatActivity() {
 
     /** Tính tác động trước, rồi hỏi xác nhận bằng hộp cảnh báo đỏ. */
     private fun hoiXoa(o: OThanhVien) {
-        when (val r = repo.xemTruocXoaO(o.idOThanhVien)) {
-            is Kq.Loi -> b.root.baoLoi(r.thongBao)
-            is Kq.Ok -> hienHopXacNhan("Xóa ${o.hoTen}?", noiDungXoa(r.giaTri), "Xóa") { xoa(o) }
+        lifecycleScope.launch {
+            when (val r = kho.xemTruocXoaO(o.idOThanhVien)) {
+                is Kq.Loi -> b.root.baoLoi(r.thongBao)
+                is Kq.Ok -> hienHopXacNhan("Xóa ${o.hoTen}?", noiDungXoa(r.giaTri), "Xóa") { xoa(o) }
+            }
         }
     }
 
     private fun xoa(o: OThanhVien) {
-        when (val r = repo.xoaO(o.idOThanhVien)) {
-            is Kq.Loi -> b.root.baoLoi(r.thongBao)
-            is Kq.Ok -> Routes.veCay(this, idKhongGian)   // xóa xong quay về GD-06, cây tự tải lại
+        lifecycleScope.launch {
+            when (val r = kho.xoaO(o.idOThanhVien)) {
+                is Kq.Loi -> b.root.baoLoi(r.thongBao)
+                is Kq.Ok -> Routes.veCay(this@PersonDetailActivity, idKhongGian)   // xóa xong quay về GD-06, cây tự tải lại
+            }
         }
     }
 
@@ -308,9 +327,15 @@ class PersonDetailActivity : AppCompatActivity() {
         }
         d.btnCancel.setOnClickListener { dialog.dismiss() }
         d.btnConfirm.setOnClickListener {
-            when (val r = repo.datTuVong(o.idOThanhVien, conSong = false, ngayMat = chon)) {
-                is Kq.Loi -> { d.tvError.hienChuLoi(r.thongBao) }
-                is Kq.Ok -> { dialog.dismiss(); tai(); Snackbar.make(b.root, "Đã xác nhận tử vong", Snackbar.LENGTH_SHORT).show() }
+            d.btnConfirm.isEnabled = false            // chống bấm đúp trong lúc chờ
+            lifecycleScope.launch {
+                when (val r = kho.datTuVong(o.idOThanhVien, conSong = false, ngayMat = chon)) {
+                    is Kq.Loi -> {
+                        d.btnConfirm.isEnabled = true
+                        d.tvError.hienChuLoi(r.thongBao)
+                    }
+                    is Kq.Ok -> { dialog.dismiss(); tai(); Snackbar.make(b.root, "Đã xác nhận tử vong", Snackbar.LENGTH_SHORT).show() }
+                }
             }
         }
         dialog.show()

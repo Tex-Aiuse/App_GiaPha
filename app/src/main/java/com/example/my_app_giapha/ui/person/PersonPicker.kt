@@ -7,6 +7,9 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.ChaMeChon
 import com.example.my_app_giapha.data.KetQuaTim
@@ -25,6 +28,7 @@ import com.example.my_app_giapha.ui.common.datNgay
  * cheDoCon = true: hiện Loại quan hệ + Ngày xác lập. false (vợ/chồng): hiện Ngày cưới + Thứ tự hôn nhân.
  * loaiTru: id người đã được chọn ở khối khác, không hiện lại trong kết quả.
  * khiDoi: gọi khi chọn hoặc bỏ chọn người.
+ * scope: phạm vi coroutine của màn hình (lifecycleScope); timKiem là hàm suspend chạy trong đó.
  * Chọn xong: ô tìm và danh sách kết quả thu lại, chỉ còn một dòng người đã chọn kèm "Đổi người".
  * Người đã chọn chỉ mất khi bấm "Đổi người", không mất khi gõ hay xóa chữ.
  */
@@ -32,7 +36,8 @@ class PersonPicker(
     private val b: ViewPersonPickerBinding,
     private val cheDoCon: Boolean,
     goiY: String,
-    private val timKiem: (String) -> List<KetQuaTim>,
+    private val scope: CoroutineScope,
+    private val timKiem: suspend (String) -> List<KetQuaTim>,
     private val loaiTru: () -> Int?,
     private val chonNgay: (LocalDate?, (LocalDate) -> Unit) -> Unit,
     private val khiDoi: () -> Unit
@@ -44,6 +49,7 @@ class PersonPicker(
     private var chon: KetQuaTim? = null
     private var loai = LoaiQuanHe.RUOT
     private var ngay: LocalDate? = null
+    private var jobTim: Job? = null
 
     val root: View get() = b.root
     val daChon: Boolean get() = chon != null
@@ -81,14 +87,20 @@ class PersonPicker(
     private fun tim(q: String) {
         hienLoi(false)
         b.emptyBox.visibility = View.GONE
-        ketQua = if (q.isBlank()) emptyList()
-        else {
-            val bo = loaiTru()
-            timKiem(q.trim()).filter { it.idO != bo }
+        jobTim?.cancel()                              // gõ nhanh: chỉ giữ lần tìm mới nhất
+        if (q.isBlank()) {
+            ketQua = emptyList()
+            ve()
+            capNhatNhom()
+            return
         }
-        if (q.isNotBlank() && ketQua.isEmpty()) b.emptyBox.visibility = View.VISIBLE
-        ve()
-        capNhatNhom()
+        jobTim = scope.launch {
+            val bo = loaiTru()
+            ketQua = timKiem(q.trim()).filter { it.idO != bo }
+            if (ketQua.isEmpty()) b.emptyBox.visibility = View.VISIBLE
+            ve()
+            capNhatNhom()
+        }
     }
 
     private fun ve() {
@@ -116,6 +128,7 @@ class PersonPicker(
     }
 
     private fun chonNguoi(kq: KetQuaTim) {
+        jobTim?.cancel()                              // bỏ lần tìm đang chờ
         chon = kq
         hienLoi(false)
         if (!cheDoCon) b.etOrder.setText((kq.soHonNhan + 1).toString())   // gợi ý thứ tự tiếp theo

@@ -8,6 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.FormO
 import com.example.my_app_giapha.data.Kq
@@ -26,6 +27,7 @@ import com.example.my_app_giapha.databinding.ViewPersonPickerBinding
 import com.example.my_app_giapha.ui.common.dinhDangNgay
 import com.example.my_app_giapha.ui.common.datNgay
 import com.example.my_app_giapha.ui.common.baoLoi
+import kotlinx.coroutines.launch
 
 /**
  * GD-07 — Thêm/Sửa Ô thành viên. Chỉ Admin, Quản lý.
@@ -42,7 +44,7 @@ class PersonFormActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityPersonFormBinding
     private lateinit var btnSave: TextView
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
 
     private var idKhongGian = 0
     private var idO = 0
@@ -59,12 +61,14 @@ class PersonFormActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         idO = intent.getIntExtra(EXTRA_ID_O, 0)
-        if (!cheDoSua && repo.vaiTroCuaToi(idKhongGian)?.vaiTro?.laQuanTri != true) {
-            finish(); return
-        }
 
         b = ActivityPersonFormBinding.inflate(layoutInflater)
         setContentView(b.root)
+        if (!cheDoSua) {
+            lifecycleScope.launch {
+                if (kho.vaiTroCuaToi(idKhongGian)?.vaiTro?.laQuanTri != true) finish()
+            }
+        }
         b.appBar.datTieuDe(this, if (cheDoSua) "Sửa thông tin" else "Thêm thành viên")
         btnSave = b.appBar.datChuHanhDong(this, "Lưu") { luu() }
         b.scroll.lotLeDay()
@@ -134,7 +138,11 @@ class PersonFormActivity : AppCompatActivity() {
 
     /** Chế độ Sửa: đổ dữ liệu có sẵn vào form. */
     private fun nap() {
-        when (val r = repo.chiTietO(idO)) {
+        lifecycleScope.launch { napTuKho() }
+    }
+
+    private suspend fun napTuKho() {
+        when (val r = kho.chiTietO(idO)) {
             is Kq.Loi -> {
                 Toast.makeText(this, r.thongBao, Toast.LENGTH_LONG).show()
                 finish()
@@ -195,22 +203,29 @@ class PersonFormActivity : AppCompatActivity() {
             ngayMat = if (conSong) null else ngayMat
         )
         val idTkGan = intent.getIntExtra(EXTRA_ID_TAI_KHOAN_GAN, 0)
-        val ketQua = when {
-            cheDoSua -> repo.suaO(idO, f)
-            idTkGan != 0 -> repo.themOVaGan(idKhongGian, f, quanHe, idTkGan)
-            else -> repo.themO(idKhongGian, f, quanHe)
-        }
-        when (val r = ketQua) {
-            is Kq.Loi -> b.root.baoLoi(r.thongBao)
-            is Kq.Ok -> {
-                val tb = when {
-                    cheDoSua -> "Đã lưu thay đổi"
-                    idTkGan != 0 -> "Đã thêm thành viên và gán Ô"
-                    else -> "Đã thêm thành viên"
+        btnSave.isEnabled = false                     // chống bấm đúp trong lúc chờ
+        btnSave.alpha = 0.5f
+        lifecycleScope.launch {
+            val ketQua = when {
+                cheDoSua -> kho.suaO(idO, f)
+                idTkGan != 0 -> kho.themOVaGan(idKhongGian, f, quanHe, idTkGan)
+                else -> kho.themO(idKhongGian, f, quanHe)
+            }
+            when (val r = ketQua) {
+                is Kq.Loi -> {
+                    capNhatNutLuu()
+                    b.root.baoLoi(r.thongBao)
                 }
-                Toast.makeText(this, tb, Toast.LENGTH_SHORT).show()
-                setResult(RESULT_OK)
-                finish()
+                is Kq.Ok -> {
+                    val tb = when {
+                        cheDoSua -> "Đã lưu thay đổi"
+                        idTkGan != 0 -> "Đã thêm thành viên và gán Ô"
+                        else -> "Đã thêm thành viên"
+                    }
+                    Toast.makeText(this@PersonFormActivity, tb, Toast.LENGTH_SHORT).show()
+                    setResult(RESULT_OK)
+                    finish()
+                }
             }
         }
     }
@@ -287,8 +302,9 @@ class PersonFormActivity : AppCompatActivity() {
             b = pb,
             cheDoCon = cheDoCon,
             goiY = goiY,
+            scope = lifecycleScope,
             timKiem = { q ->
-                when (val r = repo.timO(idKhongGian, q)) {
+                when (val r = kho.timO(idKhongGian, q)) {
                     is Kq.Ok -> r.giaTri
                     is Kq.Loi -> emptyList()
                 }
