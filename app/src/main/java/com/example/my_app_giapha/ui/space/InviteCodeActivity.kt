@@ -13,6 +13,8 @@ import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
@@ -23,6 +25,7 @@ import com.example.my_app_giapha.ui.common.datTieuDe
 import java.time.Duration
 import java.time.ZoneId
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 /**
  * GD-16 — Tạo mã mời cho khách xem tạm. Admin, Quản lý, Thành viên, Thành viên hờ (không phải Khách tạm).
@@ -38,8 +41,10 @@ class InviteCodeActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityInviteCodeBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
     private var idKhongGian = 0
+
+    private var daDuyetQuyen = false   // đã kiểm tra xong quyền: chưa xong thì chưa cho tạo mã
 
     private var ma: String? = null
     private var hetHanMs = 0L        // giờ hết hạn (epoch millis)
@@ -51,9 +56,6 @@ class InviteCodeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
-        val vt = repo.vaiTroCuaToi(idKhongGian)?.vaiTro
-        if (vt == null || vt == VaiTro.KHACH_TAM) { finish(); return }
-
         b = ActivityInviteCodeBinding.inflate(layoutInflater)
         setContentView(b.root)
         b.appBar.datTieuDe(this, "Mã mời")
@@ -62,6 +64,7 @@ class InviteCodeActivity : AppCompatActivity() {
         b.appBar.btnBack.contentDescription = "Đóng"
         b.scroll.lotLeDay()
         b.ringExpired.progress = 0f
+        b.btnCreate.isEnabled = false             // chờ kiểm tra quyền xong mới cho tạo
 
         b.btnCreate.setOnClickListener { tao() }
         b.btnCreateAgain.setOnClickListener { tao() }
@@ -74,6 +77,20 @@ class InviteCodeActivity : AppCompatActivity() {
             hetHanMs = savedInstanceState.getLong(KEY_HET_HAN)
             tongMs = savedInstanceState.getLong(KEY_TONG, 1L)
             hienMa()
+        }
+        kiemTraQuyen()
+    }
+
+    /** Khách tạm (hoặc không còn trong không gian) thì đóng màn. */
+    private fun kiemTraQuyen() {
+        lifecycleScope.launch {
+            val vt = kho.vaiTroCuaToi(idKhongGian)?.vaiTro
+            if (vt == null || vt == VaiTro.KHACH_TAM) {
+                finish()
+                return@launch
+            }
+            daDuyetQuyen = true
+            b.btnCreate.isEnabled = true
         }
     }
 
@@ -99,21 +116,25 @@ class InviteCodeActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ tạo mã
 
     private fun tao() {
+        if (!daDuyetQuyen) return
         dongNutTao(true)
-        when (val r = repo.taoMaMoi(idKhongGian)) {
-            is Kq.Loi -> {
-                dongNutTao(false)
-                b.stateView.showError(r.thongBao) { b.stateView.hide(); tao() }
-            }
-            is Kq.Ok -> {
-                dongNutTao(false)
-                b.stateView.hide()
-                val c = r.giaTri
-                ma = c.ma
-                hetHanMs = c.ngayHetHan.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-                tongMs = maxOf(1L, Duration.between(c.ngayTao, c.ngayHetHan).toMillis())
-                hienMa()
-                nhip()
+        lifecycleScope.launch {
+            when (val r = kho.taoMaMoi(idKhongGian)) {
+                is Kq.Loi -> {
+                    dongNutTao(false)
+                    b.stateView.showError(r.thongBao) { b.stateView.hide(); tao() }
+                }
+                is Kq.Ok -> {
+                    dongNutTao(false)
+                    b.stateView.hide()
+                    val c = r.giaTri
+                    ma = c.ma
+                    hetHanMs = c.ngayHetHan.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                    tongMs = maxOf(1L, Duration.between(c.ngayTao, c.ngayHetHan).toMillis())
+                    hienMa()
+                    // Đang thu app thì chưa chạy nhịp đếm; onStart sẽ chạy khi mở lại
+                    if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) nhip()
+                }
             }
         }
     }

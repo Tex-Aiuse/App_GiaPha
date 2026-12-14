@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.KetQuaTimSdt
@@ -19,6 +20,8 @@ import com.example.my_app_giapha.ui.common.dinhDangSdt
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.baoLoi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * GD-15 — Mời một tài khoản đã có vào không gian bằng số điện thoại, vai trò Thành viên hờ. Chỉ Admin, Quản lý.
@@ -31,13 +34,14 @@ class InviteMemberActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityInviteMemberBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
     private var idKhongGian = 0
+    private var jobTim: Job? = null
+    private var dangMoi = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
-        if (repo.vaiTroCuaToi(idKhongGian)?.vaiTro?.laQuanTri != true) { finish(); return }
 
         b = ActivityInviteMemberBinding.inflate(layoutInflater)
         setContentView(b.root)
@@ -52,34 +56,55 @@ class InviteMemberActivity : AppCompatActivity() {
         b.etPhone.ganDinhDangSdt { digits -> khiDoiSo(digits) }
         b.ivClear.setOnClickListener { b.etPhone.setText("") }
 
-        // Mở màn là gõ được ngay, như thiết kế
-        b.etPhone.requestFocus()
-        b.etPhone.post {
-            WindowCompat.getInsetsController(window, b.etPhone).show(WindowInsetsCompat.Type.ime())
+        b.etPhone.isEnabled = false                   // chờ kiểm tra quyền xong mới cho gõ
+        kiemTraQuyen()
+    }
+
+    /** Chỉ Admin, Quản lý. Không đủ quyền thì đóng màn; đủ quyền thì mở màn là gõ được ngay, như thiết kế. */
+    private fun kiemTraQuyen() {
+        lifecycleScope.launch {
+            if (kho.vaiTroCuaToi(idKhongGian)?.vaiTro?.laQuanTri != true) {
+                finish()
+                return@launch
+            }
+            b.etPhone.isEnabled = true
+            b.etPhone.requestFocus()
+            b.etPhone.post {
+                WindowCompat.getInsetsController(window, b.etPhone).show(WindowInsetsCompat.Type.ime())
+            }
         }
     }
 
     private fun khiDoiSo(digits: String) {
         b.ivClear.visibility = if (digits.isEmpty()) View.GONE else View.VISIBLE
         loi(null)
-        if (digits.length < 10) hienNhom(b.groupDefault) else tim(digits)
+        if (digits.length < 10) {
+            jobTim?.cancel()                          // số đã đổi: bỏ kết quả của lần tìm cũ
+            b.stateView.hide()
+            hienNhom(b.groupDefault)
+        } else {
+            tim(digits)
+        }
     }
 
     private fun tim(digits: String) {
         b.stateView.showLoading()
-        when (val r = repo.timTaiKhoanTheoSdt(idKhongGian, digits)) {
-            is Kq.Loi -> {
-                if (r.loi == LoiApp.DU_LIEU_KHONG_HOP_LE) {
-                    b.stateView.hide()
-                    hienNhom(b.groupDefault)
-                    loi(r.thongBao)
-                } else {
-                    b.stateView.showError(r.thongBao) { tim(digits) }
+        jobTim?.cancel()                              // số đổi trong lúc chờ: chỉ giữ lần tìm mới nhất
+        jobTim = lifecycleScope.launch {
+            when (val r = kho.timTaiKhoanTheoSdt(idKhongGian, digits)) {
+                is Kq.Loi -> {
+                    if (r.loi == LoiApp.DU_LIEU_KHONG_HOP_LE) {
+                        b.stateView.hide()
+                        hienNhom(b.groupDefault)
+                        loi(r.thongBao)
+                    } else {
+                        b.stateView.showError(r.thongBao) { tim(digits) }
+                    }
                 }
-            }
-            is Kq.Ok -> {
-                b.stateView.hide()
-                hienKetQua(r.giaTri)
+                is Kq.Ok -> {
+                    b.stateView.hide()
+                    hienKetQua(r.giaTri)
+                }
             }
         }
     }
@@ -95,8 +120,8 @@ class InviteMemberActivity : AppCompatActivity() {
         if (vt == null) {
             b.noteJoined.visibility = View.GONE
             b.btnInvite.visibility = View.VISIBLE
-            b.btnInvite.isEnabled = true
-            b.btnInvite.text = "Mời"
+            b.btnInvite.isEnabled = !dangMoi          // đang mời dở thì đừng bật lại
+            b.btnInvite.text = if (dangMoi) "Đang mời..." else "Mời"
             b.btnInvite.setOnClickListener { moi(k) }
         } else {
             b.btnInvite.visibility = View.GONE
@@ -107,17 +132,22 @@ class InviteMemberActivity : AppCompatActivity() {
     }
 
     private fun moi(k: KetQuaTimSdt) {
+        if (dangMoi) return
+        dangMoi = true
         b.btnInvite.isEnabled = false
         b.btnInvite.text = "Đang mời..."
-        when (val r = repo.moiTrucTiep(idKhongGian, k.idTaiKhoan)) {
-            is Kq.Loi -> {
-                b.btnInvite.isEnabled = true
-                b.btnInvite.text = "Mời"
-                b.root.baoLoi(r.thongBao)
-            }
-            is Kq.Ok -> {
-                Toast.makeText(this, "Đã mời ${k.tenHienThi} làm Thành viên hờ", Toast.LENGTH_SHORT).show()
-                finish()
+        lifecycleScope.launch {
+            when (val r = kho.moiTrucTiep(idKhongGian, k.idTaiKhoan)) {
+                is Kq.Loi -> {
+                    dangMoi = false
+                    b.btnInvite.isEnabled = true
+                    b.btnInvite.text = "Mời"
+                    b.root.baoLoi(r.thongBao)
+                }
+                is Kq.Ok -> {
+                    Toast.makeText(this@InviteMemberActivity, "Đã mời ${k.tenHienThi} làm Thành viên hờ", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
             }
         }
     }

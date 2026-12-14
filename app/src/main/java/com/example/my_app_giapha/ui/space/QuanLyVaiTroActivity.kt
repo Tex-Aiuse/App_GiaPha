@@ -13,6 +13,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.DanhSachThanhVien
 import com.example.my_app_giapha.data.DongThanhVien
@@ -31,6 +32,8 @@ import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.example.my_app_giapha.ui.common.baoLoi
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * GD-19 — Quản lý vai trò và chặn thành viên. Chỉ Admin.
@@ -46,9 +49,11 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityQuanLyVaiTroBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
     private var idKhongGian = 0
     private var daCoDuLieu = false
+    private var jobTai: Job? = null
+    private var dangXuLy = false                 // đang cấp/hạ quyền, chặn, gỡ chặn: không nhận thao tác thứ hai
     private var tatCa: List<DongThanhVien> = emptyList()
     private var idDangChon: Int? = null          // dòng đang có hộp thoại mở: viền nâu
 
@@ -74,12 +79,15 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
 
     private fun tai() {
         if (!daCoDuLieu) b.stateView.showLoading()
-        when (val r = repo.danhSachThanhVien(idKhongGian)) {
-            is Kq.Loi -> {
-                daCoDuLieu = false
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // onResume liên tiếp, tải lại sau thao tác: chỉ giữ lần mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.danhSachThanhVien(idKhongGian)) {
+                is Kq.Loi -> {
+                    daCoDuLieu = false
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
     }
 
@@ -170,6 +178,7 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
     }
 
     private fun hoiCapQuyen(m: DongThanhVien) {
+        if (dangXuLy) return
         danhDau(m)
         hienHopXacNhan(
             title = "Cấp quyền Quản lý cho ${m.tenHienThi}?",
@@ -177,11 +186,12 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
             destructive = false, showIcon = false,
             onCancel = { boDanhDau() }
         ) {
-            xuLy(repo.capQuanLy(idKhongGian, m.idTaiKhoan), "Đã cấp quyền Quản lý cho ${m.tenHienThi}")
+            xuLy("Đã cấp quyền Quản lý cho ${m.tenHienThi}") { kho.capQuanLy(idKhongGian, m.idTaiKhoan) }
         }
     }
 
     private fun hoiHaQuyen(m: DongThanhVien) {
+        if (dangXuLy) return
         danhDau(m)
         hienHopXacNhan(
             title = "Hạ ${m.tenHienThi} xuống Thành viên?",
@@ -189,11 +199,12 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
             destructive = false, showIcon = false,
             onCancel = { boDanhDau() }
         ) {
-            xuLy(repo.haXuongThanhVien(idKhongGian, m.idTaiKhoan), "Đã hạ ${m.tenHienThi} xuống Thành viên")
+            xuLy("Đã hạ ${m.tenHienThi} xuống Thành viên") { kho.haXuongThanhVien(idKhongGian, m.idTaiKhoan) }
         }
     }
 
     private fun hoiGoChan(m: DongThanhVien) {
+        if (dangXuLy) return
         danhDau(m)
         hienHopXacNhan(
             title = "Gỡ chặn ${m.tenHienThi}?",
@@ -201,12 +212,13 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
             destructive = false, showIcon = false,
             onCancel = { boDanhDau() }
         ) {
-            xuLy(repo.goChan(idKhongGian, m.idTaiKhoan), "Đã gỡ chặn ${m.tenHienThi}")
+            xuLy("Đã gỡ chặn ${m.tenHienThi}") { kho.goChan(idKhongGian, m.idTaiKhoan) }
         }
     }
 
     /** Hộp chặn có ô lý do (tùy chọn); nút Xác nhận luôn bật. */
     private fun hopChan(m: DongThanhVien) {
+        if (dangXuLy) return
         danhDau(m)
         val d = DialogBlockMemberBinding.inflate(LayoutInflater.from(this))
         d.tvTitle.text = "Chặn ${m.tenHienThi} khỏi không gian này?"
@@ -215,8 +227,9 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
         d.btnCancel.setOnClickListener { dialog.dismiss() }
         d.btnConfirm.setOnClickListener {
             daXacNhan = true
+            val lyDo = d.etReason.text.toString()
             dialog.dismiss()
-            xuLy(repo.chanThanhVien(idKhongGian, m.idTaiKhoan, d.etReason.text.toString()), "Đã chặn ${m.tenHienThi}")
+            xuLy("Đã chặn ${m.tenHienThi}") { kho.chanThanhVien(idKhongGian, m.idTaiKhoan, lyDo) }
         }
         dialog.setOnDismissListener { if (!daXacNhan) boDanhDau() }
         dialog.show()
@@ -228,16 +241,23 @@ class QuanLyVaiTroActivity : AppCompatActivity() {
         }
     }
 
-    private fun xuLy(r: Kq<Unit>, thanhCong: String) {
-        idDangChon = null
-        when (r) {
-            is Kq.Loi -> {
-                ve()
-                b.root.baoLoi(r.thongBao)
-            }
-            is Kq.Ok -> {
-                tai()
-                Snackbar.make(b.root, thanhCong, Snackbar.LENGTH_SHORT).show()
+    /** Chạy một thao tác lên thành viên. Trong lúc chờ, dòng vẫn giữ viền nâu và các nút khác không nhận bấm. */
+    private fun xuLy(thanhCong: String, thaoTac: suspend () -> Kq<Unit>) {
+        if (dangXuLy) return
+        dangXuLy = true
+        lifecycleScope.launch {
+            val r = thaoTac()
+            dangXuLy = false
+            idDangChon = null
+            when (r) {
+                is Kq.Loi -> {
+                    ve()
+                    b.root.baoLoi(r.thongBao)
+                }
+                is Kq.Ok -> {
+                    tai()
+                    Snackbar.make(b.root, thanhCong, Snackbar.LENGTH_SHORT).show()
+                }
             }
         }
     }

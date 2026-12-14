@@ -3,14 +3,13 @@ package com.example.my_app_giapha.ui.space
 import android.app.Activity
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.KetQuaTim
 import com.example.my_app_giapha.data.Kq
@@ -23,6 +22,8 @@ import com.example.my_app_giapha.ui.Routes
 import com.example.my_app_giapha.ui.common.lotLeDay
 import com.example.my_app_giapha.ui.common.hienCuaO
 import com.example.my_app_giapha.ui.common.datTieuDe
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * GD-17 — Gán Ô cho Thành viên hờ. Chỉ Admin, Quản lý. Vào từ nút "Gán Ô" ở GD-14.
@@ -36,17 +37,17 @@ class GanOActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_ID_KHONG_GIAN = "idKhongGian"
         const val EXTRA_ID_TAI_KHOAN = "idTaiKhoan"
-        private const val TRE_GIA_LAP_MS = 600L   // giả lập thời gian gọi mạng để thấy trạng thái "Đang gán..."
     }
 
     private lateinit var b: ActivityGanOBinding
-    private val repo get() = DichVu.repository
-    private val handler = Handler(Looper.getMainLooper())
+    private val kho get() = DichVu.kho
     private val d get() = resources.displayMetrics.density
 
     private var idKhongGian = 0
     private var idTaiKhoan = 0
     private var tenHo = ""
+    private var daDuyet = false              // đã kiểm tra xong quyền và tài khoản: chưa xong thì chưa cho chọn
+    private var jobTim: Job? = null
 
     private var daChonNhanh = false          // đã bấm "Chọn Ô có sẵn"
     private var dangGan = false
@@ -65,35 +66,41 @@ class GanOActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
         idTaiKhoan = intent.getIntExtra(EXTRA_ID_TAI_KHOAN, 0)
-        if (repo.vaiTroCuaToi(idKhongGian)?.vaiTro?.laQuanTri != true) { finish(); return }
-
-        // Tên hiển thị của Thành viên hờ, và chắc chắn họ vẫn là hờ chưa có Ô
-        val ds = repo.danhSachThanhVien(idKhongGian)
-        val dong = (ds as? Kq.Ok)?.giaTri?.thanhVien?.firstOrNull { it.idTaiKhoan == idTaiKhoan }
-        if (dong == null || dong.vaiTro != VaiTro.THANH_VIEN_HO || dong.idO != null) {
-            Toast.makeText(this, "Tài khoản này không còn là Thành viên hờ chưa có Ô", Toast.LENGTH_LONG).show()
-            finish(); return
-        }
-        tenHo = dong.tenHienThi
 
         b = ActivityGanOBinding.inflate(layoutInflater)
         setContentView(b.root)
-        b.appBar.datTieuDe(this, "Gán Ô — $tenHo")
+        b.appBar.datTieuDe(this, "Gán Ô")             // thêm tên Thành viên hờ sau khi kiểm tra xong (xem nap)
         b.bottomBar.lotLeDay()
-        b.tvIntro.text = "Chọn Ô đại diện cho $tenHo trên cây gia phả, hoặc tạo Ô mới nếu chưa có."
 
-        b.cardChon.setOnClickListener { if (!dangGan) chonNhanhCoSan() }
+        b.cardChon.setOnClickListener { if (daDuyet && !dangGan) chonNhanhCoSan() }
         b.cardTao.setOnClickListener {
-            if (!dangGan) moForm.launch(Routes.intentThemOVaGan(this, idKhongGian, idTaiKhoan))
+            if (daDuyet && !dangGan) moForm.launch(Routes.intentThemOVaGan(this, idKhongGian, idTaiKhoan))
         }
         b.etSearch.doAfterTextChanged { tim(it?.toString().orEmpty()) }
         b.btnConfirm.setOnClickListener { xacNhanGan() }
         veTheLuaChon()
+        nap()
     }
 
-    override fun onDestroy() {
-        handler.removeCallbacksAndMessages(null)
-        super.onDestroy()
+    /** Kiểm tra quyền, lấy tên Thành viên hờ và chắc chắn họ vẫn là hờ chưa có Ô; không đúng thì đóng màn. */
+    private fun nap() {
+        lifecycleScope.launch {
+            if (kho.vaiTroCuaToi(idKhongGian)?.vaiTro?.laQuanTri != true) {
+                finish()
+                return@launch
+            }
+            val ds = kho.danhSachThanhVien(idKhongGian)
+            val dong = (ds as? Kq.Ok)?.giaTri?.thanhVien?.firstOrNull { it.idTaiKhoan == idTaiKhoan }
+            if (dong == null || dong.vaiTro != VaiTro.THANH_VIEN_HO || dong.idO != null) {
+                Toast.makeText(this@GanOActivity, "Tài khoản này không còn là Thành viên hờ chưa có Ô", Toast.LENGTH_LONG).show()
+                finish()
+                return@launch
+            }
+            tenHo = dong.tenHienThi
+            b.appBar.tvTitle.text = "Gán Ô — $tenHo"
+            b.tvIntro.text = "Chọn Ô đại diện cho $tenHo trên cây gia phả, hoặc tạo Ô mới nếu chưa có."
+            daDuyet = true
+        }
     }
 
     // ------------------------------------------------------------------ nhánh "Chọn Ô có sẵn"
@@ -118,16 +125,21 @@ class GanOActivity : AppCompatActivity() {
 
     /** Tìm theo từ khóa trong ô tìm; từ khóa trống thì không hiện gì. */
     private fun timVaVe(q: String) {
+        jobTim?.cancel()                              // gõ nhanh: bỏ kết quả của lần tìm cũ
         ketQua = emptyList()
-        var khongThay = false
-        if (q.isNotBlank()) {
-            when (val r = repo.timOChuaGan(idKhongGian, q.trim())) {
-                is Kq.Loi -> { hienLoi(r.thongBao) }
-                is Kq.Ok -> { ketQua = r.giaTri; khongThay = r.giaTri.isEmpty() }
+        b.emptyBox.visibility = View.GONE
+        veKetQua()
+        if (q.isBlank()) return
+        jobTim = lifecycleScope.launch {
+            when (val r = kho.timOChuaGan(idKhongGian, q.trim())) {
+                is Kq.Loi -> hienLoi(r.thongBao)
+                is Kq.Ok -> {
+                    ketQua = r.giaTri
+                    b.emptyBox.visibility = if (r.giaTri.isEmpty()) View.VISIBLE else View.GONE
+                    veKetQua()
+                }
             }
         }
-        b.emptyBox.visibility = if (khongThay) View.VISIBLE else View.GONE
-        veKetQua()
     }
 
     private fun veKetQua() {
@@ -164,10 +176,10 @@ class GanOActivity : AppCompatActivity() {
         if (dangGan) return
         anLoi()
         datDangGan(true)
-        handler.postDelayed({
-            when (val r = repo.ganO(idKhongGian, idTaiKhoan, o.idO)) {
+        lifecycleScope.launch {
+            when (val r = kho.ganO(idKhongGian, idTaiKhoan, o.idO)) {
                 is Kq.Ok -> {
-                    Toast.makeText(this, "Đã gán Ô ${o.hoTen} cho $tenHo", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@GanOActivity, "Đã gán Ô ${o.hoTen} cho $tenHo", Toast.LENGTH_SHORT).show()
                     setResult(Activity.RESULT_OK)
                     finish()
                 }
@@ -182,7 +194,7 @@ class GanOActivity : AppCompatActivity() {
                     capNhatNut()
                 }
             }
-        }, TRE_GIA_LAP_MS)
+        }
     }
 
     /** Trạng thái "Đang gán...": khóa mọi thao tác, nút hiện vòng xoay. */

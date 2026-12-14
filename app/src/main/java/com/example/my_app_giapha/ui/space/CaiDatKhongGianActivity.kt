@@ -2,12 +2,11 @@ package com.example.my_app_giapha.ui.space
 
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
@@ -18,6 +17,7 @@ import com.example.my_app_giapha.ui.common.lotLeDay
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.example.my_app_giapha.ui.common.baoLoi
+import kotlinx.coroutines.launch
 
 /**
  * GD-18 — Cài đặt Không gian. Chỉ Admin (Quản lý không vào được).
@@ -29,12 +29,10 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_ID_KHONG_GIAN = "idKhongGian"
-        private const val TRE_GIA_LAP_MS = 600L   // giả lập thời gian gọi mạng để thấy trạng thái đang lưu/xóa
     }
 
     private lateinit var b: ActivityCaiDatKhongGianBinding
-    private val repo get() = DichVu.repository
-    private val handler = Handler(Looper.getMainLooper())
+    private val kho get() = DichVu.kho
 
     private var idKhongGian = 0
     private var tenGoc = ""                 // tên đã lưu của không gian
@@ -44,7 +42,6 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         idKhongGian = intent.getIntExtra(EXTRA_ID_KHONG_GIAN, 0)
-        if (repo.vaiTroCuaToi(idKhongGian)?.vaiTro != VaiTro.ADMIN) { finish(); return }
 
         b = ActivityCaiDatKhongGianBinding.inflate(layoutInflater)
         setContentView(b.root)
@@ -72,28 +69,32 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
         tai()
     }
 
-    override fun onDestroy() {
-        handler.removeCallbacksAndMessages(null)
-        super.onDestroy()
-    }
-
     // ------------------------------------------------------------------ tải
 
+    /** Kiểm tra quyền Admin rồi nạp tên và chế độ riêng tư. Chưa nạp xong thì khóa mọi thao tác. */
     private fun tai() {
         b.stateView.showLoading()
-        when (val r = repo.danhSachKhongGian()) {
-            is Kq.Loi -> b.stateView.showError(r.thongBao) { tai() }
-            is Kq.Ok -> {
-                val kg = r.giaTri.firstOrNull { it.khongGian.idKhongGian == idKhongGian }?.khongGian
-                if (kg == null) {
-                    Toast.makeText(this, "Không tìm thấy không gian này", Toast.LENGTH_LONG).show()
-                    finish(); return
+        datBan(true)
+        lifecycleScope.launch {
+            if (kho.vaiTroCuaToi(idKhongGian)?.vaiTro != VaiTro.ADMIN) {
+                finish()
+                return@launch
+            }
+            when (val r = kho.danhSachKhongGian()) {
+                is Kq.Loi -> b.stateView.showError(r.thongBao) { tai() }
+                is Kq.Ok -> {
+                    val kg = r.giaTri.firstOrNull { it.khongGian.idKhongGian == idKhongGian }?.khongGian
+                    if (kg == null) {
+                        Toast.makeText(this@CaiDatKhongGianActivity, "Không tìm thấy không gian này", Toast.LENGTH_LONG).show()
+                        finish()
+                        return@launch
+                    }
+                    b.stateView.hide()
+                    tenGoc = kg.tenKhongGian
+                    b.etName.setText(tenGoc)
+                    datCongTac(kg.cheDoRiengTu)
+                    datBan(false)
                 }
-                b.stateView.hide()
-                tenGoc = kg.tenKhongGian
-                b.etName.setText(tenGoc)
-                datCongTac(kg.cheDoRiengTu)
-                capNhatNutLuu()
             }
         }
     }
@@ -113,19 +114,19 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
         }
         datBan(true)
         b.btnSave.text = "Đang lưu..."
-        handler.postDelayed({
-            when (val r = repo.doiTenKhongGian(idKhongGian, ten)) {
+        lifecycleScope.launch {
+            when (val r = kho.doiTenKhongGian(idKhongGian, ten)) {
                 is Kq.Ok -> {
                     tenGoc = r.giaTri.tenKhongGian
                     b.etName.setText(tenGoc)
                     b.etName.clearFocus()
-                    Toast.makeText(this, "Đã lưu tên không gian", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@CaiDatKhongGianActivity, "Đã lưu tên không gian", Toast.LENGTH_SHORT).show()
                 }
                 is Kq.Loi -> b.root.baoLoi(r.thongBao)
             }
             b.btnSave.text = "Lưu"
             datBan(false)
-        }, TRE_GIA_LAP_MS)
+        }
     }
 
     // ------------------------------------------------------------------ chế độ riêng tư
@@ -146,10 +147,12 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
 
     private fun doiRiengTu(bat: Boolean) {
         datBan(true)
-        handler.postDelayed({
-            when (val r = repo.datRiengTu(idKhongGian, bat)) {
+        lifecycleScope.launch {
+            when (val r = kho.datRiengTu(idKhongGian, bat)) {
                 is Kq.Ok -> Toast.makeText(
-                    this, if (bat) "Đã bật chế độ riêng tư" else "Đã tắt chế độ riêng tư", Toast.LENGTH_SHORT
+                    this@CaiDatKhongGianActivity,
+                    if (bat) "Đã bật chế độ riêng tư" else "Đã tắt chế độ riêng tư",
+                    Toast.LENGTH_SHORT
                 ).show()
                 is Kq.Loi -> {
                     datCongTac(!bat)     // không đổi được: trả công tắc về như cũ
@@ -157,7 +160,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
                 }
             }
             datBan(false)
-        }, TRE_GIA_LAP_MS)
+        }
     }
 
     /** Đặt công tắc bằng code mà không kích hoạt xử lý "người dùng gạt". */
@@ -182,11 +185,11 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
     private fun xoa() {
         datBan(true)
         b.btnDelete.text = "Đang xóa..."
-        handler.postDelayed({
-            when (val r = repo.xoaKhongGian(idKhongGian)) {
+        lifecycleScope.launch {
+            when (val r = kho.xoaKhongGian(idKhongGian)) {
                 is Kq.Ok -> {
-                    Toast.makeText(this, "Đã xóa không gian", Toast.LENGTH_SHORT).show()
-                    Routes.veDanhSachKhongGian(this)   // không gian không còn: về GD-03, dọn các màn cũ
+                    Toast.makeText(this@CaiDatKhongGianActivity, "Đã xóa không gian", Toast.LENGTH_SHORT).show()
+                    Routes.veDanhSachKhongGian(this@CaiDatKhongGianActivity)   // không gian không còn: về GD-03, dọn các màn cũ
                 }
                 is Kq.Loi -> {
                     b.btnDelete.text = "Xóa Không gian"
@@ -194,7 +197,7 @@ class CaiDatKhongGianActivity : AppCompatActivity() {
                     b.root.baoLoi(r.thongBao)
                 }
             }
-        }, TRE_GIA_LAP_MS)
+        }
     }
 
     // ------------------------------------------------------------------ khóa thao tác khi đang chạy

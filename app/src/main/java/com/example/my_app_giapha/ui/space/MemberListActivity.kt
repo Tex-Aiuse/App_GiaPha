@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.DanhSachThanhVien
 import com.example.my_app_giapha.data.DongThanhVien
@@ -28,6 +29,8 @@ import com.example.my_app_giapha.ui.common.datNutHanhDong
 import com.example.my_app_giapha.ui.common.datNhanBiChan
 import com.example.my_app_giapha.ui.common.datNhanVaiTro
 import com.example.my_app_giapha.ui.common.datTieuDe
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * GD-14 — Danh sách thành viên của không gian. Mọi vai trò xem được, nội dung giống nhau.
@@ -41,9 +44,10 @@ class MemberListActivity : AppCompatActivity() {
     }
 
     private lateinit var b: ActivityMemberListBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
     private var idKhongGian = 0
     private var daCoDuLieu = false
+    private var jobTai: Job? = null
 
     private var tatCa: List<DongThanhVien> = emptyList()
     private var toi: ThanVienTrongKGian? = null
@@ -76,13 +80,16 @@ class MemberListActivity : AppCompatActivity() {
 
     private fun tai() {
         if (!daCoDuLieu) b.stateView.showLoading()
-        when (val r = repo.danhSachThanhVien(idKhongGian)) {
-            is Kq.Loi -> {
-                daCoDuLieu = false
-                b.fab.visibility = View.GONE
-                b.stateView.showError(r.thongBao) { tai() }
+        jobTai?.cancel()                              // onResume liên tiếp, bấm Thử lại: chỉ giữ lần tải mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.danhSachThanhVien(idKhongGian)) {
+                is Kq.Loi -> {
+                    daCoDuLieu = false
+                    b.fab.visibility = View.GONE
+                    b.stateView.showError(r.thongBao) { tai() }
+                }
+                is Kq.Ok -> hien(r.giaTri)
             }
-            is Kq.Ok -> hien(r.giaTri)
         }
     }
 
