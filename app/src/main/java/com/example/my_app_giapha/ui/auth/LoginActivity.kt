@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.LoiApp
@@ -16,13 +17,14 @@ import com.example.my_app_giapha.ui.common.dinhDangSdt
 import com.example.my_app_giapha.ui.common.sdtHopLe
 import com.example.my_app_giapha.ui.common.datThanhTrangThaiSang
 import com.example.my_app_giapha.data.supabase.SupabaseKetNoi
+import kotlinx.coroutines.launch
 
 /** GD-02 — Đăng nhập bằng SĐT + OTP. */
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityLoginBinding
     private lateinit var otp: OtpBlock
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
     private var phone = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,7 +38,9 @@ class LoginActivity : AppCompatActivity() {
         otp = OtpBlock(b.otpBlock)
         otp.onChanged = { b.btnConfirm.isEnabled = otp.isFull }
         otp.onResend = {
-            if (repo.guiMaDangNhap(phone).laOk) otp.show(dinhDangSdt(phone))
+            lifecycleScope.launch {
+                if (kho.guiMaDangNhap(phone).laOk) otp.show(dinhDangSdt(phone))
+            }
         }
 
         b.phoneInput.etPhone.ganDinhDangSdt { digits ->
@@ -47,22 +51,34 @@ class LoginActivity : AppCompatActivity() {
         }
 
         b.btnSend.setOnClickListener {
-            when (val r = repo.guiMaDangNhap(phone)) {
-                is Kq.Loi -> showPhoneError(r.thongBao)
-                is Kq.Ok -> {
-                    b.btnSend.visibility = View.GONE
-                    b.btnConfirm.visibility = View.VISIBLE
-                    b.btnConfirm.isEnabled = false
-                    otp.show(dinhDangSdt(phone))
+            val soDt = phone
+            b.btnSend.isEnabled = false                   // chống bấm đúp trong lúc chờ
+            lifecycleScope.launch {
+                val r = kho.guiMaDangNhap(soDt)
+                if (soDt != phone) return@launch          // đã đổi số trong lúc chờ: bỏ kết quả cũ
+                b.btnSend.isEnabled = sdtHopLe(phone)
+                when (r) {
+                    is Kq.Loi -> showPhoneError(r.thongBao)
+                    is Kq.Ok -> {
+                        b.btnSend.visibility = View.GONE
+                        b.btnConfirm.visibility = View.VISIBLE
+                        b.btnConfirm.isEnabled = false
+                        otp.show(dinhDangSdt(phone))
+                    }
                 }
             }
         }
 
         b.btnConfirm.setOnClickListener {
-            when (val r = repo.dangNhap(phone, otp.code)) {
-                is Kq.Loi ->
-                    if (r.loi == LoiApp.OTP_SAI) otp.showError(r.thongBao) else showPhoneError(r.thongBao)
-                is Kq.Ok -> Routes.sauDangNhap(this, r.giaTri)
+            b.btnConfirm.isEnabled = false                // chống bấm đúp trong lúc chờ
+            lifecycleScope.launch {
+                when (val r = kho.dangNhap(phone, otp.code)) {
+                    is Kq.Loi -> {
+                        b.btnConfirm.isEnabled = otp.isFull
+                        if (r.loi == LoiApp.OTP_SAI) otp.showError(r.thongBao) else showPhoneError(r.thongBao)
+                    }
+                    is Kq.Ok -> Routes.sauDangNhap(this@LoginActivity, r.giaTri)
+                }
             }
         }
 

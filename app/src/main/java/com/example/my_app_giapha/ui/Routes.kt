@@ -57,7 +57,7 @@ object Routes {
     }
 
     fun dangXuat(activity: Activity) {
-        DichVu.repository.dangXuat()
+        DichVu.kho.dangXuat()
         activity.moMoi(LoginActivity::class.java)
     }
 

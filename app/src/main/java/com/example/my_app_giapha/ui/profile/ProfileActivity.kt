@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
 import com.example.my_app_giapha.databinding.ActivityProfileBinding
@@ -20,12 +21,13 @@ import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.example.my_app_giapha.ui.common.dinhDangNgay
 import com.example.my_app_giapha.ui.common.dinhDangNgayGio
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
 /** GD-04 — Hồ sơ cá nhân: sửa Tên hiển thị và Email; SĐT chỉ đọc. */
 class ProfileActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityProfileBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +36,7 @@ class ProfileActivity : AppCompatActivity() {
         b.appBar.datTieuDe(this, "Hồ sơ cá nhân")
         b.scroll.lotLeDay()
 
-        val tk = repo.taiKhoanHienTai() ?: return Routes.dangXuat(this)
+        val tk = kho.taiKhoanHienTai() ?: return Routes.dangXuat(this)
         bind(tk)
 
         b.etName.doAfterTextChanged { setError(b.etName, b.tvNameError, null) }
@@ -60,15 +62,21 @@ class ProfileActivity : AppCompatActivity() {
 
     private fun save() {
         val name = b.etName.text.toString()
-        when (val r = repo.capNhatHoSo(name, b.etEmail.text.toString())) {
-            is Kq.Loi ->
-                if (name.isBlank()) setError(b.etName, b.tvNameError, r.thongBao)
-                else setError(b.etEmail, b.tvEmailError, r.thongBao)
-            is Kq.Ok -> {
-                bind(r.giaTri)
-                currentFocus?.clearFocus()
-                WindowCompat.getInsetsController(window, b.root).hide(WindowInsetsCompat.Type.ime())
-                Snackbar.make(b.root, "Đã cập nhật", Snackbar.LENGTH_SHORT).show()
+        val email = b.etEmail.text.toString()
+        b.btnSave.isEnabled = false                       // chống bấm đúp trong lúc chờ
+        lifecycleScope.launch {
+            val r = kho.capNhatHoSo(name, email)
+            b.btnSave.isEnabled = true
+            when (r) {
+                is Kq.Loi ->
+                    if (name.isBlank()) setError(b.etName, b.tvNameError, r.thongBao)
+                    else setError(b.etEmail, b.tvEmailError, r.thongBao)
+                is Kq.Ok -> {
+                    bind(r.giaTri)
+                    currentFocus?.clearFocus()
+                    WindowCompat.getInsetsController(window, b.root).hide(WindowInsetsCompat.Type.ime())
+                    Snackbar.make(b.root, "Đã cập nhật", Snackbar.LENGTH_SHORT).show()
+                }
             }
         }
     }
