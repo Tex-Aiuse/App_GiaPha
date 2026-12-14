@@ -15,6 +15,7 @@ import com.example.my_app_giapha.ui.common.ganDinhDangSdt
 import com.example.my_app_giapha.ui.common.dinhDangSdt
 import com.example.my_app_giapha.ui.common.sdtHopLe
 import com.example.my_app_giapha.ui.common.datThanhTrangThaiSang
+import com.example.my_app_giapha.data.supabase.SupabaseKetNoi
 
 /** GD-02 — Đăng nhập bằng SĐT + OTP. */
 class LoginActivity : AppCompatActivity() {
@@ -30,6 +31,7 @@ class LoginActivity : AppCompatActivity() {
         setContentView(b.root)
         b.root.lotLeHeThong()
         datThanhTrangThaiSang(true)
+        SupabaseKetNoi.thu(this)      // SB5 tạm, bỏ ở SB7
 
         otp = OtpBlock(b.otpBlock)
         otp.onChanged = { b.btnConfirm.isEnabled = otp.isFull }

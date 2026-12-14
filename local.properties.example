@@ -1,0 +1,14 @@
+# Mẫu cấu hình bí mật. Cách dùng:
+#   1) Mở file local.properties ở thư mục gốc dự án (cùng chỗ với settings.gradle.kts).
+#      Android Studio đã tự ghi sẵn dòng sdk.dir=... trong đó, GIỮ NGUYÊN dòng đó.
+#   2) Thêm hai dòng dưới đây vào cuối file, thay phần trong ngoặc nhọn bằng giá trị thật.
+#   3) File local.properties KHÔNG được đưa lên git (đã nằm trong .gitignore).
+#      Chỉ file mẫu này (local.properties.example) được commit.
+#
+# Quy tắc ghi: không có dấu cách thừa quanh dấu "=", không có dấu ngoặc kép, mỗi giá trị trên một dòng.
+
+# Địa chỉ dự án Supabase, dạng https://<mã-dự-án>.supabase.co
+supabase.url={dán URL dự án vào đây}
+
+# Khóa PUBLISHABLE (bắt đầu bằng sb_publishable_). TUYỆT ĐỐI KHÔNG dùng khóa secret / service_role.
+supabase.publishableKey={dán khóa publishable vào đây}
