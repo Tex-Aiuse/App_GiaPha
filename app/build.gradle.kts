@@ -1,10 +1,24 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
+}
+
+val localProps = Properties().apply {
+    val tep = rootProject.file("local.properties")
+    if (tep.exists()) tep.inputStream().use { load(it) }
+}
+
+fun docLocal(ten: String): String = localProps.getProperty(ten)?.trim().orEmpty()
+
+if (docLocal("supabase.url").isBlank() || docLocal("supabase.publishableKey").isBlank()) {
+    logger.warn("CẢNH BÁO: thiếu supabase.url hoặc supabase.publishableKey trong local.properties (xem local.properties.example)")
 }
 
 android {
     buildFeatures{
         viewBinding = true
+        buildConfig = true
     }
     namespace = "com.example.my_app_giapha"
     compileSdk {
@@ -19,6 +33,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "SUPABASE_URL", "\"${docLocal("supabase.url")}\"")
+        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${docLocal("supabase.publishableKey")}\"")
     }
 
     buildTypes {
