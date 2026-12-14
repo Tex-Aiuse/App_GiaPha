@@ -17,6 +17,7 @@ import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.my_app_giapha.R
@@ -33,12 +34,16 @@ import com.example.my_app_giapha.ui.common.chuCaiDau
 import com.example.my_app_giapha.ui.common.datNhanVaiTro
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienChuLoi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /** GD-03 — Danh sách Không gian của tôi. */
 class SpaceListActivity : AppCompatActivity() {
 
     private lateinit var b: ActivitySpaceListBinding
-    private val repo get() = DichVu.repository
+    private val kho get() = DichVu.kho
+    private var daCoDuLieu = false
+    private var jobTai: Job? = null
     private val adapter = SpaceAdapter { Routes.moKhongGian(this, it.khongGian.idKhongGian) }
     private val chamNgoai = ChamNgoaiAnBanPhim(this)
 
@@ -88,26 +93,31 @@ class SpaceListActivity : AppCompatActivity() {
 
     private fun load() {
         val query = b.etSearch.text.toString()
-        when (val r = repo.danhSachKhongGian(query)) {
-            is Kq.Loi -> {
-                adapter.submit(emptyList())
-                b.stateView.showError(r.thongBao) { load() }
-            }
-            is Kq.Ok -> {
-                adapter.submit(r.giaTri)
-                when {
-                    r.giaTri.isNotEmpty() -> b.stateView.hide()
-                    query.isBlank() -> b.stateView.showEmpty(
-                        "Bạn chưa tham gia Không gian nào — tạo mới hoặc nhập mã mời để bắt đầu"
-                    )
-                    else -> b.stateView.showEmpty("Không tìm thấy kết quả")
+        if (!daCoDuLieu) b.stateView.showLoading()
+        jobTai?.cancel()                                  // gõ nhanh: chỉ giữ lần tải mới nhất
+        jobTai = lifecycleScope.launch {
+            when (val r = kho.danhSachKhongGian(query)) {
+                is Kq.Loi -> {
+                    adapter.submit(emptyList())
+                    b.stateView.showError(r.thongBao) { load() }
+                }
+                is Kq.Ok -> {
+                    daCoDuLieu = true
+                    adapter.submit(r.giaTri)
+                    when {
+                        r.giaTri.isNotEmpty() -> b.stateView.hide()
+                        query.isBlank() -> b.stateView.showEmpty(
+                            "Bạn chưa tham gia Không gian nào — tạo mới hoặc nhập mã mời để bắt đầu"
+                        )
+                        else -> b.stateView.showEmpty("Không tìm thấy kết quả")
+                    }
                 }
             }
         }
     }
 
     private fun bindAccount() {
-        val tk = repo.taiKhoanHienTai() ?: return Routes.dangXuat(this)
+        val tk = kho.taiKhoanHienTai() ?: return Routes.dangXuat(this)
         b.tvAvatar.text = chuCaiDau(tk.tenHienThi)
         b.tvAccountName.text = tk.tenHienThi
         b.tvAccountPhone.text = tk.sdt
@@ -152,15 +162,20 @@ class SpaceListActivity : AppCompatActivity() {
         }
         d.btnCancel.setOnClickListener { dialog.dismiss() }
         d.btnCreate.setOnClickListener {
-            when (val r = repo.taoKhongGian(d.etName.text.toString())) {
-                is Kq.Loi -> {
-                    d.etName.isActivated = true
-                    d.tvError.hienChuLoi(r.thongBao)
-                }
-                is Kq.Ok -> {
-                    dialog.dismiss()
-                    load()
-                    Routes.moKhongGian(this, r.giaTri.idKhongGian)   // tạo xong vào thẳng cây
+            val ten = d.etName.text.toString()
+            d.btnCreate.isEnabled = false                 // chống bấm đúp trong lúc chờ
+            lifecycleScope.launch {
+                when (val r = kho.taoKhongGian(ten)) {
+                    is Kq.Loi -> {
+                        d.btnCreate.isEnabled = true
+                        d.etName.isActivated = true
+                        d.tvError.hienChuLoi(r.thongBao)
+                    }
+                    is Kq.Ok -> {
+                        dialog.dismiss()
+                        load()
+                        Routes.moKhongGian(this@SpaceListActivity, r.giaTri.idKhongGian)   // tạo xong vào thẳng cây
+                    }
                 }
             }
         }
