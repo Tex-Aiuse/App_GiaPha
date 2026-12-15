@@ -44,6 +44,11 @@ class OtpBlock(private val b: ViewOtpBlockBinding) {
         b.root.visibility = View.GONE
     }
 
+    /** Điền mã vào ô OTP (từ tin nhắn giả lập); onChanged sẽ chạy như khi người dùng gõ. */
+    fun dienMa(ma: String) {
+        b.otp.setCode(ma)
+    }
+
     fun showError(message: String) {
         b.otp.clear()
         b.otp.isError = true

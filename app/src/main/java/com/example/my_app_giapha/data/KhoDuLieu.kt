@@ -20,6 +20,12 @@ interface KhoDuLieu {
     fun dangXuat()
     fun taiKhoanHienTai(): TaiKhoan?
     suspend fun capNhatHoSo(tenHienThi: String, email: String?): Kq<TaiKhoan>
+    /**
+     * OTP giả lập (không gửi SMS thật): mã vừa được gửi cho [sdt], để màn hình hiện như một tin nhắn.
+     * Gọi ngay sau guiMaDangKy / guiMaDangNhap thành công. Trả null khi không có mã để hiện: số thử mã cố định,
+     * quá 60 giây, mã đã được lấy một lần, mất kết nối, hoặc đang chạy KhoFake. Không bao giờ báo lỗi.
+     */
+    suspend fun layMaOtpGiaLap(sdt: String): String?
 
     // ---- Không gian (GD-03, 05) ----
     suspend fun danhSachKhongGian(tuKhoa: String = ""): Kq<List<KhongGianCuaToi>>

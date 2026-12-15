@@ -25,6 +25,7 @@ class SupabaseKho : KhoDuLieu {
     override fun dangXuat() = taiKhoan.dangXuat()
     override fun taiKhoanHienTai(): TaiKhoan? = taiKhoan.hienTai()
     override suspend fun capNhatHoSo(tenHienThi: String, email: String?): Kq<TaiKhoan> = taiKhoan.capNhatHoSo(tenHienThi, email)
+    override suspend fun layMaOtpGiaLap(sdt: String): String? = taiKhoan.layMaOtpGiaLap(sdt)
     override suspend fun danhSachKhongGian(tuKhoa: String): Kq<List<KhongGianCuaToi>> = chuaHoTro()
     override suspend fun taoKhongGian(ten: String): Kq<KhongGian> = chuaHoTro()
     override suspend fun vaoBangMa(ma: String): Kq<KhongGian> = chuaHoTro()

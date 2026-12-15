@@ -92,6 +92,13 @@ class OtpView @JvmOverloads constructor(
         refresh()
     }
 
+    /** Điền sẵn cả 6 số (dùng cho "tin nhắn" OTP giả lập). Chỉ nhận chữ số, cắt đủ độ dài. */
+    fun setCode(value: String) {
+        val digits = value.filter { it.isDigit() }.take(LENGTH)
+        input.setText(digits)
+        input.setSelection(input.text.length)
+    }
+
     fun focusInput() {
         input.requestFocus()
         (context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)

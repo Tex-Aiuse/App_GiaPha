@@ -38,7 +38,10 @@ class RegisterActivity : AppCompatActivity() {
         otp.onChanged = { b.btnConfirm.isEnabled = otp.isFull }
         otp.onResend = {
             lifecycleScope.launch {
-                if (kho.guiMaDangKy(phone).laOk) otp.show(dinhDangSdt(phone))
+                if (kho.guiMaDangKy(phone).laOk) {
+                    otp.show(dinhDangSdt(phone))
+                    hienTinNhanOtp(phone, otp)
+                }
             }
         }
 
@@ -71,6 +74,7 @@ class RegisterActivity : AppCompatActivity() {
                         b.btnConfirm.visibility = View.VISIBLE
                         b.btnConfirm.isEnabled = false
                         otp.show(dinhDangSdt(phone))
+                        hienTinNhanOtp(soDt, otp)
                     }
                 }
             }

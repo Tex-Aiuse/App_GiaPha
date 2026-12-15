@@ -9,6 +9,7 @@ import io.github.jan.supabase.auth.SignOutScope
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.OTP
 import io.github.jan.supabase.postgrest.postgrest
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -16,7 +17,10 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
 /**
@@ -82,6 +86,23 @@ internal class TaiKhoanSupabase(private val client: SupabaseClient) {
             put("p_email", email)
         }).decodeAs<TaiKhoanDto>()
         Kq.Ok(dto.thanhModel().also { toi = it })
+    }
+
+    /**
+     * Lấy mã OTP mà hook "Send SMS" đã ghi lại (hàm lay_ma_otp: chỉ trả mã tạo trong 60 giây, lấy một lần rồi xóa).
+     * Chỉ là tiện ích hiển thị nên không bao giờ báo lỗi: có sự cố gì cũng coi như không có mã.
+     */
+    suspend fun layMaOtpGiaLap(sdt: String): String? {
+        if (!hopLeSdt(sdt)) return null
+        return try {
+            val body = client.postgrest.rpc("lay_ma_otp", buildJsonObject { put("p_sdt", sdt) }).data.trim()
+            if (body.isEmpty()) null
+            else Json.parseToJsonElement(body).jsonPrimitive.contentOrNull?.takeIf { it.isNotBlank() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            null
+        }
     }
 
     private suspend fun kiemTraSdt(sdt: String): String {

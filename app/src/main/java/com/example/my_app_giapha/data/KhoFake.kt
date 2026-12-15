@@ -26,6 +26,7 @@ class KhoFake(
     override fun dangXuat() = r.dangXuat()
     override fun taiKhoanHienTai(): TaiKhoan? = r.taiKhoanHienTai()
     override suspend fun capNhatHoSo(tenHienThi: String, email: String?): Kq<TaiKhoan> = chay { r.capNhatHoSo(tenHienThi, email) }
+    override suspend fun layMaOtpGiaLap(sdt: String): String? = null   // bản Fake dùng mã cố định, không có tin nhắn
     override suspend fun danhSachKhongGian(tuKhoa: String): Kq<List<KhongGianCuaToi>> = chay { r.danhSachKhongGian(tuKhoa) }
     override suspend fun taoKhongGian(ten: String): Kq<KhongGian> = chay { r.taoKhongGian(ten) }
     override suspend fun vaoBangMa(ma: String): Kq<KhongGian> = chay { r.vaoBangMa(ma) }
