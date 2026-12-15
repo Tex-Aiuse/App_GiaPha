@@ -72,10 +72,11 @@ class ThanhTuuActivity : AppCompatActivity() {
         tai()
     }
 
-    private fun tai() {
+    /** Trả về Job để nơi gọi chờ được (join) trước khi hiện thông báo (vị trí thông báo phụ thuộc nút nổi). */
+    private fun tai(): Job {
         if (!daCoDuLieu) b.stateView.showLoading()
         jobTai?.cancel()                              // tải chồng nhau: chỉ giữ lần mới nhất
-        jobTai = lifecycleScope.launch {
+        val job = lifecycleScope.launch {
             when (val r = kho.thanhTuuCua(idO)) {
                 is Kq.Loi -> {
                     daCoDuLieu = false
@@ -85,6 +86,8 @@ class ThanhTuuActivity : AppCompatActivity() {
                 is Kq.Ok -> hien(r.giaTri)
             }
         }
+        jobTai = job
+        return job
     }
 
     // ------------------------------------------------------------------ hiển thị
@@ -188,7 +191,7 @@ class ThanhTuuActivity : AppCompatActivity() {
                     }
                     is Kq.Ok -> {
                         dialog.dismiss()
-                        tai()
+                        tai().join()
                         thongBao(if (sua == null) "Đã thêm thành tựu" else "Đã lưu thành tựu")
                     }
                 }
@@ -241,7 +244,7 @@ class ThanhTuuActivity : AppCompatActivity() {
                 when (val r = kho.xoaThanhTuu(t.idThanhTuu)) {
                     is Kq.Loi -> thongBao(r.thongBao, dai = true)
                     is Kq.Ok -> {
-                        tai()
+                        tai().join()
                         thongBao("Đã xóa thành tựu")
                     }
                 }

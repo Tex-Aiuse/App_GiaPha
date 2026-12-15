@@ -64,10 +64,11 @@ class BioActivity : AppCompatActivity() {
         tai()
     }
 
-    private fun tai() {
+    /** Trả về Job để nơi gọi chờ được (join) trước khi cuộn hoặc hiện thông báo. */
+    private fun tai(): Job {
         if (!daCoDuLieu) b.stateView.showLoading()
         jobTai?.cancel()                              // tải chồng nhau: chỉ giữ lần mới nhất
-        jobTai = lifecycleScope.launch {
+        val job = lifecycleScope.launch {
             when (val r = kho.tieuSuVaBinhLuan(idO)) {
                 is Kq.Loi -> {
                     daCoDuLieu = false
@@ -77,6 +78,8 @@ class BioActivity : AppCompatActivity() {
                 is Kq.Ok -> hien(r.giaTri)
             }
         }
+        jobTai = job
+        return job
     }
 
     // ------------------------------------------------------------------ hiển thị
@@ -140,7 +143,7 @@ class BioActivity : AppCompatActivity() {
                 }
                 is Kq.Ok -> {
                     b.etComment.text?.clear()
-                    tai()
+                    tai().join()         // chờ danh sách nạp xong rồi mới cuộn
                     // Bình luận mới nằm đầu danh sách: cuộn tới tiêu đề "Bình luận"
                     b.scroll.post { b.scroll.smoothScrollTo(0, b.tvCommentHead.top) }
                 }

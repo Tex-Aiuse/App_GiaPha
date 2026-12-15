@@ -9,6 +9,8 @@ import com.example.my_app_giapha.data.TrangKhongGianHeThong
 import com.example.my_app_giapha.data.TrangTaiKhoan
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.postgrest
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -68,12 +70,16 @@ internal class AdminAppSupabase(private val client: SupabaseClient) {
         Kq.Ok(dto.thanhModel())
     }
 
+    /** Như CaiDatSupabase.xoaKhongGian: RPC thành công rồi mới dọn file ảnh; NonCancellable để chạy xong khi màn hình đóng. */
     suspend fun xoaKhongGian(idKhongGian: Int, lyDo: String): Kq<Unit> = goiMayChu {
-        client.postgrest.rpc("xoa_khong_gian_he_thong", buildJsonObject {
-            put("p_id_khong_gian", idKhongGian)
-            put("p_ly_do", lyDo)
-        })
-        Kq.Ok(Unit)
+        withContext(NonCancellable) {
+            client.postgrest.rpc("xoa_khong_gian_he_thong", buildJsonObject {
+                put("p_id_khong_gian", idKhongGian)
+                put("p_ly_do", lyDo)
+            })
+            AnhMayChu.donKhongGian(client, idKhongGian)
+            Kq.Ok(Unit)
+        }
     }
 
     suspend fun duLieuCay(idKhongGian: Int): Kq<DuLieuCay> = goiMayChu {

@@ -24,6 +24,8 @@ internal object AnhMayChu {
     const val BUCKET = "avatars"
     private const val SO_LUONG_SONG_SONG = 6
     private const val THOI_GIAN_TOI_DA_MS = 20_000L
+    private const val THOI_GIAN_DON_MS = 20_000L
+    private const val SO_VONG_DON_TOI_DA = 20
     private val dangMayChu = Regex("^[0-9]+/[^/]+$")
 
     fun laAnhMayChu(duong: String?): Boolean = duong != null && dangMayChu.matches(duong)
@@ -67,6 +69,39 @@ internal object AnhMayChu {
         val tam = File(dich.parentFile, dich.name + ".tmp")
         tam.writeBytes(byte)
         if (!tam.renameTo(dich)) tam.delete()
+    }
+
+    /**
+     * Dọn file ảnh của một không gian VỪA BỊ XÓA (gọi sau khi RPC xóa đã thành công): xóa các file trong thư mục
+     * "<id không gian>/" của bucket và các file cache cùng không gian trên máy. Chính sách Storage "anh_doc_mo_coi" và
+     * "anh_xoa_mo_coi" chỉ cho liệt kê và xóa file của thư mục mà không gian không còn tồn tại, nên gọi nhầm lúc không
+     * gian còn thì không xóa được gì. Mỗi vòng liệt kê tối đa một trang rồi xóa; dừng khi hết file hoặc không tiến triển.
+     * Không bao giờ ném lỗi (trừ hủy): lỗi hoặc quá hạn thì bỏ qua, chỉ tốn dung lượng.
+     */
+    suspend fun donKhongGian(client: SupabaseClient, idKhongGian: Int) {
+        withTimeoutOrNull(THOI_GIAN_DON_MS) {
+            withContext(Dispatchers.IO) {
+                try {
+                    val thuMuc = client.storage.from(BUCKET)
+                    var truoc = emptyList<String>()
+                    for (vong in 1..SO_VONG_DON_TOI_DA) {
+                        val ten = thuMuc.list(idKhongGian.toString()).map { it.name }.filter { it.isNotBlank() }
+                        if (ten.isEmpty() || ten == truoc) break
+                        thuMuc.delete(ten.map { "$idKhongGian/$it" })
+                        truoc = ten
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // bỏ qua: file còn lại chỉ tốn dung lượng
+                }
+                runCatching {
+                    Supabase.thuMucAnhMayChu().listFiles()
+                        ?.filter { it.name.startsWith("${idKhongGian}_") }
+                        ?.forEach { it.delete() }
+                }
+            }
+        }
     }
 
     /** Ảnh vừa tải lên: chép file trên máy vào cache để hiện ngay, khỏi tải lại. */
