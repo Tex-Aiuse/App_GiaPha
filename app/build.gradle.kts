@@ -36,6 +36,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "SUPABASE_URL", "\"${docLocal("supabase.url")}\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${docLocal("supabase.publishableKey")}\"")
+        // Chọn kho dữ liệu: false (mặc định) = KhoFake, true = SupabaseKho. Đặt dung.supabase=true trong local.properties.
+        buildConfigField("boolean", "DUNG_SUPABASE", (docLocal("dung.supabase") == "true").toString())
     }
 
     buildTypes {

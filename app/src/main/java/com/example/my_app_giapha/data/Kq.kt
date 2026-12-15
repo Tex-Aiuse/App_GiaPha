@@ -15,7 +15,8 @@ enum class LoiApp {
     MA_DA_DUNG,
     MA_HET_HAN,
     KHONG_GIAN_RIENG_TU,
-    DA_BI_CHAN            // bị chặn trong không gian (BiCam)
+    DA_BI_CHAN,           // bị chặn trong không gian (BiCam)
+    CHUA_HO_TRO           // SupabaseKho chưa nối chức năng này (khung SB7)
 }
 
 /** Kết quả một lời gọi Repository: thành công kèm dữ liệu, hoặc lỗi kèm thông báo tiếng Việt. */
