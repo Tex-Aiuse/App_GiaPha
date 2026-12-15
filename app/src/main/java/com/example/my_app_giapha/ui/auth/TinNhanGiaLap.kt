@@ -6,7 +6,7 @@ import com.example.my_app_giapha.ui.common.hienHopXacNhan
 
 /**
  * OTP "SMS giả lập": app không gửi SMS thật, mã do Supabase sinh được lấy về và hiện như một tin nhắn mới.
- * Gọi ngay sau khi gửi mã thành công (cả lần đầu lẫn "Gửi lại mã"). Không có mã (số thử, KhoFake...) thì không hiện gì.
+ * Gọi ngay sau khi gửi mã thành công (cả lần đầu lẫn "Gửi lại mã"). Không có mã (số thử, hết hạn, mất kết nối...) thì không hiện gì.
  * Hạn chế đã chấp nhận (ghi trong báo cáo): ai biết số điện thoại cũng lấy được mã, chỉ dùng cho đồ án.
  */
 suspend fun AppCompatActivity.hienTinNhanOtp(sdt: String, otp: OtpBlock) {

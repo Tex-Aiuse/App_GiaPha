@@ -2,7 +2,7 @@ package com.example.my_app_giapha.data
 
 /** Mã lỗi nghiệp vụ. Màn hình đổi mã này thành câu tiếng Việt hoặc dùng luôn `thongBao`. */
 enum class LoiApp {
-    MAT_KET_NOI,          // dùng để thử trạng thái lỗi (FakeRepository.giaLapLoi)
+    MAT_KET_NOI,
     CHUA_DANG_NHAP,
     DU_LIEU_KHONG_HOP_LE,
     OTP_SAI,
@@ -15,11 +15,10 @@ enum class LoiApp {
     MA_DA_DUNG,
     MA_HET_HAN,
     KHONG_GIAN_RIENG_TU,
-    DA_BI_CHAN,           // bị chặn trong không gian (BiCam)
-    CHUA_HO_TRO           // SupabaseKho chưa nối chức năng này (khung SB7)
+    DA_BI_CHAN            // bị chặn trong không gian (BiCam)
 }
 
-/** Kết quả một lời gọi Repository: thành công kèm dữ liệu, hoặc lỗi kèm thông báo tiếng Việt. */
+/** Kết quả một lời gọi KhoDuLieu: thành công kèm dữ liệu, hoặc lỗi kèm thông báo tiếng Việt. */
 sealed class Kq<out T> {
     data class Ok<out T>(val giaTri: T) : Kq<T>()
     data class Loi(val loi: LoiApp, val thongBao: String) : Kq<Nothing>()

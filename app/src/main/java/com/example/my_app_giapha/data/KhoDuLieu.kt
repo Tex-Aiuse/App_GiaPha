@@ -4,10 +4,8 @@ import com.example.my_app_giapha.model.*
 import java.time.LocalDate
 
 /**
- * Kho dữ liệu bản bất đồng bộ (suspend), thay cho Repository đồng bộ.
+ * Kho dữ liệu bất đồng bộ (suspend).
  * Mọi hàm gọi mạng đều là suspend; chỉ dangXuat và taiKhoanHienTai giữ đồng bộ vì chỉ đọc phiên đăng nhập trên máy.
- * Giai đoạn chuyển đổi (SB6): KhoFake bọc FakeRepository để từng nhóm màn hình đổi dần; bỏ Repository cũ ở HT3.
- * Kiểu dữ liệu trả về (Kq, DuLieuCay, ...) dùng chung với Repository.
  */
 interface KhoDuLieu {
 
@@ -23,7 +21,7 @@ interface KhoDuLieu {
     /**
      * OTP giả lập (không gửi SMS thật): mã vừa được gửi cho [sdt], để màn hình hiện như một tin nhắn.
      * Gọi ngay sau guiMaDangKy / guiMaDangNhap thành công. Trả null khi không có mã để hiện: số thử mã cố định,
-     * quá 60 giây, mã đã được lấy một lần, mất kết nối, hoặc đang chạy KhoFake. Không bao giờ báo lỗi.
+     * quá 60 giây, mã đã được lấy một lần, hoặc mất kết nối. Không bao giờ báo lỗi.
      */
     suspend fun layMaOtpGiaLap(sdt: String): String?
     /**
@@ -31,7 +29,6 @@ interface KhoDuLieu {
      * Ok(tài khoản) = còn phiên hợp lệ (lần dùng gần nhất cách đây không quá 7 ngày, tài khoản chưa bị khóa): vào thẳng.
      * Ok(null) = phải đăng nhập (chưa từng đăng nhập, đã đăng xuất, quá 7 ngày, phiên bị thu hồi).
      * Loi = chưa xác định được (mất kết nối: phiên vẫn được giữ, lần mở sau thử lại) hoặc TAI_KHOAN_BI_KHOA (phiên đã bị xóa).
-     * KhoFake luôn trả Ok(null): bản dữ liệu giả không nhớ đăng nhập.
      */
     suspend fun khoiPhucPhien(): Kq<TaiKhoan?>
 

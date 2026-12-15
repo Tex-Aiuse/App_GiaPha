@@ -5,9 +5,7 @@ import com.example.my_app_giapha.model.*
 import java.time.LocalDate
 
 /**
- * Bản KhoDuLieu nói chuyện với Supabase (PostgreSQL). Từng nhóm được nối thật ở giai đoạn NK
- * (SQL, RLS, RPC rồi viết hàm ở đây). Đã nối: tài khoản, không gian, cây gia phả, chi tiết Ô, thêm/sửa/tìm Ô, quan hệ cha/mẹ, hôn nhân, xóa Ô, ẩn/hiện quan hệ, tiểu sử, bình luận, thành tựu, ảnh đại diện, thành viên, mã mời, gán Ô, cài đặt không gian, vai trò và chặn, AdminApp. Nhóm chưa nối trả lỗi CHUA_HO_TRO.
- * Chọn dùng bản này bằng dung.supabase=true trong local.properties (mặc định false: dùng KhoFake).
+ * Bản KhoDuLieu nói chuyện với Supabase (PostgreSQL).
  * Quyền thật nằm ở server (RLS, RPC), không dựa vào việc ẩn nút ở giao diện.
  */
 class SupabaseKho : KhoDuLieu {
@@ -50,9 +48,6 @@ class SupabaseKho : KhoDuLieu {
 
     // ---- Đã nối: AdminApp (GD-21 đến GD-25) ----
     private val adminApp by lazy { AdminAppSupabase(Supabase.client) }
-
-    private fun chuaHoTro(): Kq.Loi =
-        Kq.Loi(LoiApp.CHUA_HO_TRO, "Chức năng này chưa nối với máy chủ")
 
     override suspend fun guiMaDangKy(sdt: String): Kq<Unit> = taiKhoan.guiMaDangKy(sdt)
     override suspend fun guiMaDangNhap(sdt: String): Kq<Unit> = taiKhoan.guiMaDangNhap(sdt)
