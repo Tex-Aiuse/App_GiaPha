@@ -13,7 +13,7 @@ import java.time.LocalDate
 class SupabaseKho : KhoDuLieu {
 
     // ---- Đã nối: tài khoản ----
-    private val taiKhoan by lazy { TaiKhoanSupabase(Supabase.client) }
+    private val taiKhoan by lazy { TaiKhoanSupabase(Supabase.client, Supabase.luuPhien) }
 
     private fun chuaHoTro(): Kq.Loi =
         Kq.Loi(LoiApp.CHUA_HO_TRO, "Chức năng này chưa nối với máy chủ")
@@ -26,6 +26,7 @@ class SupabaseKho : KhoDuLieu {
     override fun taiKhoanHienTai(): TaiKhoan? = taiKhoan.hienTai()
     override suspend fun capNhatHoSo(tenHienThi: String, email: String?): Kq<TaiKhoan> = taiKhoan.capNhatHoSo(tenHienThi, email)
     override suspend fun layMaOtpGiaLap(sdt: String): String? = taiKhoan.layMaOtpGiaLap(sdt)
+    override suspend fun khoiPhucPhien(): Kq<TaiKhoan?> = taiKhoan.khoiPhucPhien()
     override suspend fun danhSachKhongGian(tuKhoa: String): Kq<List<KhongGianCuaToi>> = chuaHoTro()
     override suspend fun taoKhongGian(ten: String): Kq<KhongGian> = chuaHoTro()
     override suspend fun vaoBangMa(ma: String): Kq<KhongGian> = chuaHoTro()

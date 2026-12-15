@@ -8,6 +8,8 @@ import io.github.jan.supabase.auth.OtpType
 import io.github.jan.supabase.auth.SignOutScope
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.OTP
+import io.github.jan.supabase.exceptions.RestException
+import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.postgrest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -27,7 +29,7 @@ import kotlinx.serialization.json.put
  * Phần tài khoản của SupabaseKho (GD-01, 02, 04). Đăng nhập bằng Supabase Auth (OTP), dữ liệu tài khoản
  * đi qua các hàm RPC: kiem_tra_sdt, dang_ky, dang_nhap, cap_nhat_ho_so.
  */
-internal class TaiKhoanSupabase(private val client: SupabaseClient) {
+internal class TaiKhoanSupabase(private val client: SupabaseClient, private val luu: PhienLuuTru) {
 
     @Volatile
     private var toi: TaiKhoan? = null
@@ -36,6 +38,49 @@ internal class TaiKhoanSupabase(private val client: SupabaseClient) {
     private var jobDangXuat: Job? = null
 
     fun hienTai(): TaiKhoan? = toi
+
+    /**
+     * Giữ đăng nhập (xem KhoDuLieu.khoiPhucPhien). Thứ tự: quá hạn 7 ngày thì bỏ phiên; nạp phiên đã lưu;
+     * làm mới token (token cũ có thể đã hết hạn); hỏi máy chủ hồ sơ để chắc tài khoản chưa bị khóa.
+     */
+    suspend fun khoiPhucPhien(): Kq<TaiKhoan?> {
+        toi?.let { return Kq.Ok(it) }
+        jobDangXuat?.join()      // đang đăng xuất dở thì chờ xong, tránh nạp lại đúng phiên sắp bị xóa
+        return goiMayChu {
+            if (!luu.conHan()) {
+                boPhien()
+                return@goiMayChu Kq.Ok(null)
+            }
+            if (!client.auth.loadFromStorage(autoRefresh = false)) return@goiMayChu Kq.Ok(null)
+            try {
+                client.auth.refreshCurrentSession()
+            } catch (e: RestException) {
+                if (e.statusCode in 400..499) {      // refresh token đã bị thu hồi hoặc hết hạn
+                    boPhien()
+                    return@goiMayChu Kq.Ok(null)
+                }
+                throw e
+            }
+            val tk = try {
+                client.postgrest.rpc("ho_so_cua_toi").decodeAs<TaiKhoanDto>().thanhModel()
+            } catch (e: PostgrestRestException) {
+                when (e.hint) {
+                    LoiApp.TAI_KHOAN_BI_KHOA.name -> {
+                        boPhien()
+                        return@goiMayChu Kq.Loi(LoiApp.TAI_KHOAN_BI_KHOA, e.error)
+                    }
+                    LoiApp.CHUA_DANG_NHAP.name -> {
+                        boPhien()
+                        return@goiMayChu Kq.Ok(null)
+                    }
+                    else -> throw e
+                }
+            }
+            toi = tk
+            luu.ghiLanMo()
+            Kq.Ok(tk)
+        }
+    }
 
     suspend fun guiMaDangKy(sdt: String): Kq<Unit> = goiMayChu {
         if (!hopLeSdt(sdt)) return@goiMayChu sdtSai()

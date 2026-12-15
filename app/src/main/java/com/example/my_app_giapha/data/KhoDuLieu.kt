@@ -26,6 +26,14 @@ interface KhoDuLieu {
      * quá 60 giây, mã đã được lấy một lần, mất kết nối, hoặc đang chạy KhoFake. Không bao giờ báo lỗi.
      */
     suspend fun layMaOtpGiaLap(sdt: String): String?
+    /**
+     * Giữ đăng nhập: gọi mỗi lần mở app, trước khi hiện màn đăng nhập.
+     * Ok(tài khoản) = còn phiên hợp lệ (lần dùng gần nhất cách đây không quá 7 ngày, tài khoản chưa bị khóa): vào thẳng.
+     * Ok(null) = phải đăng nhập (chưa từng đăng nhập, đã đăng xuất, quá 7 ngày, phiên bị thu hồi).
+     * Loi = chưa xác định được (mất kết nối: phiên vẫn được giữ, lần mở sau thử lại) hoặc TAI_KHOAN_BI_KHOA (phiên đã bị xóa).
+     * KhoFake luôn trả Ok(null): bản dữ liệu giả không nhớ đăng nhập.
+     */
+    suspend fun khoiPhucPhien(): Kq<TaiKhoan?>
 
     // ---- Không gian (GD-03, 05) ----
     suspend fun danhSachKhongGian(tuKhoa: String = ""): Kq<List<KhongGianCuaToi>>
