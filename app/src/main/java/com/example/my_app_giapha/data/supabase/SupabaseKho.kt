@@ -6,7 +6,7 @@ import java.time.LocalDate
 
 /**
  * Bản KhoDuLieu nói chuyện với Supabase (PostgreSQL). Từng nhóm được nối thật ở giai đoạn NK
- * (SQL, RLS, RPC rồi viết hàm ở đây). Đã nối: tài khoản, không gian, cây gia phả, chi tiết Ô, thêm/sửa/tìm Ô, quan hệ cha/mẹ, hôn nhân, xóa Ô. Nhóm chưa nối trả lỗi CHUA_HO_TRO.
+ * (SQL, RLS, RPC rồi viết hàm ở đây). Đã nối: tài khoản, không gian, cây gia phả, chi tiết Ô, thêm/sửa/tìm Ô, quan hệ cha/mẹ, hôn nhân, xóa Ô, ẩn/hiện quan hệ. Nhóm chưa nối trả lỗi CHUA_HO_TRO.
  * Chọn dùng bản này bằng dung.supabase=true trong local.properties (mặc định false: dùng KhoFake).
  * Quyền thật nằm ở server (RLS, RPC), không dựa vào việc ẩn nút ở giao diện.
  */
@@ -32,6 +32,9 @@ class SupabaseKho : KhoDuLieu {
 
     // ---- Đã nối: hôn nhân (GD-13) ----
     private val honNhan by lazy { HonNhanSupabase(Supabase.client) }
+
+    // ---- Đã nối: ẩn/hiện quan hệ ----
+    private val hienAn by lazy { HienAnSupabase(Supabase.client) }
 
     private fun chuaHoTro(): Kq.Loi =
         Kq.Loi(LoiApp.CHUA_HO_TRO, "Chức năng này chưa nối với máy chủ")
@@ -68,8 +71,8 @@ class SupabaseKho : KhoDuLieu {
     override suspend fun themHonNhan(idO: Int, idNguoiKia: Int, ngayCoi: LocalDate?, thuTu: Int): Kq<Unit> = honNhan.them(idO, idNguoiKia, ngayCoi, thuTu)
     override suspend fun suaHonNhan(id: Int, ngayCoi: LocalDate?, trangThai: TrangThaiHonNhan, ngayLyHon: LocalDate?, thuTu: Int): Kq<Unit> = honNhan.sua(id, ngayCoi, trangThai, ngayLyHon, thuTu)
     override suspend fun xoaHonNhan(id: Int): Kq<Unit> = honNhan.xoa(id)
-    override suspend fun anQuanHeChaMe(idCon: Int, idPhuHuynh: List<Int>, an: Boolean): Kq<Unit> = chuaHoTro()
-    override suspend fun anHonNhan(idHonNhan: Int, an: Boolean): Kq<Unit> = chuaHoTro()
+    override suspend fun anQuanHeChaMe(idCon: Int, idPhuHuynh: List<Int>, an: Boolean): Kq<Unit> = hienAn.anQuanHeChaMe(idCon, idPhuHuynh, an)
+    override suspend fun anHonNhan(idHonNhan: Int, an: Boolean): Kq<Unit> = hienAn.anHonNhan(idHonNhan, an)
     override suspend fun tieuSuVaBinhLuan(idO: Int): Kq<TieuSuVaBinhLuan> = chuaHoTro()
     override suspend fun luuTieuSu(idO: Int, noiDung: String): Kq<Unit> = chuaHoTro()
     override suspend fun themBinhLuan(idO: Int, noiDung: String): Kq<Unit> = chuaHoTro()
