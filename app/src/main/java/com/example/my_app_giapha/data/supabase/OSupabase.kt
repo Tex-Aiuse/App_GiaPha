@@ -66,24 +66,25 @@ internal class OSupabase(private val client: SupabaseClient) {
             .decodeAs<List<KetQuaTimDto>>()
         Kq.Ok(ds.map { it.thanhModel() })
     }
+}
 
-    private fun quanHeJson(q: QuanHeMoi?): JsonElement = when (q) {
-        null -> JsonNull
-        is QuanHeMoi.LaCon -> JsonObject(mapOf(
-            "loai" to JsonPrimitive("LaCon"),
-            "cha_me" to JsonArray(q.chaMe.map { c ->
-                JsonObject(mapOf(
-                    "id_o" to JsonPrimitive(c.idO),
-                    "loai" to JsonPrimitive(c.loai.db),
-                    "ngay_xac_lap" to JsonPrimitive(c.ngayXacLap?.toString())
-                ))
-            })
-        ))
-        is QuanHeMoi.LaVoChong -> JsonObject(mapOf(
-            "loai" to JsonPrimitive("LaVoChong"),
-            "id_nguoi_kia" to JsonPrimitive(q.idNguoiKia),
-            "ngay_cuoi" to JsonPrimitive(q.ngayCuoi?.toString()),
-            "thu_tu" to JsonPrimitive(q.thuTu)
-        ))
-    }
+/** Quan hệ gắn kèm khi tạo Ô, dạng JSON cho RPC them_o và them_o_va_gan. */
+internal fun quanHeJson(q: QuanHeMoi?): JsonElement = when (q) {
+    null -> JsonNull
+    is QuanHeMoi.LaCon -> JsonObject(mapOf(
+        "loai" to JsonPrimitive("LaCon"),
+        "cha_me" to JsonArray(q.chaMe.map { c ->
+            JsonObject(mapOf(
+                "id_o" to JsonPrimitive(c.idO),
+                "loai" to JsonPrimitive(c.loai.db),
+                "ngay_xac_lap" to JsonPrimitive(c.ngayXacLap?.toString())
+            ))
+        })
+    ))
+    is QuanHeMoi.LaVoChong -> JsonObject(mapOf(
+        "loai" to JsonPrimitive("LaVoChong"),
+        "id_nguoi_kia" to JsonPrimitive(q.idNguoiKia),
+        "ngay_cuoi" to JsonPrimitive(q.ngayCuoi?.toString()),
+        "thu_tu" to JsonPrimitive(q.thuTu)
+    ))
 }
