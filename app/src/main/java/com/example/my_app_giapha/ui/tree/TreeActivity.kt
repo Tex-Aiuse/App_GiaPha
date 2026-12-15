@@ -371,7 +371,11 @@ class TreeActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val r = if (d.idHonNhan != null) kho.anHonNhan(d.idHonNhan, false)
             else kho.anQuanHeChaMe(d.idCon!!, d.idPhuHuynh, false)
-            if (r is Kq.Loi) android.widget.Toast.makeText(this@TreeActivity, r.thongBao, android.widget.Toast.LENGTH_LONG).show()
+            if (r is Kq.Loi) {
+                nut.isEnabled = true
+                android.widget.Toast.makeText(this@TreeActivity, r.thongBao, android.widget.Toast.LENGTH_LONG).show()
+                return@launch
+            }
             taiVaHien()          // đợi cây tải xong: duHienTai được cập nhật trước khi sheet vẽ lại danh sách
             veDanhSachAn(sb)
         }

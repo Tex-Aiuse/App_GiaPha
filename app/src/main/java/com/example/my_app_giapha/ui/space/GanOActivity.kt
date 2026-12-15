@@ -89,17 +89,24 @@ class GanOActivity : AppCompatActivity() {
                 finish()
                 return@launch
             }
-            val ds = kho.danhSachThanhVien(idKhongGian)
-            val dong = (ds as? Kq.Ok)?.giaTri?.thanhVien?.firstOrNull { it.idTaiKhoan == idTaiKhoan }
-            if (dong == null || dong.vaiTro != VaiTro.THANH_VIEN_HO || dong.idO != null) {
-                Toast.makeText(this@GanOActivity, "Tài khoản này không còn là Thành viên hờ chưa có Ô", Toast.LENGTH_LONG).show()
-                finish()
-                return@launch
+            when (val ds = kho.danhSachThanhVien(idKhongGian)) {
+                is Kq.Loi -> {
+                    Toast.makeText(this@GanOActivity, ds.thongBao, Toast.LENGTH_LONG).show()
+                    finish()
+                }
+                is Kq.Ok -> {
+                    val dong = ds.giaTri.thanhVien.firstOrNull { it.idTaiKhoan == idTaiKhoan }
+                    if (dong == null || dong.vaiTro != VaiTro.THANH_VIEN_HO || dong.idO != null) {
+                        Toast.makeText(this@GanOActivity, "Tài khoản này không còn là Thành viên hờ chưa có Ô", Toast.LENGTH_LONG).show()
+                        finish()
+                        return@launch
+                    }
+                    tenHo = dong.tenHienThi
+                    b.appBar.tvTitle.text = "Gán Ô — $tenHo"
+                    b.tvIntro.text = "Chọn Ô đại diện cho $tenHo trên cây gia phả, hoặc tạo Ô mới nếu chưa có."
+                    daDuyet = true
+                }
             }
-            tenHo = dong.tenHienThi
-            b.appBar.tvTitle.text = "Gán Ô — $tenHo"
-            b.tvIntro.text = "Chọn Ô đại diện cho $tenHo trên cây gia phả, hoặc tạo Ô mới nếu chưa có."
-            daDuyet = true
         }
     }
 

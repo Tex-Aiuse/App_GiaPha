@@ -303,12 +303,7 @@ class PersonFormActivity : AppCompatActivity() {
             cheDoCon = cheDoCon,
             goiY = goiY,
             scope = lifecycleScope,
-            timKiem = { q ->
-                when (val r = kho.timO(idKhongGian, q)) {
-                    is Kq.Ok -> r.giaTri
-                    is Kq.Loi -> emptyList()
-                }
-            },
+            timKiem = { q -> kho.timO(idKhongGian, q) },
             loaiTru = loaiTru,
             chonNgay = { hienTai, khiChon -> chonNgay(hienTai, null, khiChon) },
             khiDoi = { capNhatNutThem() }

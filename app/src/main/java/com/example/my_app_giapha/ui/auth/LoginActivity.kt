@@ -36,10 +36,15 @@ class LoginActivity : AppCompatActivity() {
         otp = OtpBlock(b.otpBlock)
         otp.onChanged = { b.btnConfirm.isEnabled = otp.isFull }
         otp.onResend = {
+            val soDt = phone
             lifecycleScope.launch {
-                if (kho.guiMaDangNhap(phone).laOk) {
-                    otp.show(dinhDangSdt(phone))
-                    hienTinNhanOtp(phone, otp)
+                when (val r = kho.guiMaDangNhap(soDt)) {
+                    is Kq.Loi -> if (soDt == phone) showPhoneError(r.thongBao)
+                    is Kq.Ok -> if (soDt == phone) {
+                        showPhoneError(null)
+                        otp.show(dinhDangSdt(soDt))
+                        hienTinNhanOtp(soDt, otp)
+                    }
                 }
             }
         }

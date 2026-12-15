@@ -150,12 +150,7 @@ class ParentRelationActivity : AppCompatActivity() {
             cheDoCon = true,
             goiY = "Tìm kiếm theo tên...",
             scope = lifecycleScope,
-            timKiem = { q ->
-                when (val r = kho.timUngVienChaMe(idO, chieu, q)) {
-                    is Kq.Ok -> r.giaTri
-                    is Kq.Loi -> emptyList()
-                }
-            },
+            timKiem = { q -> kho.timUngVienChaMe(idO, chieu, q) },
             loaiTru = { null },
             chonNgay = { hienTai, khiChon -> chonNgay(hienTai, khiChon) },
             khiDoi = { d.tvError.visibility = View.GONE }

@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import com.example.my_app_giapha.R
 import com.example.my_app_giapha.data.ChaMeChon
 import com.example.my_app_giapha.data.KetQuaTim
+import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.QuanHeMoi
 import com.example.my_app_giapha.databinding.ItemSearchResultBinding
 import com.example.my_app_giapha.databinding.ViewPersonPickerBinding
@@ -37,7 +38,7 @@ class PersonPicker(
     private val cheDoCon: Boolean,
     goiY: String,
     private val scope: CoroutineScope,
-    private val timKiem: suspend (String) -> List<KetQuaTim>,
+    private val timKiem: suspend (String) -> Kq<List<KetQuaTim>>,
     private val loaiTru: () -> Int?,
     private val chonNgay: (LocalDate?, (LocalDate) -> Unit) -> Unit,
     private val khiDoi: () -> Unit
@@ -69,8 +70,9 @@ class PersonPicker(
         }
     }
 
-    fun hienLoi(co: Boolean) {
+    fun hienLoi(co: Boolean, thongBao: String = "Vui lòng chọn ít nhất 1 người trong tìm kiếm") {
         b.fieldSearch.isActivated = co
+        b.tvSearchError.text = thongBao
         b.tvSearchError.visibility = if (co) View.VISIBLE else View.GONE
     }
 
@@ -96,8 +98,17 @@ class PersonPicker(
         }
         jobTim = scope.launch {
             val bo = loaiTru()
-            ketQua = timKiem(q.trim()).filter { it.idO != bo }
-            if (ketQua.isEmpty()) b.emptyBox.visibility = View.VISIBLE
+            when (val r = timKiem(q.trim())) {
+                is Kq.Loi -> {
+                    ketQua = emptyList()
+                    b.emptyBox.visibility = View.GONE
+                    hienLoi(true, r.thongBao)
+                }
+                is Kq.Ok -> {
+                    ketQua = r.giaTri.filter { it.idO != bo }
+                    if (ketQua.isEmpty()) b.emptyBox.visibility = View.VISIBLE
+                }
+            }
             ve()
             capNhatNhom()
         }

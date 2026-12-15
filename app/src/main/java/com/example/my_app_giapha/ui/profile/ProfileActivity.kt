@@ -9,8 +9,9 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
-import com.example.my_app_giapha.data.Kq
 import com.example.my_app_giapha.data.DichVu
+import com.example.my_app_giapha.data.Kq
+import com.example.my_app_giapha.data.LoiApp
 import com.example.my_app_giapha.databinding.ActivityProfileBinding
 import com.example.my_app_giapha.model.TaiKhoan
 import com.example.my_app_giapha.ui.Routes
@@ -19,6 +20,7 @@ import com.example.my_app_giapha.ui.common.chuCaiDau
 import com.example.my_app_giapha.ui.common.datTieuDe
 import com.example.my_app_giapha.ui.common.hienHopXacNhan
 import com.example.my_app_giapha.ui.common.dinhDangNgay
+import com.example.my_app_giapha.ui.common.baoLoi
 import com.example.my_app_giapha.ui.common.dinhDangNgayGio
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -68,9 +70,11 @@ class ProfileActivity : AppCompatActivity() {
             val r = kho.capNhatHoSo(name, email)
             b.btnSave.isEnabled = true
             when (r) {
-                is Kq.Loi ->
-                    if (name.isBlank()) setError(b.etName, b.tvNameError, r.thongBao)
-                    else setError(b.etEmail, b.tvEmailError, r.thongBao)
+                is Kq.Loi -> when {
+                    r.loi != LoiApp.DU_LIEU_KHONG_HOP_LE -> b.root.baoLoi(r.thongBao)
+                    name.isBlank() -> setError(b.etName, b.tvNameError, r.thongBao)
+                    else -> setError(b.etEmail, b.tvEmailError, r.thongBao)
+                }
                 is Kq.Ok -> {
                     bind(r.giaTri)
                     currentFocus?.clearFocus()

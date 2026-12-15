@@ -158,8 +158,8 @@ class MarriageActivity : AppCompatActivity() {
             timKiem = { q ->
                 when (val r = kho.timUngVienHonNhan(idO, q)) {
                     // Gợi ý thứ tự = số hôn nhân nhiều nhất của hai người + 1
-                    is Kq.Ok -> r.giaTri.map { it.copy(soHonNhan = maxOf(it.soHonNhan, soHonNhanCuaO)) }
-                    is Kq.Loi -> emptyList()
+                    is Kq.Ok -> Kq.Ok(r.giaTri.map { it.copy(soHonNhan = maxOf(it.soHonNhan, soHonNhanCuaO)) })
+                    is Kq.Loi -> r
                 }
             },
             loaiTru = { null },

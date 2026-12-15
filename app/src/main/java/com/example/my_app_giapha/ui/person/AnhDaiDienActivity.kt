@@ -285,7 +285,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
                 when (val r = kho.dungLaiAnh(a.idAvatar)) {
                     is Kq.Loi -> {
                         d.btnReuse.isEnabled = true
-                        b.root.baoLoi(r.thongBao)
+                        android.widget.Toast.makeText(this@AnhDaiDienActivity, r.thongBao, android.widget.Toast.LENGTH_LONG).show()
                     }
                     is Kq.Ok -> {
                         dialog.dismiss()

@@ -64,6 +64,7 @@ class PersonDetailActivity : AppCompatActivity() {
     private var idKhongGian = 0
     private var idO = 0
     private var daCoDuLieu = false
+    private var dangXoa = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -270,8 +271,14 @@ class PersonDetailActivity : AppCompatActivity() {
 
     /** Tính tác động trước, rồi hỏi xác nhận bằng hộp cảnh báo đỏ. */
     private fun hoiXoa(o: OThanhVien) {
+        if (dangXoa) return
+        dangXoa = true
+        b.btnDelete.isEnabled = false
         lifecycleScope.launch {
-            when (val r = kho.xemTruocXoaO(o.idOThanhVien)) {
+            val r = kho.xemTruocXoaO(o.idOThanhVien)
+            dangXoa = false
+            b.btnDelete.isEnabled = true
+            when (r) {
                 is Kq.Loi -> b.root.baoLoi(r.thongBao)
                 is Kq.Ok -> hienHopXacNhan("Xóa ${o.hoTen}?", noiDungXoa(r.giaTri), "Xóa") { xoa(o) }
             }
@@ -279,9 +286,16 @@ class PersonDetailActivity : AppCompatActivity() {
     }
 
     private fun xoa(o: OThanhVien) {
+        if (dangXoa) return
+        dangXoa = true
+        b.btnDelete.isEnabled = false
         lifecycleScope.launch {
             when (val r = kho.xoaO(o.idOThanhVien)) {
-                is Kq.Loi -> b.root.baoLoi(r.thongBao)
+                is Kq.Loi -> {
+                    dangXoa = false
+                    b.btnDelete.isEnabled = true
+                    b.root.baoLoi(r.thongBao)
+                }
                 is Kq.Ok -> Routes.veCay(this@PersonDetailActivity, idKhongGian)   // xóa xong quay về GD-06, cây tự tải lại
             }
         }
