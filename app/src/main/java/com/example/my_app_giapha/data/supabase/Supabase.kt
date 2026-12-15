@@ -7,6 +7,8 @@ import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.auth.MemoryCodeVerifierCache
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.storage.Storage
+import java.io.File
 
 /**
  * Máy khách Supabase dùng chung cho cả app. Địa chỉ và khóa lấy từ BuildConfig (đã nạp từ local.properties ở SB4).
@@ -19,6 +21,9 @@ object Supabase {
     fun khoiTao(context: Context) {
         appContext = context.applicationContext
     }
+
+    /** Thư mục cache ảnh đã tải từ Storage (xem AnhMayChu). */
+    fun thuMucAnhMayChu(): File = File(appContext.cacheDir, "anh_may_chu").apply { mkdirs() }
 
     /** Nơi lưu phiên đăng nhập có mã hóa trên máy (giữ đăng nhập 7 ngày). */
     val luuPhien: PhienLuuTru by lazy { PhienLuuTru(appContext) }
@@ -35,6 +40,7 @@ object Supabase {
                 codeVerifierCache = MemoryCodeVerifierCache()   // không dùng đăng nhập PKCE/OAuth
             }
             install(Postgrest)
+            install(Storage)
         }
     }
 }

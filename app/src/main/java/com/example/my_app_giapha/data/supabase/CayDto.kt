@@ -24,6 +24,9 @@ internal data class DuLieuCayDto(
     @SerialName("hon_nhan") val honNhan: List<HonNhanDto> = emptyList(),
     @SerialName("anh_dang_dung") val anhDangDung: List<AvatarDto> = emptyList()
 ) {
+    /** Mọi đường dẫn ảnh trong kết quả, để tải trước về máy. */
+    fun duongAnh(): List<String?> = anhDangDung.map { it.duongDanAnh }
+
     fun thanhModel() = DuLieuCay(
         khongGian = khongGian.thanhModel(),
         toi = toi.thanhModel(),
@@ -118,7 +121,7 @@ internal data class AvatarDto(
     fun thanhModel() = Avatar(
         idAvatar = idAvatar,
         idOThanhVien = idOThanhVien,
-        duongDanAnh = duongDanAnh,
+        duongDanAnh = AnhMayChu.duongHienThi(duongDanAnh),
         loaiKhung = loaiKhung,
         hieuUng = hieuUng,
         trangThai = TrangThaiAvatar.fromDb(trangThai),

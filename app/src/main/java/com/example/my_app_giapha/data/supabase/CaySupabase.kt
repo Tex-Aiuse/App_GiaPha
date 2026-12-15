@@ -18,6 +18,7 @@ internal class CaySupabase(private val client: SupabaseClient) {
         val dto = client.postgrest
             .rpc("du_lieu_cay", buildJsonObject { put("p_id_khong_gian", idKhongGian) })
             .decodeAs<DuLieuCayDto>()
+        AnhMayChu.taiTruoc(client, dto.duongAnh())
         Kq.Ok(dto.thanhModel())
     }
 }

@@ -18,6 +18,10 @@ internal data class ChiTietODto(
     val con: List<NguoiLienQuanDto> = emptyList(),
     @SerialName("anh_dang_dung") val anhDangDung: AvatarDto? = null
 ) {
+    /** Mọi đường dẫn ảnh trong kết quả, để tải trước về máy. */
+    fun duongAnh(): List<String?> =
+        listOf(anhDangDung?.duongDanAnh) + (chaMe + voChong + con).map { it.anh?.duongDanAnh }
+
     fun thanhModel() = ChiTietO(
         o = o.thanhModel(),
         toi = toi.thanhModel(),

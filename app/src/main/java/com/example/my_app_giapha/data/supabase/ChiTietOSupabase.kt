@@ -22,6 +22,7 @@ internal class ChiTietOSupabase(private val client: SupabaseClient) {
         val dto = client.postgrest
             .rpc("chi_tiet_o", buildJsonObject { put("p_id_o", idO) })
             .decodeAs<ChiTietODto>()
+        AnhMayChu.taiTruoc(client, dto.duongAnh())
         Kq.Ok(dto.thanhModel())
     }
 

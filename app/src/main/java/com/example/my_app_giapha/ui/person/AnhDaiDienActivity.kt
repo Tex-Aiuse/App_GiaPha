@@ -66,6 +66,7 @@ class AnhDaiDienActivity : AppCompatActivity() {
     private var anhMoi: Bitmap? = null
     private var duongAnhMoi: String? = null
     private var vuaCoKetQua = false
+    private var dangLuu = false           // đang chờ máy chủ: không cho lưu lần hai, không bật lại nút Lưu
 
     private val chonAnh = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri == null) return@registerForActivityResult
@@ -187,8 +188,8 @@ class AnhDaiDienActivity : AppCompatActivity() {
 
         // Lưu bật khi có ảnh mới chưa lưu, hoặc đã đổi khung/hiệu ứng so với bản đang dùng
         val g = d.dangDung
-        b.btnSave.isEnabled = anhMoi != null || (g != null &&
-                (khungChon != KhungAvatar.fromDb(g.loaiKhung) || hieuChon != HieuUngAvatar.fromDb(g.hieuUng)))
+        b.btnSave.isEnabled = !dangLuu && (anhMoi != null || (g != null &&
+                (khungChon != KhungAvatar.fromDb(g.loaiKhung) || hieuChon != HieuUngAvatar.fromDb(g.hieuUng))))
     }
 
     private fun veLichSu(d: AnhDaiDienO) {
@@ -212,12 +213,16 @@ class AnhDaiDienActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ lưu
 
     private fun luu() {
+        if (dangLuu) return
         val moi = duongAnhMoi
         if (moi != null) { luuAnhMoi(moi); return }
         val g = du?.dangDung ?: return
+        dangLuu = true
         b.btnSave.isEnabled = false                   // chống bấm đúp trong lúc chờ
         lifecycleScope.launch {
-            when (val r = kho.suaKieuAnh(g.idAvatar, khungChon.db, hieuChon.db)) {
+            val r = kho.suaKieuAnh(g.idAvatar, khungChon.db, hieuChon.db)
+            dangLuu = false
+            when (r) {
                 is Kq.Loi -> {
                     b.btnSave.isEnabled = true
                     b.root.baoLoi(r.thongBao)
@@ -232,15 +237,19 @@ class AnhDaiDienActivity : AppCompatActivity() {
 
     /** Ảnh mới: chép vào bộ nhớ app rồi ghi thành ảnh đang dùng; ảnh cũ tự chuyển sang lịch sử. */
     private fun luuAnhMoi(tam: String) {
+        dangLuu = true
         b.btnSave.isEnabled = false
         val dich = runCatching { TepAnh.chepVaoAvatar(this, File(tam), idO) }.getOrNull()
         if (dich == null) {
+            dangLuu = false
             b.btnSave.isEnabled = true
             Snackbar.make(b.root, "Không lưu được ảnh. Vui lòng thử lại.", Snackbar.LENGTH_LONG).show()
             return
         }
         lifecycleScope.launch {
-            when (val r = kho.themAnhDaiDien(idO, dich.absolutePath, khungChon.db, hieuChon.db)) {
+            val r = kho.themAnhDaiDien(idO, dich.absolutePath, khungChon.db, hieuChon.db)
+            dangLuu = false
+            when (r) {
                 is Kq.Loi -> {
                     dich.delete()
                     b.btnSave.isEnabled = true

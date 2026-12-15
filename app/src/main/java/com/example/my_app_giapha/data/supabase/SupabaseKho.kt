@@ -6,7 +6,7 @@ import java.time.LocalDate
 
 /**
  * Bản KhoDuLieu nói chuyện với Supabase (PostgreSQL). Từng nhóm được nối thật ở giai đoạn NK
- * (SQL, RLS, RPC rồi viết hàm ở đây). Đã nối: tài khoản, không gian, cây gia phả, chi tiết Ô, thêm/sửa/tìm Ô, quan hệ cha/mẹ, hôn nhân, xóa Ô, ẩn/hiện quan hệ. Nhóm chưa nối trả lỗi CHUA_HO_TRO.
+ * (SQL, RLS, RPC rồi viết hàm ở đây). Đã nối: tài khoản, không gian, cây gia phả, chi tiết Ô, thêm/sửa/tìm Ô, quan hệ cha/mẹ, hôn nhân, xóa Ô, ẩn/hiện quan hệ, tiểu sử, bình luận, thành tựu, ảnh đại diện. Nhóm chưa nối trả lỗi CHUA_HO_TRO.
  * Chọn dùng bản này bằng dung.supabase=true trong local.properties (mặc định false: dùng KhoFake).
  * Quyền thật nằm ở server (RLS, RPC), không dựa vào việc ẩn nút ở giao diện.
  */
@@ -35,6 +35,12 @@ class SupabaseKho : KhoDuLieu {
 
     // ---- Đã nối: ẩn/hiện quan hệ ----
     private val hienAn by lazy { HienAnSupabase(Supabase.client) }
+
+    // ---- Đã nối: tiểu sử, bình luận, thành tựu (GD-09, 10) ----
+    private val khoNoiDung by lazy { NoiDungSupabase(Supabase.client) }
+
+    // ---- Đã nối: ảnh đại diện (GD-11), ảnh lưu ở Supabase Storage ----
+    private val anh by lazy { AnhSupabase(Supabase.client) }
 
     private fun chuaHoTro(): Kq.Loi =
         Kq.Loi(LoiApp.CHUA_HO_TRO, "Chức năng này chưa nối với máy chủ")
@@ -73,18 +79,18 @@ class SupabaseKho : KhoDuLieu {
     override suspend fun xoaHonNhan(id: Int): Kq<Unit> = honNhan.xoa(id)
     override suspend fun anQuanHeChaMe(idCon: Int, idPhuHuynh: List<Int>, an: Boolean): Kq<Unit> = hienAn.anQuanHeChaMe(idCon, idPhuHuynh, an)
     override suspend fun anHonNhan(idHonNhan: Int, an: Boolean): Kq<Unit> = hienAn.anHonNhan(idHonNhan, an)
-    override suspend fun tieuSuVaBinhLuan(idO: Int): Kq<TieuSuVaBinhLuan> = chuaHoTro()
-    override suspend fun luuTieuSu(idO: Int, noiDung: String): Kq<Unit> = chuaHoTro()
-    override suspend fun themBinhLuan(idO: Int, noiDung: String): Kq<Unit> = chuaHoTro()
-    override suspend fun xoaBinhLuan(idBinhLuan: Int): Kq<Unit> = chuaHoTro()
-    override suspend fun thanhTuuCua(idO: Int): Kq<DanhSachThanhTuu> = chuaHoTro()
-    override suspend fun themThanhTuu(idO: Int, ten: String, nam: Int?, moTa: String?): Kq<Unit> = chuaHoTro()
-    override suspend fun suaThanhTuu(idThanhTuu: Int, ten: String, nam: Int?, moTa: String?): Kq<Unit> = chuaHoTro()
-    override suspend fun xoaThanhTuu(idThanhTuu: Int): Kq<Unit> = chuaHoTro()
-    override suspend fun anhDaiDienCua(idO: Int): Kq<AnhDaiDienO> = chuaHoTro()
-    override suspend fun themAnhDaiDien(idO: Int, duongDanAnh: String, loaiKhung: String, hieuUng: String): Kq<Unit> = chuaHoTro()
-    override suspend fun suaKieuAnh(idAvatar: Int, loaiKhung: String, hieuUng: String): Kq<Unit> = chuaHoTro()
-    override suspend fun dungLaiAnh(idAvatar: Int): Kq<Unit> = chuaHoTro()
+    override suspend fun tieuSuVaBinhLuan(idO: Int): Kq<TieuSuVaBinhLuan> = khoNoiDung.tieuSuVaBinhLuan(idO)
+    override suspend fun luuTieuSu(idO: Int, noiDung: String): Kq<Unit> = khoNoiDung.luuTieuSu(idO, noiDung)
+    override suspend fun themBinhLuan(idO: Int, noiDung: String): Kq<Unit> = khoNoiDung.themBinhLuan(idO, noiDung)
+    override suspend fun xoaBinhLuan(idBinhLuan: Int): Kq<Unit> = khoNoiDung.xoaBinhLuan(idBinhLuan)
+    override suspend fun thanhTuuCua(idO: Int): Kq<DanhSachThanhTuu> = khoNoiDung.thanhTuuCua(idO)
+    override suspend fun themThanhTuu(idO: Int, ten: String, nam: Int?, moTa: String?): Kq<Unit> = khoNoiDung.themThanhTuu(idO, ten, nam, moTa)
+    override suspend fun suaThanhTuu(idThanhTuu: Int, ten: String, nam: Int?, moTa: String?): Kq<Unit> = khoNoiDung.suaThanhTuu(idThanhTuu, ten, nam, moTa)
+    override suspend fun xoaThanhTuu(idThanhTuu: Int): Kq<Unit> = khoNoiDung.xoaThanhTuu(idThanhTuu)
+    override suspend fun anhDaiDienCua(idO: Int): Kq<AnhDaiDienO> = anh.anhDaiDienCua(idO)
+    override suspend fun themAnhDaiDien(idO: Int, duongDanAnh: String, loaiKhung: String, hieuUng: String): Kq<Unit> = anh.themAnhDaiDien(idO, duongDanAnh, loaiKhung, hieuUng)
+    override suspend fun suaKieuAnh(idAvatar: Int, loaiKhung: String, hieuUng: String): Kq<Unit> = anh.suaKieuAnh(idAvatar, loaiKhung, hieuUng)
+    override suspend fun dungLaiAnh(idAvatar: Int): Kq<Unit> = anh.dungLaiAnh(idAvatar)
     override suspend fun danhSachThanhVien(idKhongGian: Int): Kq<DanhSachThanhVien> = chuaHoTro()
     override suspend fun timTaiKhoanTheoSdt(idKhongGian: Int, sdt: String): Kq<KetQuaTimSdt?> = chuaHoTro()
     override suspend fun moiTrucTiep(idKhongGian: Int, idTaiKhoan: Int): Kq<Unit> = chuaHoTro()
