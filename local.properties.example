@@ -14,5 +14,5 @@ supabase.url={dán URL dự án vào đây}
 supabase.publishableKey={dán khóa publishable vào đây}
 
 # (Tùy chọn) Chọn kho dữ liệu của app: false = dữ liệu giả trong bộ nhớ (mặc định, nếu bỏ dòng này), true = Supabase.
-# Giai đoạn này SupabaseKho mới là khung, bật true thì mọi chức năng báo "chưa nối với máy chủ". Để false.
+# Đã nối: đăng ký, đăng nhập, hồ sơ. Bật true thì chức năng chưa nối báo "chưa nối với máy chủ".
 dung.supabase=false

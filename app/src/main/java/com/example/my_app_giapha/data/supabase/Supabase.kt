@@ -2,6 +2,7 @@ package com.example.my_app_giapha.data.supabase
 
 import com.example.my_app_giapha.BuildConfig
 import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 
@@ -16,6 +17,11 @@ object Supabase {
             supabaseUrl = BuildConfig.SUPABASE_URL,
             supabaseKey = BuildConfig.SUPABASE_PUBLISHABLE_KEY
         ) {
+            install(Auth) {
+                // Chưa lưu phiên xuống máy; việc giữ đăng nhập 7 ngày sẽ lưu có mã hóa ở bước sau.
+                autoLoadFromStorage = false
+                autoSaveToStorage = false
+            }
             install(Postgrest)
         }
     }

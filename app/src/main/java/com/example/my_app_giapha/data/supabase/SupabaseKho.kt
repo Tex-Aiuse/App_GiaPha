@@ -5,23 +5,26 @@ import com.example.my_app_giapha.model.*
 import java.time.LocalDate
 
 /**
- * Bản KhoDuLieu nói chuyện với Supabase (PostgreSQL). Hiện chỉ là KHUNG (SB7): mọi hàm trả lỗi CHUA_HO_TRO,
- * hàm đọc phiên đăng nhập trả null. Từng nhóm được nối thật ở giai đoạn NK (SQL, RLS, RPC rồi viết hàm ở đây).
+ * Bản KhoDuLieu nói chuyện với Supabase (PostgreSQL). Từng nhóm được nối thật ở giai đoạn NK
+ * (SQL, RLS, RPC rồi viết hàm ở đây). Đã nối: tài khoản. Nhóm chưa nối trả lỗi CHUA_HO_TRO.
  * Chọn dùng bản này bằng dung.supabase=true trong local.properties (mặc định false: dùng KhoFake).
  * Quyền thật nằm ở server (RLS, RPC), không dựa vào việc ẩn nút ở giao diện.
  */
 class SupabaseKho : KhoDuLieu {
 
+    // ---- Đã nối: tài khoản ----
+    private val taiKhoan by lazy { TaiKhoanSupabase(Supabase.client) }
+
     private fun chuaHoTro(): Kq.Loi =
         Kq.Loi(LoiApp.CHUA_HO_TRO, "Chức năng này chưa nối với máy chủ")
 
-    override suspend fun guiMaDangKy(sdt: String): Kq<Unit> = chuaHoTro()
-    override suspend fun guiMaDangNhap(sdt: String): Kq<Unit> = chuaHoTro()
-    override suspend fun dangKy(ten: String, sdt: String, otp: String): Kq<TaiKhoan> = chuaHoTro()
-    override suspend fun dangNhap(sdt: String, otp: String): Kq<TaiKhoan> = chuaHoTro()
-    override fun dangXuat() { /* chưa có phiên đăng nhập để xóa */ }
-    override fun taiKhoanHienTai(): TaiKhoan? = null   // chưa đăng nhập
-    override suspend fun capNhatHoSo(tenHienThi: String, email: String?): Kq<TaiKhoan> = chuaHoTro()
+    override suspend fun guiMaDangKy(sdt: String): Kq<Unit> = taiKhoan.guiMaDangKy(sdt)
+    override suspend fun guiMaDangNhap(sdt: String): Kq<Unit> = taiKhoan.guiMaDangNhap(sdt)
+    override suspend fun dangKy(ten: String, sdt: String, otp: String): Kq<TaiKhoan> = taiKhoan.dangKy(ten, sdt, otp)
+    override suspend fun dangNhap(sdt: String, otp: String): Kq<TaiKhoan> = taiKhoan.dangNhap(sdt, otp)
+    override fun dangXuat() = taiKhoan.dangXuat()
+    override fun taiKhoanHienTai(): TaiKhoan? = taiKhoan.hienTai()
+    override suspend fun capNhatHoSo(tenHienThi: String, email: String?): Kq<TaiKhoan> = taiKhoan.capNhatHoSo(tenHienThi, email)
     override suspend fun danhSachKhongGian(tuKhoa: String): Kq<List<KhongGianCuaToi>> = chuaHoTro()
     override suspend fun taoKhongGian(ten: String): Kq<KhongGian> = chuaHoTro()
     override suspend fun vaoBangMa(ma: String): Kq<KhongGian> = chuaHoTro()
