@@ -151,7 +151,8 @@ class TreeActivity : AppCompatActivity() {
 
         // Lọc số đời quanh Ô mốc đã lưu. Mốc không còn trên cây chính (bị xóa, bị ẩn quan hệ) thì không lọc.
         val kqDay = BoCucCay.tinh(du)
-        val luu = if (chiXem) null else khoLoc.doc(du.toi.idTaiKhoan, idKhongGian)
+        val khachTam = du.toi.vaiTro == VaiTro.KHACH_TAM      // Khách tạm không dùng lọc số đời: bỏ cả bộ lọc đã lưu
+        val luu = if (chiXem || khachTam) null else khoLoc.doc(du.toi.idTaiKhoan, idKhongGian)
         val hopLe = luu != null && kqDay.the.firstOrNull { it.id == luu.idMoc }?.doi != null
         locDangBat = if (hopLe) luu else null
         val loc = locDangBat
@@ -219,7 +220,8 @@ class TreeActivity : AppCompatActivity() {
      * Ở cây gốc, nút chỉ sáng khi đã chọn một thẻ.
      */
     private fun capNhatNutLoc() {
-        b.btnFilter.visibility = if (chiXem || locDangBat != null) View.GONE else View.VISIBLE
+        b.btnFilter.visibility =
+            if (chiXem || locDangBat != null || vaiTro == VaiTro.KHACH_TAM) View.GONE else View.VISIBLE
         b.btnFilter.alpha = if (idDangChon != null) 1f else 0.4f
     }
 
@@ -409,7 +411,7 @@ class TreeActivity : AppCompatActivity() {
         val muc = mutableListOf<Pair<String, () -> Unit>>()
 
         muc += "Danh sách thành viên" to { Routes.moDanhSachThanhVien(this, idKhongGian) }
-        muc += "Tra cứu cách gọi" to { batDauCachGoi() }
+        if (vt != VaiTro.KHACH_TAM) muc += "Tra cứu cách gọi" to { batDauCachGoi() }
         if (vt != VaiTro.KHACH_TAM) muc += "Tạo mã lời mời" to { Routes.moMaMoi(this, idKhongGian) }
 
         if (vt.laQuanTri) {
