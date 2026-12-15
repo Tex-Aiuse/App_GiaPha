@@ -6,7 +6,7 @@ import java.time.LocalDate
 
 /**
  * Bản KhoDuLieu nói chuyện với Supabase (PostgreSQL). Từng nhóm được nối thật ở giai đoạn NK
- * (SQL, RLS, RPC rồi viết hàm ở đây). Đã nối: tài khoản, không gian, cây gia phả, chi tiết Ô, thêm/sửa/tìm Ô, quan hệ cha/mẹ, hôn nhân, xóa Ô, ẩn/hiện quan hệ, tiểu sử, bình luận, thành tựu, ảnh đại diện, thành viên, mã mời, gán Ô, cài đặt không gian, vai trò và chặn. Nhóm chưa nối trả lỗi CHUA_HO_TRO.
+ * (SQL, RLS, RPC rồi viết hàm ở đây). Đã nối: tài khoản, không gian, cây gia phả, chi tiết Ô, thêm/sửa/tìm Ô, quan hệ cha/mẹ, hôn nhân, xóa Ô, ẩn/hiện quan hệ, tiểu sử, bình luận, thành tựu, ảnh đại diện, thành viên, mã mời, gán Ô, cài đặt không gian, vai trò và chặn, AdminApp. Nhóm chưa nối trả lỗi CHUA_HO_TRO.
  * Chọn dùng bản này bằng dung.supabase=true trong local.properties (mặc định false: dùng KhoFake).
  * Quyền thật nằm ở server (RLS, RPC), không dựa vào việc ẩn nút ở giao diện.
  */
@@ -47,6 +47,9 @@ class SupabaseKho : KhoDuLieu {
 
     // ---- Đã nối: cài đặt không gian, vai trò và chặn (GD-18, 19) ----
     private val caiDat by lazy { CaiDatSupabase(Supabase.client) }
+
+    // ---- Đã nối: AdminApp (GD-21 đến GD-25) ----
+    private val adminApp by lazy { AdminAppSupabase(Supabase.client) }
 
     private fun chuaHoTro(): Kq.Loi =
         Kq.Loi(LoiApp.CHUA_HO_TRO, "Chức năng này chưa nối với máy chủ")
@@ -111,12 +114,12 @@ class SupabaseKho : KhoDuLieu {
     override suspend fun haXuongThanhVien(idKhongGian: Int, idTaiKhoan: Int): Kq<Unit> = caiDat.haXuongThanhVien(idKhongGian, idTaiKhoan)
     override suspend fun chanThanhVien(idKhongGian: Int, idTaiKhoan: Int, lyDo: String?): Kq<Unit> = caiDat.chanThanhVien(idKhongGian, idTaiKhoan, lyDo)
     override suspend fun goChan(idKhongGian: Int, idTaiKhoan: Int): Kq<Unit> = caiDat.goChan(idKhongGian, idTaiKhoan)
-    override suspend fun danhSachTaiKhoan(tuKhoaSdt: String, trang: Int): Kq<TrangTaiKhoan> = chuaHoTro()
-    override suspend fun chiTietTaiKhoan(idTaiKhoan: Int): Kq<ChiTietTaiKhoan> = chuaHoTro()
-    override suspend fun camTaiKhoan(idTaiKhoan: Int): Kq<Unit> = chuaHoTro()
-    override suspend fun goCamTaiKhoan(idTaiKhoan: Int): Kq<Unit> = chuaHoTro()
-    override suspend fun danhSachKhongGianHeThong(loc: BoLocKhongGian, trang: Int): Kq<TrangKhongGianHeThong> = chuaHoTro()
-    override suspend fun chiTietKhongGianHeThong(idKhongGian: Int): Kq<ChiTietKhongGianHeThong> = chuaHoTro()
-    override suspend fun xoaKhongGianHeThong(idKhongGian: Int, lyDo: String): Kq<Unit> = chuaHoTro()
-    override suspend fun duLieuCayChoAdminApp(idKhongGian: Int): Kq<DuLieuCay> = chuaHoTro()
+    override suspend fun danhSachTaiKhoan(tuKhoaSdt: String, trang: Int): Kq<TrangTaiKhoan> = adminApp.danhSachTaiKhoan(tuKhoaSdt, trang)
+    override suspend fun chiTietTaiKhoan(idTaiKhoan: Int): Kq<ChiTietTaiKhoan> = adminApp.chiTietTaiKhoan(idTaiKhoan)
+    override suspend fun camTaiKhoan(idTaiKhoan: Int): Kq<Unit> = adminApp.camTaiKhoan(idTaiKhoan)
+    override suspend fun goCamTaiKhoan(idTaiKhoan: Int): Kq<Unit> = adminApp.goCamTaiKhoan(idTaiKhoan)
+    override suspend fun danhSachKhongGianHeThong(loc: BoLocKhongGian, trang: Int): Kq<TrangKhongGianHeThong> = adminApp.danhSachKhongGian(loc, trang)
+    override suspend fun chiTietKhongGianHeThong(idKhongGian: Int): Kq<ChiTietKhongGianHeThong> = adminApp.chiTietKhongGian(idKhongGian)
+    override suspend fun xoaKhongGianHeThong(idKhongGian: Int, lyDo: String): Kq<Unit> = adminApp.xoaKhongGian(idKhongGian, lyDo)
+    override suspend fun duLieuCayChoAdminApp(idKhongGian: Int): Kq<DuLieuCay> = adminApp.duLieuCay(idKhongGian)
 }
